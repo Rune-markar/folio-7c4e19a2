@@ -128,6 +128,10 @@
     "tokyo-station": [
       "Tokyo Station City「丸の内駅舎のみどころ」",
       "https://www.tokyostationcity.com/learning/station_building/"
+    ],
+    "unity-treaty": [
+      "ドイツ統一条約 第1条",
+      "https://www.gesetze-im-internet.de/einigvtr/art_1.html"
     ]
   },
   "countries": {
@@ -161,7 +165,7 @@
       "id": "jp-meiji",
       "countryId": "japan",
       "name": "日本（明治期の制度整備）",
-      "period": "1868年以降",
+      "period": "1868–1890（憲法施行まで）",
       "description": "政府紙幣と国立銀行紙幣が併存した後、日本銀行が銀行券を発行し、紙幣の発行が一元化されていきました。",
       "sourceIds": [
         "boj-history",
@@ -677,7 +681,8 @@
       "toId": "de-unified",
       "type": "法的継続",
       "sourceIds": [
-        "unity"
+        "unity",
+        "unity-treaty"
       ]
     },
     {
@@ -685,7 +690,8 @@
       "toId": "de-unified",
       "type": "統合",
       "sourceIds": [
-        "unity"
+        "unity",
+        "unity-treaty"
       ]
     },
     {
@@ -1164,7 +1170,8 @@
       "title": "ドイツ再統一",
       "description": "通貨統合に続いて政治的統一が実現しました。",
       "sourceIds": [
-        "unity"
+        "unity",
+        "unity-treaty"
       ],
       "beforeIds": [],
       "afterIds": [],
@@ -1267,7 +1274,7 @@
       "countryId": "russia",
       "date": "1998-01-01",
       "category": "デノミネーション",
-      "title": "ロシア・ルーブルの切り下げ",
+      "title": "ロシア・ルーブルの額面変更",
       "description": "1997年銘の新券と旧券が1998年中に並行流通しました。",
       "sourceIds": [
         "cbr"

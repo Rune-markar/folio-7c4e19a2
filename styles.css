@@ -718,3 +718,7 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .museum-compare-image img { aspect-ratio: var(--museum-image-ratio, auto); object-fit: contain; }
 .museum-size-outline { width: var(--museum-image-width); aspect-ratio: var(--museum-image-ratio); display: grid; place-items: center; border: 1px dashed var(--sage); color: var(--muted); font-size: .875rem; }
 .museum-zoom { padding: 16px; }
+
+.museum-exports { width: 100%; }
+.museum-exports summary { cursor: pointer; min-height: 36px; display: list-item; width: fit-content; }
+.museum-exports .museum-actions { margin-bottom: 8px; }

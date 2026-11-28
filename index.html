@@ -210,6 +210,14 @@
             <div class="museum-actions museum-collection-actions" id="museumCollectionActions" hidden>
               <button class="button button-light" type="button" data-view-target="compare">比較鑑賞</button>
               <button class="button button-light" type="button" data-open-catalogue="collection">現在の一覧を図録にする</button>
+              <details class="museum-exports">
+                <summary>公開データを書き出す</summary>
+                <div class="museum-actions">
+                  <button class="button button-light" id="downloadMuseumCsv" type="button">現在の一覧（CSV）</button>
+                  <a class="button button-light" href="data/collection.json" download="world-banknotes-public.json">全公開台帳（JSON）</a>
+                  <a class="button button-light" href="data/museum.json" download="world-banknotes-museum.json">国家史・展示資料（JSON）</a>
+                </div>
+              </details>
             </div>
             <details class="museum-panel museum-collection-goals" id="museumCollectionGoals" hidden>
               <summary>公開収集目標・未登録資料</summary>

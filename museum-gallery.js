@@ -198,9 +198,32 @@ function renderMuseumCatalogue() {
   $("#printMuseumCatalogue").disabled = !items.length;
 }
 
+function downloadMuseumCsv() {
+  const columns = [
+    ["資料番号", "id"], ["国・体制", "country"], ["地域", "region"], ["通貨", "currency"],
+    ["額面", "denomination"], ["台帳上の年代・年銘", "year"], ["系列", "series"],
+    ["資料名", "title"], ["カタログ番号", "catalogNumber"], ["図柄", "motifs"],
+    ["解説", "story"], ["本蔵枚数", "collectionQty"], ["重複枚数", "duplicateQty"]
+  ];
+  const escapeCell = (value) => {
+    const text = String(value ?? "");
+    const safe = typeof value === "string" && /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(text) ? "'" + text : text;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const rows = [columns.map(([title]) => title), ...filteredItems().map((item) => columns.map(([, field]) => item[field]))];
+  const csv = rows.map((row) => row.map(escapeCell).join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "world-banknotes-public.csv";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function attachMuseumGalleryEvents() {
   const search = $("#museumDirectorySearch");
   search.addEventListener("input", renderMuseumDirectory);
+  $("#downloadMuseumCsv").addEventListener("click", downloadMuseumCsv);
   $("#view-compare").addEventListener("change", (event) => {
     if (!event.target.matches("[data-compare-slot]")) return;
     gallery.compareIds[Number(event.target.dataset.compareSlot)] = event.target.value;

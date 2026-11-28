@@ -34,6 +34,10 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 適用中の系譜、占領期の扱い、新規登録時の確認項目は [docs/HISTORICAL_ATLAS_LINEAGES.md](docs/HISTORICAL_ATLAS_LINEAGES.md) にまとめる。2026-08-14に空欄を解消したカタログ番号の照合記録は [docs/CATALOG_AUDIT_2026-08-14.md](docs/CATALOG_AUDIT_2026-08-14.md) に保存する。
 
+## 国家史・展示室と公開データの保存
+
+データ仕様、実装範囲、公開出力と復元手順は [docs/MUSEUM_EXPANSION.md](docs/MUSEUM_EXPANSION.md) を参照してください。
+
 ## 必須監査
 
 変更後は依存パッケージ不要の `node scripts/audit.mjs` と `node scripts/check-atlas-interactions.mjs` を実行する。前者はJSON、ID、地域、カタログ番号、画像出典・権利確認状態、歴史地図境界、通貨系譜、国旗、収蔵スコープ、物語構造を一括確認し、後者は地図見出しとパン・ズーム操作の実装を確認する。
