@@ -675,3 +675,12 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
   .museum-view .button, .museum-link { min-height: 44px; }
   .museum-view .button { padding: 8px 10px; }
 }
+
+.museum-collection-goals { margin-block: 0 16px; }
+.museum-collection-goals summary { font-weight: 700; cursor: pointer; }
+.museum-collection-goals progress { accent-color: var(--ink-soft); max-width: 100%; }
+.map-coverage-control { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; cursor: pointer; }
+.map-coverage-status { color: #ede2bd; }
+.historical-border-data[data-coverage="complete"] .map-selected-border { stroke: #a9e9b3; }
+.historical-border-data[data-coverage="partial"] .map-selected-border { stroke: #ffdb84; }
+.historical-border-data[data-coverage="unknown"] .map-selected-border { stroke: #e0e1e2; }

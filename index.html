@@ -119,6 +119,10 @@
                     </header>
                     <div class="currency-chronology-list" id="currencyChronologyList" role="listbox" aria-label="紙幣・通貨期"></div>
                   </section>
+                  <label class="map-coverage-control" id="mapCoverageControl" hidden>
+                    <input type="checkbox" id="mapCoverageToggle"> 収集状況を表示
+                  </label>
+                  <p class="map-coverage-status" id="mapCoverageStatus" role="status" hidden></p>
                   <button class="button button-light map-museum-button" id="mapMuseumHistory" type="button" hidden>国家史を読む</button>
                   <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収集済み紙幣を見る <span aria-hidden="true">→</span></button>
                 </div>
@@ -172,7 +176,7 @@
 
           <section class="view" id="view-collection" data-view="collection">
             <div class="section-intro collection-intro">
-              <p>本蔵とダブり、来歴、相場、保管位置をひとつのレコードで管理します。</p>
+              <p>公開収蔵品を、発行国・通貨・年代から探せます。</p>
               <div class="segmented" role="group" aria-label="表示形式">
                 <button class="is-active" type="button" data-layout="cards">カード</button>
                 <button type="button" data-layout="table">一覧</button>
@@ -196,6 +200,10 @@
             </aside>
             <div class="source-ribbon" id="sourceRibbon" hidden></div>
             <div class="collection-summary" id="collectionSummary"></div>
+            <details class="museum-panel museum-collection-goals" id="museumCollectionGoals" hidden>
+              <summary>公開収集目標・未登録資料</summary>
+              <div id="museumCollectionGoalsContent"></div>
+            </details>
             <details class="collection-filter-panel" id="collectionFilterPanel">
               <summary><span>絞り込み</span><small id="activeFilterCount">条件なし</small></summary>
               <div class="filter-bar">

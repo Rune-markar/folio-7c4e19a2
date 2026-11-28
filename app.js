@@ -1021,6 +1021,7 @@ async function renderAtlasMap() {
       const precision = Number(feature.properties?.BORDERPRECISION || 3);
       return mapHighlightPath(feature, `map-selected-border map-highlight-entering precision-${precision}${entry?.territoryMode ? ` ${entry.territoryMode}` : ""}`, index);
     }), ...contextBoundaries.map((feature, index) => mapHighlightPath(feature, "map-context-boundary map-highlight-entering precision-1", selected.length + index)));
+    renderMuseumCoverage(entry);
     let camera = { x: 0, y: 0, scale: 1 };
     if (regionFeature) {
       const bounds = regionProjectedBounds;

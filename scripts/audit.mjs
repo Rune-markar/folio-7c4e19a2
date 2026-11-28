@@ -174,6 +174,20 @@ for (const record of museum.datedNotes) {
   }
 }
 
+for (const [id, goal] of Object.entries(museum.goals)) {
+  verifySources(id, goal.sourceIds);
+  verifyLinks(id, [goal.atlasKey], museumAtlasKeys);
+  check(goal.targets.length > 0, `${id}: 目標の分母がありません`);
+  const keys = new Set();
+  for (const { noteId, referenceId } of goal.targets) {
+    const target = noteId || referenceId;
+    check(Boolean(noteId) !== Boolean(referenceId) && !keys.has(target), `${id}: 目標資料が不正または重複しています`);
+    keys.add(target);
+    if (noteId) verifyLinks(id, [noteId], new Set(scopes.get(goal.atlasKey) || []));
+    if (referenceId) verifyLinks(id, [referenceId], new Set(Object.keys(museum.references)));
+  }
+}
+
 if (failures.length) {
   console.error(`AUDIT FAILED (${failures.length})`);
   failures.forEach((failure) => console.error(`- ${failure}`));

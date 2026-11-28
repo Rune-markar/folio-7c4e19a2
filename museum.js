@@ -205,6 +205,8 @@ async function initMuseum() {
     museum.regimeId = regime.id;
     renderMuseumHistory();
     syncMuseumAtlasLink(selectedAtlasEntry());
+    renderMuseumCoverage(selectedAtlasEntry());
+    renderMuseumGoals();
     if (selected) showMuseumRegime(selected.id, false);
   } catch {
     $("#museumHistoryContent").textContent = "国家史を読み込めませんでした。再読み込みしてお試しください。";
@@ -212,6 +214,7 @@ async function initMuseum() {
 }
 
 function attachMuseumEvents() {
+  $("#mapCoverageToggle").addEventListener("change", () => renderMuseumCoverage(selectedAtlasEntry()));
   $("#museumCountry").addEventListener("change", (event) => {
     museum.countryId = event.target.value;
     museum.regimeId = museum.data.regimes.find((regime) => regime.countryId === museum.countryId).id;
@@ -263,4 +266,54 @@ function syncMuseumUrl(view) {
   if (view === "history" && museum.regimeId) url.searchParams.set("history", museum.regimeId);
   else url.searchParams.delete("history");
   history.replaceState(null, "", url);
+}
+
+function museumOwns(item) {
+  return Number(item.collectionQty || 0) + Number(item.duplicateQty || 0) > 0;
+}
+
+function museumGoalProgress(goal) {
+  const ownedIds = new Set(appState.database.items.filter(museumOwns).map(({ id }) => id));
+  const covered = goal.targets.filter(({ noteId }) => ownedIds.has(noteId)).length;
+  const total = goal.targets.length;
+  return { covered, total, percent: Math.round(covered / total * 100) };
+}
+
+function renderMuseumGoals() {
+  const goals = Object.values(museum.data.goals);
+  $("#museumCollectionGoals").hidden = !goals.length;
+  $("#museumCollectionGoalsContent").innerHTML = `<p>公開展示向けに設定した資料目標です。件数は公開台帳に基づきます。</p>
+    <div class="museum-comparison">${goals.map((goal) => {
+      const { covered, total, percent } = museumGoalProgress(goal);
+      const missing = goal.targets.filter(({ noteId }) => !appState.database.items.some((item) => item.id === noteId && museumOwns(item)));
+      return `<article>
+        <h4>${escapeHtml(goal.title)}</h4><p>${escapeHtml(goal.kind)} · ${covered}/${total}件（${percent}%）</p>
+        <progress aria-label="${escapeHtml(goal.title)}" value="${covered}" max="${total}"></progress>
+        ${missing.map(({ noteId, referenceId }) => {
+          const reference = museum.data.references[referenceId];
+          const note = appState.database.items.find((item) => item.id === noteId);
+          return `<p>公開収蔵台帳に未登録 · ${escapeHtml(reference?.title || note?.title)}</p>${reference ? museumSources(reference.sourceIds) : ""}`;
+        }).join("")}
+        ${museumSources(goal.sourceIds)}
+      </article>`;
+    }).join("")}</div>`;
+}
+
+function renderMuseumCoverage(entry) {
+  $("#mapCoverageControl").hidden = !museum.data;
+  const status = $("#mapCoverageStatus");
+  const layer = $("#historicalBorderData");
+  const enabled = Boolean(museum.data && $("#mapCoverageToggle").checked && entry);
+  status.hidden = !enabled;
+  delete layer.dataset.coverage;
+  if (!enabled) return;
+  const owned = atlasCollectionItems(entry).filter(museumOwns).length;
+  const goals = Object.values(museum.data.goals).filter((goal) => goal.atlasKey === entry.currencyKey);
+  const progress = goals.map(museumGoalProgress);
+  const complete = progress.length && progress.every(({ covered, total }) => covered === total);
+  layer.dataset.coverage = complete ? "complete" : owned ? "partial" : "unknown";
+  const count = `公開収蔵 ${owned}券種`;
+  status.textContent = progress.length
+    ? `${complete ? "公開目標達成" : "公開目標に不足あり"} · ${count} · ${progress.map(({ covered, total }) => `${covered}/${total}件`).join("・")}`
+    : `${count} · 対象範囲の確認済み目標なし`;
 }
