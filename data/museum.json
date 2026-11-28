@@ -1,0 +1,1573 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "boj-history": [
+      "日本銀行「沿革 1850年～」",
+      "https://www.boj.or.jp/about/outline/history/his_1850.htm"
+    ],
+    "boj-museum": [
+      "日本銀行金融研究所 貨幣博物館「お金の歴史に関するFAQ」",
+      "https://www.imes.boj.or.jp/cm/history/historyfaq/index.html"
+    ],
+    "boj-f": [
+      "日本銀行「新しい日本銀行券の発行開始について」",
+      "https://www.boj.or.jp/about/press/koen_2024/ko240703a.htm"
+    ],
+    "ndl": [
+      "国立国会図書館「日本国憲法の誕生・主要年表」",
+      "https://www.ndl.go.jp/constitution/etc/history.html"
+    ],
+    "prussia": [
+      "ドイツ歴史博物館「1871年の帝国憲法」",
+      "https://www.dhm.de/lemo/kapitel/kaiserreich/reich/verfassung"
+    ],
+    "empire": [
+      "ドイツ歴史博物館「ドイツ帝国」",
+      "https://www.dhm.de/lemo/kapitel/kaiserreich"
+    ],
+    "weimar": [
+      "ドイツ歴史博物館「ヴァイマル共和国」",
+      "https://www.dhm.de/lemo/kapitel/weimarer-republik"
+    ],
+    "ns": [
+      "ドイツ歴史博物館「ナチ体制」",
+      "https://www.dhm.de/lemo/kapitel/ns-regime"
+    ],
+    "unity": [
+      "ドイツ歴史博物館「1990年 統一への道」",
+      "https://www.dhm.de/archiv/ausstellungen/wiedervereinigung/"
+    ],
+    "bbk": [
+      "ドイツ連邦銀行「ドイツ金融政策年表」",
+      "https://www.bundesbank.de/en/tasks/topics/dates-of-the-german-monetary-policy-detailed-version--626908"
+    ],
+    "bbk-rates": [
+      "ドイツ連邦銀行「歴史的な貨幣額の購買力比較」",
+      "https://www.bundesbank.de/en/statistics/economic-activity-and-prices/national-producer-and-consumer-prices/purchasing-power-comparisons-of-historical-amounts-of-money-795290"
+    ],
+    "bbk-union": [
+      "ドイツ連邦銀行「通貨統合30周年」",
+      "https://www.bundesbank.de/en/tasks/topics/30-years-and-three-currencies-anniversary-of-german-monetary-union-836088"
+    ],
+    "ecb": [
+      "欧州中央銀行「ユーロ紙幣」",
+      "https://www.ecb.europa.eu/euro/banknotes/current/html/index.en.html"
+    ],
+    "china": [
+      "米国国務省歴史局「1949年の中国革命」",
+      "https://history.state.gov/milestones/1945-1952/chinese-rev"
+    ],
+    "manchukuo": [
+      "米国ホロコースト記念博物館「太平洋の第二次世界大戦」",
+      "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-the-pacific"
+    ],
+    "ww2": [
+      "米国ホロコースト記念博物館「第二次世界大戦の枢軸国」",
+      "https://encyclopedia.ushmm.org/content/en/article/axis-powers-in-world-war-ii"
+    ],
+    "cbc": [
+      "台湾中央銀行「旧版新台湾ドルの通用と交換」",
+      "https://www.cbc.gov.tw/en/cp-2168-29904-8D47F-2.html"
+    ],
+    "ussr": [
+      "米国国務省歴史局「ソビエト連邦の崩壊」",
+      "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+    ],
+    "un-russia": [
+      "国連デジタル図書館「USSR」",
+      "https://digitallibrary.un.org/record/866631"
+    ],
+    "cbr": [
+      "ロシア中央銀行 1998年年次報告",
+      "https://cbr.ru/Collection/Collection/File/8332/ar_1998_e.pdf"
+    ],
+    "oenb": [
+      "オーストリア国立銀行「オーストリア国立銀行の歴史」",
+      "https://www.oenb.at/en/die-oenb/geschichte-der-oenb/unternehmensgeschichte.html"
+    ],
+    "oenb-report": [
+      "オーストリア国立銀行 1998年年次報告",
+      "https://www.oenb.at/dam/jcr%3A93070658-de80-4c76-81dd-83597697b827/ar_1998_tcm16-8010.pdf"
+    ],
+    "un-yu": [
+      "国連「ユーゴスラビアと後継国」",
+      "https://www.un.org/en/node/123222"
+    ],
+    "npb": [
+      "国立印刷局「お札に関するよくあるご質問」",
+      "https://www.npb.go.jp/product_service/intro/faq.html"
+    ],
+    "bis-1941": [
+      "国際決済銀行 1941年年次報告",
+      "https://www.bis.org/publ/arpdf/archive/ar1941_de.pdf"
+    ]
+  },
+  "countries": {
+    "japan": [
+      "日本",
+      "近代の円の成立、日本銀行券の発行、戦後の憲法体制と銀行券の改刷をたどります。"
+    ],
+    "germany": [
+      "ドイツ",
+      "帝国から共和国、独裁と占領、東西分立と再統一までを、マルク諸制度とユーロの変遷からたどります。"
+    ],
+    "china": [
+      "中国",
+      "大陸の中華民国、満洲国、中華人民共和国の成立と、中華民国政府の台湾移転を別々の政治・発券の経路として扱います。"
+    ],
+    "russia": [
+      "ロシア",
+      "ソ連の解体、ロシア連邦による国連加盟国資格の継続、ルーブルの再編をたどります。"
+    ],
+    "austria": [
+      "オーストリア",
+      "帝国の解体後のクローネ、シリングの導入と中断、戦後再建からユーロまでをたどります。"
+    ],
+    "yugoslavia": [
+      "ユーゴスラビア",
+      "社会主義連邦の解体と後継諸国への分岐を、ディナールや独立後の紙幣からたどります。"
+    ]
+  },
+  "regimes": [
+    {
+      "id": "jp-meiji",
+      "countryId": "japan",
+      "name": "日本（明治期の制度整備）",
+      "period": "1868年以降",
+      "description": "政府紙幣と国立銀行紙幣が併存した後、日本銀行が銀行券を発行し、紙幣の発行が一元化されていきました。",
+      "sourceIds": [
+        "boj-history",
+        "boj-museum"
+      ],
+      "atlasKeys": [
+        "japan-meiji-yen"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "jp-empire",
+      "countryId": "japan",
+      "name": "大日本帝国憲法下の日本",
+      "period": "1890–1947",
+      "description": "大日本帝国憲法の施行後の体制です。1945年の降伏後、占領下で憲法改正が進められました。",
+      "sourceIds": [
+        "ndl",
+        "manchukuo"
+      ],
+      "atlasKeys": [
+        "japan-wartime-yen"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "jp-constitutional",
+      "countryId": "japan",
+      "name": "日本国憲法下の日本",
+      "period": "1947年以降",
+      "description": "1947年5月3日に日本国憲法が施行されました。円は引き続き使われ、2024年には3券種が改刷されました。",
+      "sourceIds": [
+        "ndl",
+        "boj-f"
+      ],
+      "atlasKeys": [
+        "japan-modern-yen",
+        "japan-f-series"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "de-prussia",
+      "countryId": "germany",
+      "name": "プロイセン王国",
+      "period": "1701–1918",
+      "description": "ドイツ帝国成立後も構成邦として存続し、帝国の政治・軍事で大きな役割を持ちました。",
+      "sourceIds": [
+        "prussia",
+        "empire"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "de-empire",
+      "countryId": "germany",
+      "name": "ドイツ帝国",
+      "period": "1871–1918",
+      "description": "1871年に諸邦からなる帝国が成立しました。第一次世界大戦末期の革命で君主制が終わりました。",
+      "sourceIds": [
+        "empire",
+        "weimar"
+      ],
+      "atlasKeys": [
+        "germany-goldmark"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "de-weimar",
+      "countryId": "germany",
+      "name": "ヴァイマル共和国",
+      "period": "1918–1933",
+      "description": "革命後に共和制が成立しました。1923年の通貨危機を経て、のちに世界恐慌と政情悪化に直面しました。",
+      "sourceIds": [
+        "weimar",
+        "bbk-rates"
+      ],
+      "atlasKeys": [
+        "germany-papiermark",
+        "germany-rentenmark"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "de-ns",
+      "countryId": "germany",
+      "name": "ナチス・ドイツ",
+      "period": "1933–1945",
+      "description": "ナチ党が権力を掌握して独裁を確立しました。第二次世界大戦の敗戦で体制が崩壊しました。",
+      "sourceIds": [
+        "ns",
+        "ww2"
+      ],
+      "atlasKeys": [
+        "germany-reichsmark",
+        "germany-reichskreditkassenschein"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "de-occupation",
+      "countryId": "germany",
+      "name": "連合国占領期のドイツ",
+      "period": "1945–1949（東西両国の建国まで）",
+      "description": "敗戦後、米英仏ソの占領区域に分けられました。1948年には東西で別々に通貨改革が行われました。",
+      "sourceIds": [
+        "bbk",
+        "bbk-union"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "de-west",
+      "countryId": "germany",
+      "name": "ドイツ連邦共和国（西ドイツ）",
+      "period": "1949–1990（再統一まで）",
+      "description": "西側占領地域に連邦共和国が成立しました。ドイツ・マルクは建国前の1948年に導入されていました。",
+      "sourceIds": [
+        "bbk",
+        "bbk-union"
+      ],
+      "atlasKeys": [
+        "germany-deutsche-mark"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "de-east",
+      "countryId": "germany",
+      "name": "ドイツ民主共和国（東ドイツ）",
+      "period": "1949–1990",
+      "description": "ソ連占領地域に成立しました。1990年7月の通貨統合が、同年10月の政治的統一に先行しました。",
+      "sourceIds": [
+        "bbk-union",
+        "unity"
+      ],
+      "atlasKeys": [
+        "germany-ddr-mark"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "de-unified",
+      "countryId": "germany",
+      "name": "再統一後のドイツ連邦共和国",
+      "period": "1990年以降",
+      "description": "1990年10月3日に東西ドイツが再統一されました。2002年にユーロ現金が流通を開始しました。",
+      "sourceIds": [
+        "unity",
+        "bbk"
+      ],
+      "atlasKeys": [
+        "germany-euro"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "cn-roc",
+      "countryId": "china",
+      "name": "中華民国（大陸期）",
+      "period": "1912–1949（大陸期）",
+      "description": "辛亥革命後に共和国が成立しました。日中戦争期には国民政府の法幣、別系統の発券、軍票が併存しました。",
+      "sourceIds": [
+        "china",
+        "manchukuo"
+      ],
+      "atlasKeys": [
+        "roc-fabi",
+        "roc-federal-reserve-bank-yuan",
+        "roc-japanese-military-yen"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "cn-manchukuo",
+      "countryId": "china",
+      "name": "満洲国",
+      "period": "1932–1945",
+      "description": "日本が占領した満洲に成立し、日本の統制下にありました。満洲中央銀行券を別系統で扱います。",
+      "sourceIds": [
+        "manchukuo"
+      ],
+      "atlasKeys": [
+        "manchukuo-yuan"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "cn-prc",
+      "countryId": "china",
+      "name": "中華人民共和国",
+      "period": "1949年以降",
+      "description": "国共内戦を経て、1949年10月1日に中華人民共和国の成立が宣言されました。",
+      "sourceIds": [
+        "china"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "cn-taiwan",
+      "countryId": "china",
+      "name": "中華民国政府（台湾）",
+      "period": "1949年以降",
+      "description": "国民政府は台湾へ移りました。同年6月に発行された新台湾ドルを別の通貨経路として扱います。",
+      "sourceIds": [
+        "china",
+        "cbc"
+      ],
+      "atlasKeys": [
+        "roc-new-taiwan-dollar"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "ru-soviet",
+      "countryId": "russia",
+      "name": "ソビエト連邦",
+      "period": "1922–1991",
+      "description": "複数の共和国からなる連邦でした。1991年に解体し、構成共和国は独立国家となりました。",
+      "sourceIds": [
+        "ussr",
+        "un-russia"
+      ],
+      "atlasKeys": [
+        "russia-soviet-ruble"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "ru-federation",
+      "countryId": "russia",
+      "name": "ロシア連邦",
+      "period": "1991年以降",
+      "description": "ソ連の国連加盟国資格を継続しました。1997年銘の新券は1998年のデノミネーションに伴い流通しました。",
+      "sourceIds": [
+        "un-russia",
+        "cbr"
+      ],
+      "atlasKeys": [
+        "russia-federation-ruble-1997"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "at-empire",
+      "countryId": "austria",
+      "name": "オーストリア＝ハンガリー帝国",
+      "period": "1867–1918",
+      "description": "二重帝国の解体後、旧帝国の銀行券が後継地域で再検印されました。地図期には旧帝国の境界資料を用いています。",
+      "sourceIds": [
+        "oenb"
+      ],
+      "atlasKeys": [
+        "austria-hungary-krone"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "at-first",
+      "countryId": "austria",
+      "name": "オーストリア第一共和国期",
+      "period": "1918–1934",
+      "description": "帝国解体後に共和国が成立し、旧クローネからシリングへの切り替えが進みました。",
+      "sourceIds": [
+        "oenb",
+        "oenb-report"
+      ],
+      "atlasKeys": [
+        "austria-republic-krone"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "at-dictatorship",
+      "countryId": "austria",
+      "name": "オーストリア連邦国",
+      "period": "1934–1938",
+      "description": "権威主義体制の時期を経て、ナチス・ドイツに併合されました。",
+      "sourceIds": [
+        "oenb"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "at-annexed",
+      "countryId": "austria",
+      "name": "ドイツに併合されたオーストリア",
+      "period": "1938–1945",
+      "description": "併合後、ライヒスマルクが導入され、オーストリア国立銀行は清算手続に入りました。",
+      "sourceIds": [
+        "oenb",
+        "oenb-report"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "at-second",
+      "countryId": "austria",
+      "name": "オーストリア第二共和国",
+      "period": "1945年以降",
+      "description": "戦後にシリングが復活し、2002年にはユーロ現金へ移行しました。",
+      "sourceIds": [
+        "oenb",
+        "oenb-report"
+      ],
+      "atlasKeys": [
+        "austria-schilling"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "yu-socialist",
+      "countryId": "yugoslavia",
+      "name": "社会主義ユーゴスラビア",
+      "period": "1945–1992（社会主義連邦期）",
+      "description": "第二次世界大戦後の連邦から、1990年代初めの解体と後継国の成立をたどります。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [
+        "yugoslavia-sfr-dinar"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "yu-federal",
+      "countryId": "yugoslavia",
+      "name": "ユーゴスラビア連邦共和国",
+      "period": "1992–2003",
+      "description": "セルビアとモンテネグロで構成された連邦です。2000年に新たに国連加盟が承認されました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [
+        "yugoslavia-federal-dinar"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "yu-union",
+      "countryId": "yugoslavia",
+      "name": "セルビア・モンテネグロ",
+      "period": "2003–2006",
+      "description": "2003年に憲章の採択後に改称し、2006年にモンテネグロが独立しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "yu-serbia",
+      "countryId": "yugoslavia",
+      "name": "セルビア",
+      "period": "2006年以降（国家連合解体後）",
+      "description": "モンテネグロの独立後、国家連合の国連加盟国資格を継続しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "yu-montenegro",
+      "countryId": "yugoslavia",
+      "name": "モンテネグロ",
+      "period": "2006年以降",
+      "description": "独立を宣言し、2006年6月に国連加盟国となりました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "yu-croatia",
+      "countryId": "yugoslavia",
+      "name": "クロアチア",
+      "period": "1991年以降",
+      "description": "連邦解体に伴う後継国の一つです。1992年に国連に加盟しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [],
+      "noteIds": [
+        "hr-10-1991",
+        "hr-200-1991",
+        "hr-50000-1993",
+        "hr-100000-1993"
+      ]
+    },
+    {
+      "id": "yu-slovenia",
+      "countryId": "yugoslavia",
+      "name": "スロベニア",
+      "period": "1991年以降",
+      "description": "連邦解体に伴う後継国の一つです。1992年に国連に加盟しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "yu-bosnia",
+      "countryId": "yugoslavia",
+      "name": "ボスニア・ヘルツェゴビナ",
+      "period": "1992年以降",
+      "description": "連邦解体に伴う後継国の一つです。1992年に国連に加盟しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [],
+      "noteIds": []
+    },
+    {
+      "id": "yu-macedonia",
+      "countryId": "yugoslavia",
+      "name": "北マケドニア（旧マケドニア共和国）",
+      "period": "1991年以降",
+      "description": "1993年に国連に加盟し、2019年に北マケドニア共和国へ改称しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "atlasKeys": [
+        "north-macedonia-denar-1992",
+        "north-macedonia-denar-2018"
+      ],
+      "noteIds": []
+    }
+  ],
+  "relations": [
+    {
+      "fromId": "jp-meiji",
+      "toId": "jp-empire",
+      "type": "政体変更",
+      "sourceIds": [
+        "ndl"
+      ]
+    },
+    {
+      "fromId": "jp-empire",
+      "toId": "jp-constitutional",
+      "type": "政体変更",
+      "sourceIds": [
+        "ndl"
+      ]
+    },
+    {
+      "fromId": "jp-empire",
+      "toId": "cn-manchukuo",
+      "type": "占領下で成立",
+      "sourceIds": [
+        "manchukuo"
+      ]
+    },
+    {
+      "fromId": "de-prussia",
+      "toId": "de-empire",
+      "type": "構成邦として参加",
+      "sourceIds": [
+        "prussia"
+      ]
+    },
+    {
+      "fromId": "de-empire",
+      "toId": "de-weimar",
+      "type": "革命・政体変更",
+      "sourceIds": [
+        "weimar"
+      ]
+    },
+    {
+      "fromId": "de-weimar",
+      "toId": "de-ns",
+      "type": "政体変更",
+      "sourceIds": [
+        "ns"
+      ]
+    },
+    {
+      "fromId": "de-ns",
+      "toId": "de-occupation",
+      "type": "占領",
+      "sourceIds": [
+        "bbk-union"
+      ]
+    },
+    {
+      "fromId": "de-occupation",
+      "toId": "de-west",
+      "type": "占領区域から建国",
+      "sourceIds": [
+        "bbk-union"
+      ]
+    },
+    {
+      "fromId": "de-occupation",
+      "toId": "de-east",
+      "type": "占領区域から建国",
+      "sourceIds": [
+        "bbk-union"
+      ]
+    },
+    {
+      "fromId": "de-west",
+      "toId": "de-unified",
+      "type": "法的継続",
+      "sourceIds": [
+        "unity"
+      ]
+    },
+    {
+      "fromId": "de-east",
+      "toId": "de-unified",
+      "type": "統合",
+      "sourceIds": [
+        "unity"
+      ]
+    },
+    {
+      "fromId": "cn-roc",
+      "toId": "cn-prc",
+      "type": "内戦後の大陸で建国",
+      "sourceIds": [
+        "china"
+      ]
+    },
+    {
+      "fromId": "cn-roc",
+      "toId": "cn-taiwan",
+      "type": "政府の移転",
+      "sourceIds": [
+        "china"
+      ]
+    },
+    {
+      "fromId": "ru-soviet",
+      "toId": "ru-federation",
+      "type": "国連加盟国資格の継続",
+      "sourceIds": [
+        "un-russia"
+      ]
+    },
+    {
+      "fromId": "at-empire",
+      "toId": "at-first",
+      "type": "帝国解体・共和国成立",
+      "sourceIds": [
+        "oenb"
+      ]
+    },
+    {
+      "fromId": "at-first",
+      "toId": "at-dictatorship",
+      "type": "政体変更",
+      "sourceIds": [
+        "oenb"
+      ]
+    },
+    {
+      "fromId": "at-dictatorship",
+      "toId": "at-annexed",
+      "type": "併合",
+      "sourceIds": [
+        "oenb"
+      ]
+    },
+    {
+      "fromId": "de-ns",
+      "toId": "at-annexed",
+      "type": "併合した側",
+      "sourceIds": [
+        "oenb"
+      ]
+    },
+    {
+      "fromId": "at-annexed",
+      "toId": "at-second",
+      "type": "共和国再建",
+      "sourceIds": [
+        "oenb"
+      ]
+    },
+    {
+      "fromId": "yu-socialist",
+      "toId": "yu-federal",
+      "type": "連邦解体・分岐",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-socialist",
+      "toId": "yu-croatia",
+      "type": "連邦解体・分岐",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-socialist",
+      "toId": "yu-slovenia",
+      "type": "連邦解体・分岐",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-socialist",
+      "toId": "yu-bosnia",
+      "type": "連邦解体・分岐",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-socialist",
+      "toId": "yu-macedonia",
+      "type": "連邦解体・分岐",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-federal",
+      "toId": "yu-union",
+      "type": "憲章採択・改称",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-union",
+      "toId": "yu-serbia",
+      "type": "国連加盟国資格の継続",
+      "sourceIds": [
+        "un-yu"
+      ]
+    },
+    {
+      "fromId": "yu-union",
+      "toId": "yu-montenegro",
+      "type": "分離独立",
+      "sourceIds": [
+        "un-yu"
+      ]
+    }
+  ],
+  "currencies": {
+    "yen": {
+      "name": "円",
+      "atlasKeys": [
+        "japan-meiji-yen",
+        "japan-wartime-yen",
+        "japan-modern-yen",
+        "japan-f-series"
+      ]
+    },
+    "papiermark": {
+      "name": "パピエルマルク",
+      "atlasKeys": [
+        "germany-papiermark"
+      ]
+    },
+    "rentenmark": {
+      "name": "レンテンマルク",
+      "atlasKeys": [
+        "germany-rentenmark"
+      ]
+    },
+    "reichsmark": {
+      "name": "ライヒスマルク",
+      "atlasKeys": [
+        "germany-reichsmark"
+      ]
+    },
+    "ddr-mark": {
+      "name": "東ドイツ・マルク",
+      "atlasKeys": [
+        "germany-ddr-mark"
+      ]
+    },
+    "dm": {
+      "name": "ドイツ・マルク",
+      "atlasKeys": [
+        "germany-deutsche-mark"
+      ]
+    },
+    "euro": {
+      "name": "ユーロ",
+      "atlasKeys": [
+        "germany-euro"
+      ]
+    },
+    "old-twd": {
+      "name": "旧台湾ドル",
+      "atlasKeys": []
+    },
+    "twd": {
+      "name": "新台湾ドル",
+      "atlasKeys": [
+        "roc-new-taiwan-dollar"
+      ]
+    },
+    "rub-old": {
+      "name": "デノミネーション前のロシア・ルーブル",
+      "atlasKeys": []
+    },
+    "rub": {
+      "name": "デノミネーション後のロシア・ルーブル",
+      "atlasKeys": [
+        "russia-federation-ruble-1997"
+      ]
+    },
+    "austrian-krone": {
+      "name": "オーストリア・クローネ",
+      "atlasKeys": [
+        "austria-republic-krone"
+      ]
+    },
+    "schilling-first": {
+      "name": "旧シリング",
+      "atlasKeys": []
+    },
+    "schilling": {
+      "name": "戦後のシリング",
+      "atlasKeys": [
+        "austria-schilling"
+      ]
+    },
+    "sfr-dinar": {
+      "name": "社会主義連邦期のユーゴスラビア・ディナール",
+      "atlasKeys": [
+        "yugoslavia-sfr-dinar"
+      ]
+    },
+    "fr-dinar": {
+      "name": "連邦共和国期のユーゴスラビア・ディナール",
+      "atlasKeys": [
+        "yugoslavia-federal-dinar"
+      ]
+    }
+  },
+  "events": {
+    "yen-start": {
+      "countryId": "japan",
+      "date": "1871-06",
+      "category": "制度導入",
+      "title": "新貨条例",
+      "description": "円・銭・厘を単位とする制度が定められました。",
+      "sourceIds": [
+        "boj-history"
+      ],
+      "beforeIds": [],
+      "afterIds": [
+        "yen"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "jp-meiji"
+      ]
+    },
+    "boj-created": {
+      "countryId": "japan",
+      "date": "1882-10",
+      "category": "中央銀行",
+      "title": "日本銀行の開業",
+      "description": "日本銀行が営業を開始しました。",
+      "sourceIds": [
+        "boj-history"
+      ],
+      "beforeIds": [],
+      "afterIds": [
+        "yen"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "jp-meiji"
+      ]
+    },
+    "boj-first-notes": {
+      "countryId": "japan",
+      "date": "1885",
+      "category": "発券開始",
+      "title": "日本銀行兌換銀券",
+      "description": "日本銀行が銀との兌換を保証する銀行券を発行しました。",
+      "sourceIds": [
+        "boj-museum"
+      ],
+      "beforeIds": [
+        "yen"
+      ],
+      "afterIds": [
+        "yen"
+      ],
+      "exchange": "",
+      "noteIds": [
+        "jp-1-1885"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "jp-meiji"
+      ]
+    },
+    "jp-surrender": {
+      "countryId": "japan",
+      "date": "1945-09-02",
+      "category": "戦争",
+      "title": "降伏文書調印",
+      "description": "日本政府の全権が降伏文書に調印しました。",
+      "sourceIds": [
+        "ndl"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "jp-empire"
+      ]
+    },
+    "jp-constitution": {
+      "countryId": "japan",
+      "date": "1947-05-03",
+      "category": "政体変更",
+      "title": "日本国憲法の施行",
+      "description": "憲法体制が切り替わりました。",
+      "sourceIds": [
+        "ndl"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "jp-empire",
+        "jp-constitutional"
+      ]
+    },
+    "yen-f": {
+      "countryId": "japan",
+      "date": "2024-07-03",
+      "category": "改刷",
+      "title": "F号券の発行開始",
+      "description": "一万円、五千円、千円の新様式が発行されました。",
+      "sourceIds": [
+        "boj-f"
+      ],
+      "beforeIds": [
+        "yen"
+      ],
+      "afterIds": [
+        "yen"
+      ],
+      "exchange": "",
+      "noteIds": [
+        "jp-10000-2024",
+        "jp-5000-2024",
+        "jp-1000-2024"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "jp-constitutional"
+      ]
+    },
+    "de-inflation": {
+      "countryId": "germany",
+      "date": "1923",
+      "category": "経済危機",
+      "title": "ハイパーインフレーション",
+      "description": "第一次世界大戦後の通貨危機の中で極端な高額面券が発行されました。",
+      "sourceIds": [
+        "bbk-rates",
+        "weimar"
+      ],
+      "beforeIds": [
+        "papiermark"
+      ],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [
+        "de-1000000000-1923"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-weimar"
+      ]
+    },
+    "de-renten": {
+      "countryId": "germany",
+      "date": "1923-11",
+      "category": "通貨改革",
+      "title": "レンテンマルク導入",
+      "description": "通貨を安定させるための改革が始まりました。",
+      "sourceIds": [
+        "weimar",
+        "bbk-rates"
+      ],
+      "beforeIds": [
+        "papiermark"
+      ],
+      "afterIds": [
+        "rentenmark"
+      ],
+      "exchange": "",
+      "noteIds": [
+        "de-1000000000-1923"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-weimar"
+      ]
+    },
+    "de-occupation-issues": {
+      "countryId": "germany",
+      "date": "1940",
+      "category": "占領地通貨",
+      "title": "ライヒ信用金庫券",
+      "description": "収蔵券は占領地決済のための系統に属します。",
+      "sourceIds": [
+        "bis-1941"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [
+        "de-1-1940"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-ns"
+      ]
+    },
+    "de-dm": {
+      "countryId": "germany",
+      "date": "1948-06-20",
+      "category": "通貨改革",
+      "title": "西側占領地域の通貨改革",
+      "description": "西側地域でドイツ・マルクが導入されました。換算条件は資産・契約の種類によって異なりました。",
+      "sourceIds": [
+        "bbk",
+        "bbk-rates"
+      ],
+      "beforeIds": [
+        "reichsmark"
+      ],
+      "afterIds": [
+        "dm"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-occupation",
+        "de-west"
+      ]
+    },
+    "de-monetary-union": {
+      "countryId": "germany",
+      "date": "1990-07-01",
+      "category": "通貨統合",
+      "title": "東西ドイツの通貨統合",
+      "description": "ドイツ・マルクの通用範囲が東側へ広がりました。",
+      "sourceIds": [
+        "bbk",
+        "bbk-union"
+      ],
+      "beforeIds": [
+        "ddr-mark",
+        "dm"
+      ],
+      "afterIds": [
+        "dm"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-west",
+        "de-east"
+      ]
+    },
+    "de-reunification": {
+      "countryId": "germany",
+      "date": "1990-10-03",
+      "category": "統合",
+      "title": "ドイツ再統一",
+      "description": "通貨統合に続いて政治的統一が実現しました。",
+      "sourceIds": [
+        "unity"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-west",
+        "de-east",
+        "de-unified"
+      ]
+    },
+    "de-euro": {
+      "countryId": "germany",
+      "date": "2002-01-01",
+      "category": "通貨統合",
+      "title": "ユーロ現金の導入",
+      "description": "1999年の会計通貨導入に続き、現金が切り替わりました。",
+      "sourceIds": [
+        "bbk",
+        "bbk-rates",
+        "ecb"
+      ],
+      "beforeIds": [
+        "dm"
+      ],
+      "afterIds": [
+        "euro"
+      ],
+      "exchange": "1ユーロ＝1.95583ドイツ・マルク",
+      "noteIds": [],
+      "referenceIds": [
+        "euro-first-five"
+      ],
+      "regimeIds": [
+        "de-unified"
+      ]
+    },
+    "cn-revolution": {
+      "countryId": "china",
+      "date": "1949-10-01",
+      "category": "建国",
+      "title": "中華人民共和国の成立宣言",
+      "description": "国共内戦の帰結として大陸で新たな国家の成立が宣言されました。",
+      "sourceIds": [
+        "china"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "cn-roc",
+        "cn-prc"
+      ]
+    },
+    "cn-twd": {
+      "countryId": "china",
+      "date": "1949-06-15",
+      "category": "通貨改革",
+      "title": "新台湾ドル券の発行開始",
+      "description": "台湾銀行銘の新台湾ドル券が発行されました。",
+      "sourceIds": [
+        "cbc"
+      ],
+      "beforeIds": [
+        "old-twd"
+      ],
+      "afterIds": [
+        "twd"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "cn-taiwan"
+      ]
+    },
+    "ru-un": {
+      "countryId": "russia",
+      "date": "1991-12-24",
+      "category": "国際機関",
+      "title": "国連への資格継続通知",
+      "description": "ロシア連邦はソ連の国連加盟国資格を継続する旨を通知しました。",
+      "sourceIds": [
+        "un-russia"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "ru-soviet",
+        "ru-federation"
+      ]
+    },
+    "ru-redenom": {
+      "countryId": "russia",
+      "date": "1998-01-01",
+      "category": "デノミネーション",
+      "title": "ロシア・ルーブルの切り下げ",
+      "description": "1997年銘の新券と旧券が1998年中に並行流通しました。",
+      "sourceIds": [
+        "cbr"
+      ],
+      "beforeIds": [
+        "rub-old"
+      ],
+      "afterIds": [
+        "rub"
+      ],
+      "exchange": "新1ルーブル＝旧1,000ルーブル",
+      "noteIds": [
+        "ru-10-1997"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "ru-federation"
+      ]
+    },
+    "at-schilling": {
+      "countryId": "austria",
+      "date": "1925-01-01",
+      "category": "通貨改革",
+      "title": "旧シリング導入",
+      "description": "クローネからシリングに切り替えられました。",
+      "sourceIds": [
+        "oenb-report"
+      ],
+      "beforeIds": [
+        "austrian-krone"
+      ],
+      "afterIds": [
+        "schilling-first"
+      ],
+      "exchange": "1シリング＝10,000クローネ",
+      "noteIds": [
+        "at-50-1919"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "at-first"
+      ]
+    },
+    "at-reichsmark": {
+      "countryId": "austria",
+      "date": "1938-03-17",
+      "category": "通貨改革",
+      "title": "併合下のライヒスマルク導入",
+      "description": "併合後にライヒスマルクが法令で導入されました。",
+      "sourceIds": [
+        "oenb",
+        "oenb-report"
+      ],
+      "beforeIds": [
+        "schilling-first"
+      ],
+      "afterIds": [
+        "reichsmark"
+      ],
+      "exchange": "1ライヒスマルク＝1.50旧シリング",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "at-annexed"
+      ]
+    },
+    "at-schilling-restored": {
+      "countryId": "austria",
+      "date": "1945",
+      "category": "通貨改革",
+      "title": "戦後シリングの復活",
+      "description": "終戦後、オーストリアの通貨が再建されました。",
+      "sourceIds": [
+        "oenb"
+      ],
+      "beforeIds": [
+        "reichsmark"
+      ],
+      "afterIds": [
+        "schilling"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "at-second"
+      ]
+    },
+    "at-euro": {
+      "countryId": "austria",
+      "date": "2002-01-01",
+      "category": "通貨統合",
+      "title": "ユーロ現金の導入",
+      "description": "シリングからユーロ現金へ移行しました。",
+      "sourceIds": [
+        "oenb-report",
+        "ecb"
+      ],
+      "beforeIds": [
+        "schilling"
+      ],
+      "afterIds": [
+        "euro"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [
+        "euro-first-five"
+      ],
+      "regimeIds": [
+        "at-second"
+      ]
+    },
+    "yu-dissolve": {
+      "countryId": "yugoslavia",
+      "date": "1992",
+      "category": "国家解体",
+      "title": "社会主義連邦の解体",
+      "description": "複数の後継国が成立し、ディナールの発行主体も変わりました。この比較は交換条件の記録を含みません。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "beforeIds": [
+        "sfr-dinar"
+      ],
+      "afterIds": [
+        "fr-dinar"
+      ],
+      "exchange": "",
+      "noteIds": [
+        "yu-10-1981",
+        "sheet-yu-1993"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "yu-socialist",
+        "yu-federal"
+      ]
+    },
+    "yu-new-name": {
+      "countryId": "yugoslavia",
+      "date": "2003-02-04",
+      "category": "改称",
+      "title": "セルビア・モンテネグロへ",
+      "description": "憲章の採択・公布を経て連邦共和国が改称しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "yu-federal",
+        "yu-union"
+      ]
+    },
+    "yu-montenegro": {
+      "countryId": "yugoslavia",
+      "date": "2006-06-03",
+      "category": "分離独立",
+      "title": "モンテネグロ独立宣言",
+      "description": "住民投票を経て独立を宣言しました。",
+      "sourceIds": [
+        "un-yu"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "yu-union",
+        "yu-montenegro"
+      ]
+    },
+    "de-reichsmark": {
+      "countryId": "germany",
+      "date": "1924-10-11",
+      "category": "通貨制度",
+      "title": "ライヒスマルク導入",
+      "description": "通貨安定化に続き、ライヒスマルクが導入されました。",
+      "sourceIds": [
+        "bbk-rates"
+      ],
+      "beforeIds": [
+        "rentenmark"
+      ],
+      "afterIds": [
+        "reichsmark"
+      ],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "de-weimar"
+      ]
+    }
+  },
+  "references": {
+    "euro-first-five": {
+      "title": "第1シリーズ 5ユーロ券",
+      "date": "2002",
+      "sourceIds": [
+        "ecb"
+      ],
+      "description": "現金統合時の最小額面。公開収蔵台帳から独立した参照資料。"
+    }
+  },
+  "contemporaries": [
+    {
+      "name": "大日本帝国",
+      "year": 1943,
+      "regimeId": "jp-empire",
+      "atlasKey": "japan-wartime-yen",
+      "sourceIds": [
+        "ww2"
+      ]
+    },
+    {
+      "name": "満洲国",
+      "year": 1943,
+      "regimeId": "cn-manchukuo",
+      "atlasKey": "manchukuo-yuan",
+      "sourceIds": [
+        "manchukuo"
+      ]
+    },
+    {
+      "name": "中華民国",
+      "year": 1943,
+      "regimeId": "cn-roc",
+      "sourceIds": [
+        "manchukuo"
+      ]
+    },
+    {
+      "name": "ナチス・ドイツ",
+      "year": 1943,
+      "regimeId": "de-ns",
+      "sourceIds": [
+        "ww2"
+      ]
+    },
+    {
+      "name": "ソビエト連邦",
+      "year": 1943,
+      "regimeId": "ru-soviet",
+      "sourceIds": [
+        "ww2"
+      ]
+    },
+    {
+      "name": "アメリカ合衆国",
+      "year": 1943,
+      "sourceIds": [
+        "ww2"
+      ]
+    },
+    {
+      "name": "イギリス",
+      "year": 1943,
+      "sourceIds": [
+        "ww2"
+      ]
+    },
+    {
+      "name": "ロシア連邦",
+      "year": 1998,
+      "regimeId": "ru-federation",
+      "sourceIds": [
+        "cbr"
+      ]
+    },
+    {
+      "name": "日本国",
+      "year": 2024,
+      "regimeId": "jp-constitutional",
+      "atlasKey": "japan-f-series",
+      "sourceIds": [
+        "boj-f"
+      ]
+    }
+  ],
+  "datedNotes": [
+    {
+      "noteId": "jp-10000-2024",
+      "contemporaryName": "日本国",
+      "issueYear": 2024,
+      "sourceIds": [
+        "boj-f"
+      ]
+    },
+    {
+      "noteId": "jp-5000-2024",
+      "contemporaryName": "日本国",
+      "issueYear": 2024,
+      "sourceIds": [
+        "boj-f"
+      ]
+    },
+    {
+      "noteId": "jp-1000-2024",
+      "contemporaryName": "日本国",
+      "issueYear": 2024,
+      "sourceIds": [
+        "boj-f"
+      ]
+    },
+    {
+      "noteId": "jp-1-1943",
+      "contemporaryName": "大日本帝国",
+      "issueYear": 1943,
+      "sourceIds": [
+        "npb"
+      ]
+    },
+    {
+      "noteId": "ru-10-1997",
+      "contemporaryName": "ロシア連邦",
+      "issueYear": 1998,
+      "circulationFrom": 1998,
+      "circulationTo": 1998,
+      "circulationEvidence": "1998年の並行流通を確認",
+      "sourceIds": [
+        "cbr"
+      ]
+    }
+  ]
+}

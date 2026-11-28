@@ -9,6 +9,7 @@
     <title>World Banknote Archive</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script src="museum.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body class="static-snapshot">
@@ -24,7 +25,10 @@
 
         <nav class="primary-nav">
           <button class="nav-item is-active" type="button" data-view-target="dashboard" aria-current="page">
-            <span class="nav-icon" aria-hidden="true">⌂</span><span>概況</span>
+            <span class="nav-icon" aria-hidden="true">⌖</span><span>歴史地図</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="history">
+            <span class="nav-icon" aria-hidden="true">⤳</span><span>国家史</span>
           </button>
           <button class="nav-item" type="button" data-view-target="collection">
             <span class="nav-icon" aria-hidden="true">▤</span><span>収蔵台帳</span>
@@ -115,6 +119,7 @@
                     </header>
                     <div class="currency-chronology-list" id="currencyChronologyList" role="listbox" aria-label="紙幣・通貨期"></div>
                   </section>
+                  <button class="button button-light map-museum-button" id="mapMuseumHistory" type="button" hidden>国家史を読む</button>
                   <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収集済み紙幣を見る <span aria-hidden="true">→</span></button>
                 </div>
 
@@ -157,6 +162,12 @@
                 </div>
               </div>
             </section>
+          </section>
+
+          <section class="view museum-view" id="view-history" data-view="history">
+            <div class="museum-actions" id="museumTabs" aria-label="国家史の閲覧方法"></div>
+            <label class="museum-field" id="museumCountryField" hidden>国家史のテーマ<select id="museumCountry"></select></label>
+            <div id="museumHistoryContent"><p>国家史を読み込んでいます…</p></div>
           </section>
 
           <section class="view" id="view-collection" data-view="collection">
@@ -365,6 +376,7 @@
             <dl class="public-note-facts" id="publicNoteFacts"></dl>
             <section class="public-note-story-section"><p class="eyebrow">HISTORICAL CONTEXT</p><h3>この紙幣の物語</h3><div id="publicNoteStory" class="public-note-story"></div></section>
             <section><p class="eyebrow">DESIGN MOTIFS</p><h3>券面のモチーフ</h3><p id="publicNoteMotifs"></p></section>
+            <section id="museumNoteLinks" hidden></section>
           </div>
         </div>
         <footer class="modal-footer"><span class="footer-spacer"></span><button class="button button-secondary" type="button" data-close-dialog="publicNoteDialog">閉じる</button></footer>

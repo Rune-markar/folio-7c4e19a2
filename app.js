@@ -33,6 +33,7 @@ function hasPublicRarityScore(item) {
 
 const viewMeta = {
   dashboard: ["HISTORICAL ATLAS", "紙幣の歴史地図"],
+  history: ["STATE & CURRENCY HISTORY", "国家史と通貨史"],
   collection: ["CATALOG", "収蔵台帳"],
   trades: ["TRADE LEDGER", "仕入れと売却"],
   storage: ["PHYSICAL STORAGE", "現物の保管"],
@@ -428,6 +429,8 @@ function switchView(view) {
   $("#viewEyebrow").textContent = viewMeta[view][0];
   $("#viewTitle").textContent = viewMeta[view][1];
   if (view === "collection") renderCollection();
+  if (view === "history") renderMuseumHistory();
+  if (museum.data) syncMuseumUrl(view);
   if (view === "dashboard") requestAnimationFrame(() => requestAnimationFrame(() => {
     centerActiveEra("auto");
     syncHorizontalPickers();
@@ -928,6 +931,7 @@ function attachMapInteractions() {
 
 async function renderAtlasMap() {
   const entry = selectedAtlasEntry();
+  syncMuseumAtlasLink(entry);
   const eraEntry = historicalAtlas.find((item) => item.era === appState.atlasEra);
   const mapYear = entry?.mapYear ?? eraEntry.mapYear;
   const regionBounds = !entry && appState.atlasRegion ? atlasRegionViews.get(appState.atlasRegion) : null;
@@ -1270,7 +1274,9 @@ function openPublicNote(item) {
     ...(item.issueType ? [["発行区分", item.issueType]] : []),
     ["通貨", item.currency],
     ["額面", item.denomination],
-    ["発行年・年代", item.year || "不明"],
+    ["台帳上の年代・年銘", item.year || "不明"],
+    ...museumNoteDateFacts(item),
+    ["カタログ番号", item.catalogNumber || "未確認"],
     ["シリーズ", item.series || "未記録"],
     ["国家・体制", item.stateStatus || "未記録"]
   ];
@@ -1278,6 +1284,7 @@ function openPublicNote(item) {
   renderPublicNoteStory(item.story);
   const motifs = item.motifs || "";
   $("#publicNoteMotifs").textContent = motifs || "モチーフはまだ登録されていません。";
+  renderMuseumNoteLinks(item);
   $("#publicNoteDialog").showModal();
 }
 
@@ -1625,11 +1632,13 @@ function attachEvents() {
 
 async function init() {
   attachEvents();
+  attachMuseumEvents();
   refreshPublishedCommit();
   try {
     await refresh();
     $("#loadingState").hidden = true;
     $("#appViews").hidden = false;
+    void initMuseum();
     $("#statusDot").classList.add("is-online");
     $("#statusText").textContent = staticArchive ? "公開スナップショット" : "NAS台帳に接続";
   } catch (error) {

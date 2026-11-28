@@ -1,7 +1,10 @@
+import { isDeepStrictEqual } from "node:util";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+
+import { projectPublicSnapshot } from "./public-snapshot.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
@@ -103,9 +106,78 @@ for (const [family, entries] of families) {
   check(orders.every((order, index) => order === index + 1), `${family}: currencyOrderが1始まりの連番ではありません`);
 }
 
+const museum = JSON.parse(read("data/museum.json"));
+check(isDeepStrictEqual(data, projectPublicSnapshot(data)), "公開台帳に許可外の項目があります");
+check(museum.schemaVersion === 1, "博物館データのバージョンが不正です");
+const museumAtlasKeys = new Set(atlas.map((entry) => entry.currencyKey).filter(Boolean));
+const museumRegimeIds = new Set(museum.regimes.map(({ id }) => id));
+const validId = (id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
+const verifyLinks = (owner, ids, known) => {
+  for (const id of ids) check(known.has(id), `${owner}: 参照先が存在しません (${id})`);
+};
+const verifySources = (owner, ids) => {
+  check(ids.length > 0, `${owner}: 出典の登録が必要です`);
+  verifyLinks(owner, ids, new Set(Object.keys(museum.sources)));
+};
+for (const [id, [title, url]] of Object.entries(museum.sources)) {
+  check(validId(id) && title && url.startsWith("https://"), `${id}: 出典の名前またはURLが不正です`);
+}
+check(museumRegimeIds.size === museum.regimes.length, "政治体制IDが重複しています");
+for (const id of Object.keys(museum.countries)) {
+  check(validId(id) && museum.regimes.some((regime) => regime.countryId === id), `${id}: 政治体制がありません`);
+}
+for (const { id, countryId, sourceIds, atlasKeys, noteIds } of museum.regimes) {
+  check(validId(id) && Object.hasOwn(museum.countries, countryId), `${id}: 国家史への参照が不正です`);
+  verifySources(id, sourceIds);
+  verifyLinks(id, atlasKeys, museumAtlasKeys);
+  verifyLinks(id, noteIds, itemIds);
+}
+const edgeKeys = new Set();
+for (const { fromId, toId, type, sourceIds } of museum.relations) {
+  const edge = `${fromId} → ${toId} [${type}]`;
+  check(fromId !== toId && type && !edgeKeys.has(edge), `${edge}: 国家間関係が不正です`);
+  edgeKeys.add(edge);
+  verifyLinks(edge, [fromId, toId], museumRegimeIds);
+  verifySources(edge, sourceIds);
+}
+for (const [id, { atlasKeys }] of Object.entries(museum.currencies)) {
+  verifyLinks(id, atlasKeys, museumAtlasKeys);
+}
+for (const [id, event] of Object.entries(museum.events)) {
+  check(validId(id) && Object.hasOwn(museum.countries, event.countryId), `${id}: 出来事のIDまたは国家史が不正です`);
+  check(/^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/.test(event.date), `${id}: 年月日の形式が不正です`);
+  verifySources(id, event.sourceIds);
+  verifyLinks(id, [...event.beforeIds, ...event.afterIds], new Set(Object.keys(museum.currencies)));
+  verifyLinks(id, event.regimeIds, museumRegimeIds);
+  verifyLinks(id, event.noteIds, itemIds);
+  verifyLinks(id, event.referenceIds, new Set(Object.keys(museum.references)));
+}
+for (const [id, record] of Object.entries(museum.references)) {
+  check(!itemIds.has(id), `${id}: 参考資料のIDが収蔵台帳と重複しています`);
+  verifySources(id, record.sourceIds);
+}
+for (const record of museum.contemporaries) {
+  check(Number.isInteger(record.year), `${record.name}: 同時代比較年が不正です`);
+  verifySources(record.name, record.sourceIds);
+  if (record.atlasKey) verifyLinks(record.name, [record.atlasKey], museumAtlasKeys);
+  if (record.regimeId) verifyLinks(record.name, [record.regimeId], museumRegimeIds);
+}
+for (const record of museum.datedNotes) {
+  const { noteId, issueYear, circulationFrom, circulationTo, circulationEvidence } = record;
+  verifyLinks(noteId, [noteId], itemIds);
+  verifySources(noteId, record.sourceIds);
+  check(Number.isInteger(issueYear), `${noteId}: 発行年が不正です`);
+  check(museum.contemporaries.some(({ name }) => name === record.contemporaryName), `${noteId}: 同時代の体制が未登録です`);
+  if (circulationFrom != null || circulationTo != null || circulationEvidence) {
+    check(Number.isInteger(circulationFrom) && Number.isInteger(circulationTo) &&
+      issueYear <= circulationFrom && circulationFrom <= circulationTo && circulationEvidence, `${noteId}: 流通期間または根拠が不正です`);
+  }
+}
+
 if (failures.length) {
   console.error(`AUDIT FAILED (${failures.length})`);
   failures.forEach((failure) => console.error(`- ${failure}`));
   process.exit(1);
 }
 console.log(`AUDIT OK: ${data.items.length} items, ${atlas.length} atlas entries, ${imageRightsReviewIds.size} image sets under rights review`);
+console.log(`MUSEUM AUDIT OK: ${museum.regimes.length} regime nodes, ${museum.relations.length} edges, ${Object.keys(museum.events).length} events`);
