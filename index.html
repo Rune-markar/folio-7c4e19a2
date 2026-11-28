@@ -10,6 +10,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="museum.js" defer></script>
+    <script src="museum-gallery.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body class="static-snapshot">
@@ -32,6 +33,12 @@
           </button>
           <button class="nav-item" type="button" data-view-target="collection">
             <span class="nav-icon" aria-hidden="true">▤</span><span>収蔵台帳</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="exhibits">
+            <span class="nav-icon" aria-hidden="true">◇</span><span>展示室</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="directory">
+            <span class="nav-icon" aria-hidden="true">▥</span><span>事典</span>
           </button>
           <button class="nav-item" type="button" data-view-target="trades">
             <span class="nav-icon" aria-hidden="true">↔</span><span>売買</span>
@@ -200,6 +207,10 @@
             </aside>
             <div class="source-ribbon" id="sourceRibbon" hidden></div>
             <div class="collection-summary" id="collectionSummary"></div>
+            <div class="museum-actions museum-collection-actions" id="museumCollectionActions" hidden>
+              <button class="button button-light" type="button" data-view-target="compare">比較鑑賞</button>
+              <button class="button button-light" type="button" data-open-catalogue="collection">現在の一覧を図録にする</button>
+            </div>
             <details class="museum-panel museum-collection-goals" id="museumCollectionGoals" hidden>
               <summary>公開収集目標・未登録資料</summary>
               <div id="museumCollectionGoalsContent"></div>
@@ -221,6 +232,42 @@
               </div>
             </details>
             <div class="collection-grid" id="collectionGrid"></div>
+          </section>
+
+          <section class="view museum-view" id="view-exhibits" data-view="exhibits">
+            <div id="museumExhibitsContent"><p>展示室を読み込んでいます…</p></div>
+          </section>
+
+          <section class="view museum-view" id="view-directory" data-view="directory">
+            <div class="museum-actions" id="museumDirectoryTabs" aria-label="事典の分類" hidden>
+              <button class="button button-light" type="button" data-museum-directory="people">人物</button>
+              <button class="button button-light" type="button" data-museum-directory="places">史跡</button>
+              <button class="button button-light" type="button" data-museum-directory="techniques">製造技術</button>
+            </div>
+            <label class="museum-field" id="museumDirectoryField" hidden>事典内を検索<input id="museumDirectorySearch" type="search"></label>
+            <div class="museum-comparison" id="museumDirectoryResults"><p>事典を読み込んでいます…</p></div>
+          </section>
+
+          <section class="view museum-view" id="view-compare" data-view="compare">
+            <button class="button button-light" type="button" data-view-target="collection">収蔵台帳へ</button>
+            <div class="museum-compare-grid">
+              <label class="museum-field">比較する紙幣 1<select data-compare-slot="0"><option value="">資料を選ぶ</option></select></label>
+              <label class="museum-field">比較する紙幣 2<select data-compare-slot="1"><option value="">資料を選ぶ</option></select></label>
+            </div>
+            <div class="museum-actions" aria-label="表示する面">
+              <button class="button button-light" type="button" data-compare-side="front" aria-pressed="true">表面</button>
+              <button class="button button-light" type="button" data-compare-side="back" aria-pressed="false">裏面</button>
+            </div>
+            <div id="museumCompareResults"></div>
+          </section>
+
+          <section class="view museum-view museum-print" id="view-catalogue" data-view="catalogue">
+            <div class="museum-actions museum-print-actions">
+              <button class="button button-light" type="button" data-view-target="collection">収蔵台帳へ</button>
+              <button class="button button-primary" id="printMuseumCatalogue" type="button">印刷・PDFに保存</button>
+            </div>
+            <h3 id="museumCatalogueHeading"></h3>
+            <div id="museumCatalogueContent"></div>
           </section>
 
           <section class="view" id="view-trades" data-view="trades">
@@ -385,6 +432,7 @@
             <section class="public-note-story-section"><p class="eyebrow">HISTORICAL CONTEXT</p><h3>この紙幣の物語</h3><div id="publicNoteStory" class="public-note-story"></div></section>
             <section><p class="eyebrow">DESIGN MOTIFS</p><h3>券面のモチーフ</h3><p id="publicNoteMotifs"></p></section>
             <section id="museumNoteLinks" hidden></section>
+            <div class="museum-actions" id="museumGalleryLinks"></div>
           </div>
         </div>
         <footer class="modal-footer"><span class="footer-spacer"></span><button class="button button-secondary" type="button" data-close-dialog="publicNoteDialog">閉じる</button></footer>
@@ -423,5 +471,9 @@
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="modal museum-zoom" id="museumZoom" aria-label="紙幣画像の拡大">
+      <div class="museum-actions"><button class="button button-light" type="button" data-close-dialog="museumZoom">閉じる</button></div>
+      <img id="museumZoomImage" alt="">
+    </dialog>
   </body>
 </html>

@@ -100,6 +100,34 @@
     "bis-1941": [
       "国際決済銀行 1941年年次報告",
       "https://www.bis.org/publ/arpdf/archive/ar1941_de.pdf"
+    ],
+    "npb-notes": [
+      "国立印刷局「お札の基本情報」",
+      "https://www.npb.go.jp/product_service/intro/kihon.html"
+    ],
+    "boj-current": [
+      "日本銀行「現在発行されている銀行券・貨幣」",
+      "https://www.boj.or.jp/note_tfjgs/note/valid/issue.htm"
+    ],
+    "portrait-selection": [
+      "財務省資料「紙幣の肖像の選定理由」（津田塾大学掲載）",
+      "https://www.tsuda.ac.jp/event/2023/suqamb000000ajnv-att/shinsatu_shinpojiumu.pdf"
+    ],
+    "shibusawa": [
+      "渋沢栄一記念財団「渋沢栄一略歴」",
+      "https://www.shibusawa.or.jp/eiichi/eiichi.html"
+    ],
+    "tsuda": [
+      "津田塾大学「津田塾の歴史」",
+      "https://www.tsuda.ac.jp/aboutus/history/"
+    ],
+    "kitasato": [
+      "北里柴三郎記念博物館「北里柴三郎の生涯」",
+      "https://www.kitasato.ac.jp/jp/kinen-shitsu/shibasaburo/lifetime.html"
+    ],
+    "tokyo-station": [
+      "Tokyo Station City「丸の内駅舎のみどころ」",
+      "https://www.tokyostationcity.com/learning/station_building/"
     ]
   },
   "countries": {
@@ -1603,5 +1631,291 @@
         }
       ]
     }
-  }
+  },
+  "exhibits": {
+    "wartime": {
+      "title": "大日本帝国と戦時通貨圏",
+      "description": "日本国内の円券と、占領地域向けの発券を、券面の表示と通貨単位から比較します。",
+      "noteIds": [
+        "jp-1-1943",
+        "ph-1-1943",
+        "cn-5-military-1938",
+        "manchukuo-50fen-1941"
+      ],
+      "eventIds": [
+        "jp-surrender"
+      ],
+      "atlasKeys": [
+        "japan-wartime-yen",
+        "philippines-japanese-occupation-peso",
+        "manchukuo-yuan"
+      ]
+    },
+    "german-states": {
+      "title": "ドイツ国家の興亡",
+      "description": "帝国のマルク、高額面化したパピエルマルク、占領地決済券から、紙幣に記された発券主体と政治体制の関係をたどります。",
+      "noteIds": [
+        "de-50-1906",
+        "de-1000000000-1923",
+        "de-1-1940"
+      ],
+      "eventIds": [
+        "de-inflation",
+        "de-dm",
+        "de-reunification",
+        "de-euro"
+      ],
+      "atlasKeys": [
+        "germany-goldmark",
+        "germany-papiermark",
+        "germany-euro"
+      ]
+    },
+    "inflation": {
+      "title": "世界のハイパーインフレーション",
+      "description": "ドイツとハンガリーの高額券を比較し、額面の桁や単位表記に表れた通貨危機を読み取ります。",
+      "noteIds": [
+        "de-100000-1923",
+        "de-1000000000-1923",
+        "hu-10000b-1946"
+      ],
+      "eventIds": [
+        "de-inflation",
+        "de-renten"
+      ],
+      "atlasKeys": [
+        "germany-papiermark"
+      ]
+    },
+    "former-states": {
+      "title": "消滅国家の紙幣",
+      "description": "連邦や帝国が解体された後、券面の国名や既発行券に重ねられた印から制度の変化を読み取ります。",
+      "noteIds": [
+        "at-50-1919",
+        "yu-10-1981",
+        "sheet-yu-1993"
+      ],
+      "eventIds": [
+        "at-schilling",
+        "yu-dissolve"
+      ],
+      "atlasKeys": [
+        "austria-republic-krone",
+        "yugoslavia-sfr-dinar"
+      ]
+    },
+    "limited-recognition": {
+      "title": "限定承認地域と自称国家の通貨",
+      "description": "沿ドニエストルの発券を取り上げます。券面上の発行主体と国際的地位は、それぞれ別の情報として記載します。",
+      "noteIds": [
+        "pmr-1-1994",
+        "pmr-1-2007"
+      ],
+      "eventIds": [],
+      "atlasKeys": [
+        "transnistria-ruble-1994",
+        "transnistria-ruble-2007"
+      ]
+    },
+    "soviet-successors": {
+      "title": "ソビエト連邦の崩壊と独立国家",
+      "description": "ロシア、ベラルーシ、ウクライナの券を見比べ、旧ソ連圏の発券制度の分岐をたどります。",
+      "noteIds": [
+        "ru-10-1997",
+        "by-100-1992",
+        "ua-1-1992"
+      ],
+      "eventIds": [
+        "ru-un",
+        "ru-redenom"
+      ],
+      "atlasKeys": [
+        "russia-soviet-ruble",
+        "russia-federation-ruble-1997"
+      ]
+    },
+    "monarchy": {
+      "title": "王侯貴族と君主制",
+      "description": "券面に用いられた君主の肖像を比較します。満洲国券の乾隆帝は発行当時の君主ではなく、過去の君主の表象です。",
+      "noteIds": [
+        "manchukuo-50fen-1941",
+        "gb-boe-1-1981",
+        "se-10-1966"
+      ],
+      "eventIds": [],
+      "atlasKeys": [
+        "manchukuo-yuan",
+        "united-kingdom-pound-1980s"
+      ]
+    },
+    "revolution": {
+      "title": "革命と政治体制",
+      "description": "中華民国券の孫文像とヴァイマル期の券を起点に、革命・共和国成立と通貨史の接点を読みます。",
+      "noteIds": [
+        "cn-10-1936",
+        "de-50-1920"
+      ],
+      "eventIds": [
+        "cn-revolution",
+        "de-renten"
+      ],
+      "atlasKeys": [
+        "roc-fabi",
+        "germany-papiermark"
+      ]
+    },
+    "myth": {
+      "title": "紙幣に描かれた神話・宗教",
+      "description": "大黒天、アレトゥーサといった図像に着目し、宗教や神話のモチーフが紙幣に採り入れられた例を比較します。",
+      "noteIds": [
+        "jp-1-1885",
+        "it-500-1966"
+      ],
+      "eventIds": [
+        "boj-first-notes"
+      ],
+      "atlasKeys": [
+        "japan-meiji-yen"
+      ]
+    },
+    "national-ideals": {
+      "title": "紙幣に描かれた国家の理想",
+      "description": "どの人物像・建物・産業が選ばれたかを手掛かりに、券面に表現された社会像を考えます。",
+      "noteIds": [
+        "jp-10000-2024",
+        "jp-5000-2024",
+        "yu-10-1981"
+      ],
+      "eventIds": [
+        "yen-f"
+      ],
+      "atlasKeys": [
+        "japan-f-series",
+        "yugoslavia-sfr-dinar"
+      ]
+    }
+  },
+  "people": {
+    "shibusawa": {
+      "name": "渋沢栄一",
+      "years": "1840–1931",
+      "country": "日本",
+      "role": "実業家",
+      "life": "明治政府の大蔵省に在籍した後、第一国立銀行をはじめとする企業や経済団体に関わりました。",
+      "achievements": "企業設立のほか、教育機関や社会公共事業を支援しました。",
+      "selection": "選定資料は近代産業の育成と日本の近代化への貢献を挙げています。",
+      "noteIds": [
+        "jp-10000-2024"
+      ],
+      "sourceIds": [
+        "shibusawa",
+        "npb-notes",
+        "portrait-selection"
+      ]
+    },
+    "tsuda": {
+      "name": "津田梅子",
+      "years": "1864–1929",
+      "country": "日本",
+      "role": "教育者",
+      "life": "米国に留学し、帰国後に女性の高等教育に取り組みました。",
+      "achievements": "1900年に女子英学塾（現在の津田塾大学）を創設しました。",
+      "selection": "選定資料は女性の活躍の機会を広げた功績を挙げています。",
+      "noteIds": [
+        "jp-5000-2024"
+      ],
+      "sourceIds": [
+        "tsuda",
+        "npb-notes",
+        "portrait-selection"
+      ]
+    },
+    "kitasato": {
+      "name": "北里柴三郎",
+      "years": "1853–1931",
+      "country": "日本",
+      "role": "細菌学者",
+      "life": "東京で医学を学び、ドイツでローベルト・コッホに師事しました。",
+      "achievements": "破傷風菌の純粋培養と血清療法の確立に携わりました。",
+      "selection": "選定資料は科学の発展や近代日本医学への貢献を挙げています。",
+      "noteIds": [
+        "jp-1000-2024"
+      ],
+      "sourceIds": [
+        "kitasato",
+        "npb-notes",
+        "portrait-selection"
+      ]
+    }
+  },
+  "places": {
+    "tokyo-station": {
+      "name": "東京駅 丸の内駅舎",
+      "kind": "歴史的建造物",
+      "location": "東京都千代田区 丸の内",
+      "description": "1914年に開業した東京駅の赤レンガ駅舎です。F一万円券の裏面に描かれています。",
+      "status": "現存。2012年に創建時の外観へ復原。国指定重要文化財。",
+      "mapQuery": "東京駅 丸の内駅舎",
+      "noteIds": [
+        "jp-10000-2024"
+      ],
+      "sourceIds": [
+        "tokyo-station",
+        "npb-notes"
+      ]
+    }
+  },
+  "techniques": {
+    "jp-10000-2024": {
+      "issuer": "日本銀行",
+      "printer": "国立印刷局",
+      "manufacturingCountry": "日本",
+      "widthMm": 160,
+      "heightMm": 76,
+      "printing": "凹版印刷（券面の一部）",
+      "watermark": "高精細すき入れ・すき入れバーパターン",
+      "security": "3Dホログラム",
+      "serial": "黒色",
+      "sourceIds": [
+        "npb",
+        "npb-notes",
+        "boj-current"
+      ]
+    },
+    "jp-5000-2024": {
+      "issuer": "日本銀行",
+      "printer": "国立印刷局",
+      "manufacturingCountry": "日本",
+      "widthMm": 156,
+      "heightMm": 76,
+      "printing": "凹版印刷（券面の一部）",
+      "watermark": "高精細すき入れ・すき入れバーパターン",
+      "security": "3Dホログラム",
+      "serial": "黒色",
+      "sourceIds": [
+        "npb",
+        "npb-notes",
+        "boj-current"
+      ]
+    },
+    "jp-1000-2024": {
+      "issuer": "日本銀行",
+      "printer": "国立印刷局",
+      "manufacturingCountry": "日本",
+      "widthMm": 150,
+      "heightMm": 76,
+      "printing": "凹版印刷（券面の一部）",
+      "watermark": "高精細すき入れ・すき入れバーパターン",
+      "security": "3Dホログラム",
+      "serial": "黒色",
+      "sourceIds": [
+        "npb",
+        "npb-notes",
+        "boj-current"
+      ]
+    }
+  },
+  "cataloguePrintImages": [
+    "pl-50-1988"
+  ]
 }

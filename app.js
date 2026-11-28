@@ -35,6 +35,10 @@ const viewMeta = {
   dashboard: ["HISTORICAL ATLAS", "紙幣の歴史地図"],
   history: ["STATE & CURRENCY HISTORY", "国家史と通貨史"],
   collection: ["CATALOG", "収蔵台帳"],
+  exhibits: ["EXHIBITIONS", "展示室"],
+  directory: ["ENCYCLOPEDIA", "紙幣事典"],
+  compare: ["COMPARE", "紙幣の比較鑑賞"],
+  catalogue: ["CATALOGUE", "収蔵品図録"],
   trades: ["TRADE LEDGER", "仕入れと売却"],
   storage: ["PHYSICAL STORAGE", "現物の保管"],
   settings: ["ARCHIVE CONTROL", "保存とNAS"]
@@ -413,6 +417,7 @@ function collectionStats() {
 
 function switchView(view) {
   appState.view = view;
+  document.body.classList.toggle("printing-catalogue", view === "catalogue");
   $$(".view").forEach((element) => {
     const active = element.dataset.view === view;
     element.classList.toggle("is-active", active);
@@ -422,7 +427,8 @@ function switchView(view) {
     }
   });
   $$(".nav-item").forEach((element) => {
-    const active = element.dataset.viewTarget === view;
+    const active = element.dataset.viewTarget === view ||
+      (["compare", "catalogue"].includes(view) && element.dataset.viewTarget === "collection");
     element.classList.toggle("is-active", active);
     if (active) element.setAttribute("aria-current", "page"); else element.removeAttribute("aria-current");
   });
@@ -430,6 +436,10 @@ function switchView(view) {
   $("#viewTitle").textContent = viewMeta[view][1];
   if (view === "collection") renderCollection();
   if (view === "history") renderMuseumHistory();
+  museumViewReady("exhibits", renderMuseumExhibits);
+  museumViewReady("directory", renderMuseumDirectory);
+  museumViewReady("compare", renderMuseumCompare);
+  museumViewReady("catalogue", renderMuseumCatalogue);
   if (museum.data) syncMuseumUrl(view);
   if (view === "dashboard") requestAnimationFrame(() => requestAnimationFrame(() => {
     centerActiveEra("auto");
@@ -1286,6 +1296,7 @@ function openPublicNote(item) {
   const motifs = item.motifs || "";
   $("#publicNoteMotifs").textContent = motifs || "モチーフはまだ登録されていません。";
   renderMuseumNoteLinks(item);
+  renderMuseumGalleryLinks(item);
   $("#publicNoteDialog").showModal();
 }
 
@@ -1634,6 +1645,7 @@ function attachEvents() {
 async function init() {
   attachEvents();
   attachMuseumEvents();
+  attachMuseumGalleryEvents();
   refreshPublishedCommit();
   try {
     await refresh();

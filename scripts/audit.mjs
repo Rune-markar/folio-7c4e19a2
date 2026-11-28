@@ -188,6 +188,31 @@ for (const [id, goal] of Object.entries(museum.goals)) {
   }
 }
 
+for (const [id, exhibit] of Object.entries(museum.exhibits)) {
+  check(validId(id) && exhibit.noteIds.length > 0, `${id}: 展示IDまたは代表資料が不正です`);
+  verifyLinks(id, exhibit.noteIds, itemIds);
+  verifyLinks(id, exhibit.atlasKeys, museumAtlasKeys);
+  verifyLinks(id, exhibit.eventIds, new Set(Object.keys(museum.events)));
+}
+for (const [id, record] of Object.entries({ ...museum.people, ...museum.places })) {
+  check(validId(id) && record.noteIds.length > 0, `${id}: 事典IDまたは関連紙幣が不正です`);
+  verifyLinks(id, record.noteIds, itemIds);
+  verifySources(id, record.sourceIds);
+}
+for (const [id, record] of Object.entries(museum.techniques)) {
+  verifyLinks(id, [id], itemIds);
+  verifySources(id, record.sourceIds);
+  check((record.widthMm == null && record.heightMm == null) ||
+    (Number.isFinite(record.widthMm) && record.widthMm > 0 && Number.isFinite(record.heightMm) && record.heightMm > 0),
+  `${id}: 寸法は正の幅と高さを組で登録してください`);
+}
+for (const id of museum.cataloguePrintImages) {
+  verifyLinks("公開図録", [id], itemIds);
+  check(!imageRightsReviewIds.has(id) &&
+    mediaSource.split("\n").some((line) => line.startsWith("| `" + id + "` |") && line.includes("CC0 1.0")),
+  `${id}: 公開図録向け CC0 画像の出典がありません`);
+}
+
 if (failures.length) {
   console.error(`AUDIT FAILED (${failures.length})`);
   failures.forEach((failure) => console.error(`- ${failure}`));

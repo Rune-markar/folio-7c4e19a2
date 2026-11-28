@@ -207,9 +207,17 @@ async function initMuseum() {
     syncMuseumAtlasLink(selectedAtlasEntry());
     renderMuseumCoverage(selectedAtlasEntry());
     renderMuseumGoals();
+    $("#museumCollectionActions").hidden = false;
+    $("#museumDirectoryField").hidden = false;
+    $("#museumDirectoryTabs").hidden = false;
+    museumViewReady("exhibits", renderMuseumExhibits);
+    museumViewReady("directory", renderMuseumDirectory);
     if (selected) showMuseumRegime(selected.id, false);
   } catch {
-    $("#museumHistoryContent").textContent = "国家史を読み込めませんでした。再読み込みしてお試しください。";
+    museum.data = null;
+    for (const id of ["museumHistoryContent", "museumExhibitsContent", "museumDirectoryResults"]) {
+      $(`#${id}`).textContent = "資料を読み込めませんでした。再読み込みしてお試しください。";
+    }
   }
 }
 
