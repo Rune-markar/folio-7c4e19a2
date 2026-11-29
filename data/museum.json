@@ -132,6 +132,10 @@
     "unity-treaty": [
       "ドイツ統一条約 第1条",
       "https://www.gesetze-im-internet.de/einigvtr/art_1.html"
+    ],
+    "cbr-10-1997": [
+      "ロシア中央銀行「1997年様式の10ルーブル銀行券」",
+      "https://www.cbr.ru/cash_circulation/banknotes/10rub/?tab.current=y1997"
     ]
   },
   "countries": {
@@ -1567,7 +1571,8 @@
       "issueYear": 2024,
       "sourceIds": [
         "boj-f"
-      ]
+      ],
+      "issueDate": "2024-07-03"
     },
     {
       "noteId": "jp-5000-2024",
@@ -1575,7 +1580,8 @@
       "issueYear": 2024,
       "sourceIds": [
         "boj-f"
-      ]
+      ],
+      "issueDate": "2024-07-03"
     },
     {
       "noteId": "jp-1000-2024",
@@ -1583,7 +1589,8 @@
       "issueYear": 2024,
       "sourceIds": [
         "boj-f"
-      ]
+      ],
+      "issueDate": "2024-07-03"
     },
     {
       "noteId": "jp-1-1943",
@@ -1601,8 +1608,12 @@
       "circulationTo": 1998,
       "circulationEvidence": "1998年の並行流通を確認",
       "sourceIds": [
-        "cbr"
-      ]
+        "cbr",
+        "cbr-10-1997"
+      ],
+      "issueDate": "1998-01-01",
+      "circulationFromMonth": "1998-01",
+      "circulationToMonth": "1998-12"
     }
   ],
   "goals": {
@@ -1920,9 +1931,21 @@
         "npb-notes",
         "boj-current"
       ]
+    },
+    "ru-10-1997": {
+      "issuer": "ロシア中央銀行",
+      "material": "綿紙",
+      "widthMm": 150,
+      "heightMm": 65,
+      "watermark": "左右の余白に局所透かし",
+      "security": "繊維と縦方向のセキュリティスレッド",
+      "sourceIds": [
+        "cbr-10-1997"
+      ]
     }
   },
   "cataloguePrintImages": [
     "pl-50-1988"
-  ]
+  ],
+  "coverageScopeStatus": {}
 }

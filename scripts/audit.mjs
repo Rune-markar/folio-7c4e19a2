@@ -162,16 +162,37 @@ for (const record of museum.contemporaries) {
   if (record.atlasKey) verifyLinks(record.name, [record.atlasKey], museumAtlasKeys);
   if (record.regimeId) verifyLinks(record.name, [record.regimeId], museumRegimeIds);
 }
+const isMonth = (value) => /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])$/.test(value);
+const isDate = (value) => {
+  if (typeof value !== "string" || !/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
 for (const record of museum.datedNotes) {
   const { noteId, issueYear, circulationFrom, circulationTo, circulationEvidence } = record;
   verifyLinks(noteId, [noteId], itemIds);
   verifySources(noteId, record.sourceIds);
   check(Number.isInteger(issueYear), `${noteId}: 発行年が不正です`);
+  if (record.issueDate != null) check(isDate(record.issueDate) && Number(record.issueDate.slice(0, 4)) === issueYear,
+    `${noteId}: 発行年月日が発行年と一致しません`);
+  if (record.circulationFromMonth != null || record.circulationToMonth != null) {
+    const from = record.circulationFromMonth;
+    const to = record.circulationToMonth;
+    check(isMonth(from) && isMonth(to) && from <= to &&
+      Number(from.slice(0, 4)) === circulationFrom && Number(to.slice(0, 4)) === circulationTo &&
+      (!record.issueDate || from >= record.issueDate.slice(0, 7)), `${noteId}: 流通年月が発行日または流通年と一致しません`);
+  }
   check(museum.contemporaries.some(({ name }) => name === record.contemporaryName), `${noteId}: 同時代の体制が未登録です`);
   if (circulationFrom != null || circulationTo != null || circulationEvidence) {
     check(Number.isInteger(circulationFrom) && Number.isInteger(circulationTo) &&
       issueYear <= circulationFrom && circulationFrom <= circulationTo && circulationEvidence, `${noteId}: 流通期間または根拠が不正です`);
   }
+}
+
+for (const [key, declaration] of Object.entries(museum.coverageScopeStatus)) {
+  const scope = scopes.get(key);
+  check(scope?.length === 0 && ["noPlan", "outOfScope"].includes(declaration.state), `${key}: 個別の収集区分が不正です`);
+  verifySources(key, declaration.sourceIds);
 }
 
 for (const [id, goal] of Object.entries(museum.goals)) {

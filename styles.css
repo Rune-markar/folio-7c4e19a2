@@ -722,3 +722,25 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .museum-exports { width: 100%; }
 .museum-exports summary { cursor: pointer; min-height: 36px; display: list-item; width: fit-content; }
 .museum-exports .museum-actions { margin-bottom: 8px; }
+
+.museum-period-form { align-items: end; }
+.museum-period-form .museum-field { margin: 0; }
+.museum-period-form input, .museum-period-form select { min-width: 6.5rem; }
+.museum-period-form + .museum-actions { margin-top: 8px; }
+.map-coverage-details { margin-block: 8px; color: #ede2bd; overflow-wrap: anywhere; font-size: .875rem; }
+.map-coverage-details summary { cursor: pointer; min-height: 36px; font-weight: 700; }
+.map-coverage-details ul { padding-inline-start: 1.25em; }
+.map-coverage-records li { margin-bottom: 6px; }
+.map-coverage-records button { display: block; text-align: start; text-decoration: underline; color: #fff9e5; background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.map-coverage-legend li::marker, .map-coverage-records span { color: var(--coverage-color, #e0e1e2); }
+.map-coverage-path { fill: var(--coverage-color, #e0e1e2); fill-opacity: .46; stroke: var(--coverage-color, #e0e1e2); stroke-width: 1.3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map-coverage-path.coverage-outline { fill: none; stroke-dasharray: 3 2; }
+.map-coverage-complete { --coverage-color: #a9e9b3; }
+.map-coverage-partial { --coverage-color: #ffdb84; }
+.map-coverage-planned { --coverage-color: #93d8ff; }
+.map-coverage-noPlan { --coverage-color: #d5bfd8; }
+.map-coverage-outOfScope { --coverage-color: #aaa6b5; }
+.map-coverage-unknown { --coverage-color: #e0e1e2; }
+.historical-border-data[data-coverage="planned"] .map-selected-border { stroke: #93d8ff; }
+.historical-border-data[data-coverage="noPlan"] .map-selected-border { stroke: #d5bfd8; }
+.historical-border-data[data-coverage="outOfScope"] .map-selected-border { stroke: #aaa6b5; }

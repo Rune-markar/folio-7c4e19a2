@@ -944,6 +944,8 @@ async function renderAtlasMap() {
   syncMuseumAtlasLink(entry);
   const eraEntry = historicalAtlas.find((item) => item.era === appState.atlasEra);
   const mapYear = entry?.mapYear ?? eraEntry.mapYear;
+  museum.coverageMap = null;
+  renderMuseumCoverage(entry);
   const regionBounds = !entry && appState.atlasRegion ? atlasRegionViews.get(appState.atlasRegion) : null;
   const requestId = ++historicalMapRequest;
   $("#historicalLabel").classList.remove("is-visible");
@@ -1031,6 +1033,7 @@ async function renderAtlasMap() {
       const precision = Number(feature.properties?.BORDERPRECISION || 3);
       return mapHighlightPath(feature, `map-selected-border map-highlight-entering precision-${precision}${entry?.territoryMode ? ` ${entry.territoryMode}` : ""}`, index);
     }), ...contextBoundaries.map((feature, index) => mapHighlightPath(feature, "map-context-boundary map-highlight-entering precision-1", selected.length + index)));
+    museum.coverageMap = { data, mapYear, era: appState.atlasEra };
     renderMuseumCoverage(entry);
     let camera = { x: 0, y: 0, scale: 1 };
     if (regionFeature) {

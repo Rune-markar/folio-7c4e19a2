@@ -4,7 +4,9 @@ const museum = {
   countryId: "",
   regimeId: "",
   tab: "history",
-  year: 1943
+  year: 1943,
+  month: "",
+  coverageMap: null
 };
 
 function museumSources(sourceIds) {
@@ -104,29 +106,58 @@ function museumRegimeDetails(regime, events) {
   </article>`;
 }
 
+function museumPeriod() {
+  return `${String(museum.year).padStart(4, "0")}${museum.month ? `-${museum.month}` : ""}`;
+}
+
 function museumContemporaryContent() {
   const { contemporaries, datedNotes } = museum.data;
-  const years = [...new Set(contemporaries.map(({ year }) => year))].sort((a, b) => a - b);
+  const period = museumPeriod();
+  const textPeriod = `${museum.year}年${museum.month ? `${Number(museum.month)}月` : ""}`;
   const selections = contemporaries.filter((record) => record.year === museum.year);
+  const yearOptions = [...new Set(contemporaries.map(({ year }) => year))].sort((a, b) => a - b);
+  const monthOptions = Array.from({ length: 12 }, (_, index) => {
+    const month = String(index + 1).padStart(2, "0");
+    return `<option value="${month}"${month === museum.month ? " selected" : ""}>${index + 1}月</option>`;
+  }).join("");
   return `<h3>同時代の世界</h3>
-    <p>出典を確認した年代と政治体制を掲載します。発行の記録、流通を確認した年、地図の境界資料年はそれぞれ記載します。</p>
-    ${museumAtlasEntries(selections.map((record) => record.atlasKey)).some((entry) => Number(entry.mapYear) === museum.year) ? `<button class="button button-light" type="button" data-museum-world-map="${museum.year}">${museum.year}年の歴史地図へ</button>` : ""}
-    <label class="museum-field">比較する年<select id="museumYear">${years.map((year) => `<option${year === museum.year ? " selected" : ""}>${year}</option>`).join("")}</select></label>
+    <p>出典のある発行・流通記録を年月別に表示します。</p>
+    <form class="museum-actions museum-period-form" id="museumPeriodForm">
+      <label class="museum-field">比較する年<input id="museumYear" name="year" type="number" min="1" max="9999" step="1" value="${museum.year}" required></label>
+      <label class="museum-field">比較する月<select id="museumMonth" name="month"><option value="">年間</option>${monthOptions}</select></label>
+      <button class="button button-primary" type="submit">比較を表示</button>
+    </form>
+    <div class="museum-actions" aria-label="資料が登録されている年">${yearOptions.map((year) =>
+      `<button class="museum-link" data-museum-quick-year="${year}" type="button">${year}年</button>`).join("")}</div>
+    <h4 id="museumPeriodHeading" tabindex="-1">${textPeriod}の記録</h4>
+    ${museum.month ? '<p class="museum-muted">政治体制はその年に登録のある資料を表示します。月まで確認できた紙幣だけを発行・流通欄に掲載します。地図の境界資料月日は各地図の基準日に従います。</p>' : ""}
+    ${historicalAtlas.some((entry) => Number(entry.era) === museum.year && entry.mapYear === museum.year) ? `<button class="button button-light" type="button" data-museum-world-map="${museum.year}">${museum.year}年の歴史地図へ</button>` : ""}
+    ${selections.length ? "" : '<p>この年の比較資料は未登録です。</p>'}
     <div class="museum-comparison">${selections.map((record) => {
       const notes = datedNotes.filter((note) => note.contemporaryName === record.name && note.issueYear <= museum.year);
-      const issued = notes.filter((note) => note.issueYear === museum.year);
-      const circulating = notes.filter((note) => note.circulationFrom <= museum.year && museum.year <= note.circulationTo);
+      const issued = notes.filter((note) => note.issueYear === museum.year && (!museum.month || note.issueDate?.slice(0, 7) === period));
+      const circulating = notes.filter((note) => museum.month
+        ? note.circulationFromMonth <= period && period <= note.circulationToMonth
+        : note.circulationFrom <= museum.year && museum.year <= note.circulationTo);
       const noteBlock = (note) => `${museumNoteButtons([note.noteId])}${museumSources(note.sourceIds)}`;
       return `<article class="museum-panel"><h4>${escapeHtml(record.name)}</h4>
         ${record.regimeId ? museumRegimeButton(museumRegime(record.regimeId), "国家史を読む") : ""}
         ${record.atlasKey ? `<div class="museum-actions">${museumAtlasButtons([record.atlasKey])}</div>` : ""}
-        <h5>${museum.year}年の発行を確認</h5>
+        <h5>${textPeriod}の発行を確認</h5>
         ${issued.length ? issued.map(noteBlock).join("") : '<p class="museum-muted">該当する確認済み収蔵品の登録はありません。</p>'}
-        <h5>${museum.year}年の流通を確認</h5>
+        <h5>${textPeriod}の流通を確認</h5>
         ${circulating.length ? circulating.map((note) => `<p>${escapeHtml(note.circulationEvidence)}</p>${noteBlock(note)}`).join("") : '<p class="museum-muted">流通の確認資料は未登録です。</p>'}
         ${museumSources(record.sourceIds)}
       </article>`;
     }).join("")}</div>`;
+}
+
+function showMuseumPeriod(year, month) {
+  museum.year = year;
+  museum.month = month;
+  renderMuseumHistory();
+  syncMuseumUrl("history");
+  $("#museumPeriodHeading").focus();
 }
 
 function renderMuseumHistory() {
@@ -170,7 +201,7 @@ function museumNoteRegimes(item) {
 function museumNoteDateFacts(item) {
   const note = museum.data?.datedNotes.find((note) => note.noteId === item.id);
   return note ? [
-    ["出典で確認した発行開始年", note.issueYear],
+    ["出典で確認した発行開始", note.issueDate || note.issueYear],
     ...(note.circulationEvidence ? [["流通の確認範囲", note.circulationEvidence]] : [])
   ] : [];
 }
@@ -199,7 +230,9 @@ async function initMuseum() {
     museum.data = await response.json();
     $("#museumCountry").innerHTML = Object.entries(museum.data.countries)
       .map(([id, [name]]) => `<option value="${id}">${escapeHtml(name)}</option>`).join("");
-    const selected = museumRegime(new URLSearchParams(location.search).get("history"));
+    const params = new URLSearchParams(location.search);
+    const period = /^(\d{4})(?:-(0[1-9]|1[0-2]))?$/.exec(params.get("world") || "");
+    const selected = museumRegime(params.get("history"));
     const regime = selected || museum.data.regimes[0];
     museum.countryId = regime.countryId;
     museum.regimeId = regime.id;
@@ -212,7 +245,12 @@ async function initMuseum() {
     $("#museumDirectoryTabs").hidden = false;
     museumViewReady("exhibits", renderMuseumExhibits);
     museumViewReady("directory", renderMuseumDirectory);
-    if (selected) showMuseumRegime(selected.id, false);
+    if (period && Number(period[1]) > 0) {
+      museum.year = Number(period[1]);
+      museum.month = period[2] || "";
+      museum.tab = "world";
+      switchView("history");
+    } else if (selected) showMuseumRegime(selected.id, false);
   } catch {
     museum.data = null;
     for (const id of ["museumHistoryContent", "museumExhibitsContent", "museumDirectoryResults"]) {
@@ -229,17 +267,17 @@ function attachMuseumEvents() {
     renderMuseumHistory();
     syncMuseumUrl("history");
   });
-  $("#museumHistoryContent").addEventListener("change", (event) => {
-    if (event.target.id !== "museumYear") return;
-    museum.year = Number(event.target.value);
-    renderMuseumHistory();
-    $("#museumYear").focus();
+  $("#museumHistoryContent").addEventListener("submit", (event) => {
+    if (event.target.id !== "museumPeriodForm") return;
+    event.preventDefault();
+    const form = new FormData(event.target);
+    showMuseumPeriod(Number(form.get("year")), form.get("month"));
   });
   document.addEventListener("click", (event) => {
     if (!museum.data) return;
-    const target = event.target.closest("[data-museum-regime], [data-museum-note], [data-museum-map], [data-museum-world-map], [data-museum-tab], [data-museum-event]");
+    const target = event.target.closest("[data-museum-regime], [data-museum-note], [data-museum-map], [data-museum-world-map], [data-museum-quick-year], [data-museum-coverage-overview], [data-museum-tab], [data-museum-event]");
     if (!target) return;
-    const { museumRegime: regimeId, museumNote: noteId, museumMap: mapKey, museumWorldMap: mapYear, museumTab: tab, museumEvent: eventId } = target.dataset;
+    const { museumRegime: regimeId, museumNote: noteId, museumMap: mapKey, museumWorldMap: mapYear, museumQuickYear: quickYear, museumCoverageOverview: overview, museumTab: tab, museumEvent: eventId } = target.dataset;
     if (regimeId) {
       target.closest("dialog")?.close();
       showMuseumRegime(regimeId);
@@ -255,9 +293,16 @@ function attachMuseumEvents() {
       if (!entry) return;
       switchView("dashboard");
       selectAtlasEntry(entry);
+    } else if (overview) {
+      applyMapCamera({ x: 0, y: 0, scale: 1 });
+      $(".world-map").focus({ preventScroll: true });
+      $(".world-map").scrollIntoView({ block: "nearest" });
+    } else if (quickYear) {
+      showMuseumPeriod(Number(quickYear), "");
     } else if (tab) {
       museum.tab = tab;
       renderMuseumHistory();
+      syncMuseumUrl("history");
       $(`[data-museum-tab="${tab}"]`).focus();
     } else if (eventId) {
       target.closest("dialog")?.close();
@@ -271,8 +316,10 @@ function attachMuseumEvents() {
 
 function syncMuseumUrl(view) {
   const url = new URL(location.href);
-  if (view === "history" && museum.regimeId) url.searchParams.set("history", museum.regimeId);
-  else url.searchParams.delete("history");
+  url.searchParams.delete("world");
+  url.searchParams.delete("history");
+  if (view === "history" && museum.tab === "world") url.searchParams.set("world", museumPeriod());
+  else if (view === "history" && museum.regimeId) url.searchParams.set("history", museum.regimeId);
   history.replaceState(null, "", url);
 }
 
@@ -307,21 +354,83 @@ function renderMuseumGoals() {
     }).join("")}</div>`;
 }
 
-function renderMuseumCoverage(entry) {
-  $("#mapCoverageControl").hidden = !museum.data;
-  const status = $("#mapCoverageStatus");
-  const layer = $("#historicalBorderData");
-  const enabled = Boolean(museum.data && $("#mapCoverageToggle").checked && entry);
-  status.hidden = !enabled;
-  delete layer.dataset.coverage;
-  if (!enabled) return;
+const museumCoverageLabels = {
+  complete: "収集目標達成",
+  partial: "一部保有",
+  planned: "未保有・公開目標あり",
+  noPlan: "未保有・収集計画なし",
+  outOfScope: "収集対象外",
+  unknown: "資料不足・未確認"
+};
+
+function museumCoverageFor(entry) {
   const owned = atlasCollectionItems(entry).filter(museumOwns).length;
   const goals = Object.values(museum.data.goals).filter((goal) => goal.atlasKey === entry.currencyKey);
   const progress = goals.map(museumGoalProgress);
   const complete = progress.length && progress.every(({ covered, total }) => covered === total);
-  layer.dataset.coverage = complete ? "complete" : owned ? "partial" : "unknown";
-  const count = `公開収蔵 ${owned}券種`;
-  status.textContent = progress.length
-    ? `${complete ? "公開目標達成" : "公開目標に不足あり"} · ${count} · ${progress.map(({ covered, total }) => `${covered}/${total}件`).join("・")}`
-    : `${count} · 対象範囲の確認済み目標なし`;
+  const declared = museum.data.coverageScopeStatus[atlasScopeKey(entry)];
+  const state = complete ? "complete" : owned ? "partial" : progress.length ? "planned" : declared?.state || "unknown";
+  return { entry, owned, progress, state, declared };
+}
+
+function renderMuseumCoverage(entry) {
+  $("#mapCoverageControl").hidden = !museum.data;
+  const status = $("#mapCoverageStatus");
+  const details = $("#mapCoverageDetails");
+  const borders = $("#historicalBorderData");
+  const overlay = $("#historicalCoverageData");
+  const enabled = Boolean(museum.data && $("#mapCoverageToggle").checked);
+  status.hidden = !enabled;
+  details.hidden = !enabled;
+  delete borders.dataset.coverage;
+  overlay.replaceChildren();
+  if (!enabled) return;
+
+  const entries = historicalAtlas.filter((item) => item.era === appState.atlasEra).map(museumCoverageFor);
+  const chosen = entry ? museumCoverageFor(entry) : null;
+  if (chosen) {
+    borders.dataset.coverage = chosen.state;
+    status.textContent = `${museumCoverageLabels[chosen.state]} · 公開収蔵 ${chosen.owned}券種${chosen.progress.length ? ` · ${chosen.progress.map(({ covered, total }) => `${covered}/${total}件`).join("・")}` : ""}`;
+  } else {
+    status.textContent = `${appState.atlasEra}年の公開台帳と照合した ${entries.length} 件の地図期`;
+  }
+
+  const context = museum.coverageMap;
+  const comparable = context?.era === appState.atlasEra;
+  const geometries = new Map();
+  if (comparable) {
+    const features = new Map(context.data.features.map((feature) => [feature.properties?.NAME, feature]));
+    for (const record of entries) {
+      const { entry: scope } = record;
+      if (scope.mapYear !== context.mapYear || scope.boundaryKey) continue;
+      for (const name of scope.featureNames || []) {
+        if (!features.has(name)) continue;
+        if (!geometries.has(name)) geometries.set(name, []);
+        geometries.get(name).push(record);
+      }
+    }
+    overlay.replaceChildren(...Array.from(geometries, ([name, records], index) => {
+      const states = new Set(records.map(({ state }) => state));
+      const tone = states.size === 1 ? records[0].state : "unknown";
+      const outline = records.some(({ entry: scope }) => scope.territoryMode === "outline-only") || states.size > 1;
+      const path = mapHighlightPath(features.get(name), `map-coverage-path map-coverage-${tone}${outline ? " coverage-outline" : ""}`, index);
+      path.dataset.coverageState = states.size === 1 ? tone : "mixed";
+      return path;
+    }));
+  }
+
+  const recorded = new Set(entries.map(({ state }) => state));
+  const legend = Object.entries(museumCoverageLabels).filter(([key]) => recorded.has(key))
+    .map(([key, label]) => `<li class="map-coverage-${key}">${label}</li>`).join("");
+  $("#mapCoverageContents").innerHTML = `
+    <p>${comparable ? `境界資料 ${context.mapYear}年。この境界資料で表示できる地図期を着色します。` : "境界資料を読み込んでいます。"} 同じ境界に複数の収集状況がある場合は、輪郭と期別一覧を表示します。</p>
+    <button class="button button-light" type="button" data-museum-coverage-overview="world">地図全体を表示</button>
+    <ul class="map-coverage-legend">${legend}</ul>
+    <ul class="map-coverage-records">${entries.map(({ entry: item, state, owned, declared }) => {
+      const index = historicalAtlas.indexOf(item);
+      return `<li><button type="button" data-atlas-entry-index="${index}">${escapeHtml(atlasPickerCountryName(item))} · ${escapeHtml(item.period)}</button>
+        <span class="map-coverage-${state}">${museumCoverageLabels[state]} · ${owned}券種</span>
+        ${declared?.sourceIds.length ? museumSources(declared.sourceIds) : ""}
+      </li>`;
+    }).join("")}</ul>`;
 }

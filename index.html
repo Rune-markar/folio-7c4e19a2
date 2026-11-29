@@ -130,6 +130,9 @@
                     <input type="checkbox" id="mapCoverageToggle"> 収集状況を表示
                   </label>
                   <p class="map-coverage-status" id="mapCoverageStatus" role="status" hidden></p>
+                  <details class="map-coverage-details" id="mapCoverageDetails" hidden>
+                    <summary>この年代の収集状況</summary><div id="mapCoverageContents"></div>
+                  </details>
                   <button class="button button-light map-museum-button" id="mapMuseumHistory" type="button" hidden>国家史を読む</button>
                   <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収集済み紙幣を見る <span aria-hidden="true">→</span></button>
                 </div>
@@ -161,6 +164,7 @@
                     <g class="graticule" aria-hidden="true"><path d="M0 240H1000M500 0V480"/><ellipse cx="500" cy="240" rx="430" ry="150"/><ellipse cx="500" cy="240" rx="430" ry="65"/></g>
                     <g class="map-camera" id="mapCamera">
                       <g class="historical-map-data" id="historicalMapData" aria-label="国を地図から選択"></g>
+                      <g id="historicalCoverageData" aria-hidden="true"></g>
                       <g class="historical-region-data" id="historicalRegionData" aria-hidden="true"></g>
                       <g class="historical-border-data" id="historicalBorderData" aria-hidden="true"></g>
                       <g class="historical-label" id="historicalLabel" aria-hidden="true">
