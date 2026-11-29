@@ -449,11 +449,7 @@ function switchView(view) {
 }
 
 function selectedAtlasEntry() {
-  if (appState.atlasCurrency) {
-    const currencyEntry = historicalAtlas.find((entry) => entry.currencyKey === appState.atlasCurrency);
-    if (currencyEntry) return currencyEntry;
-  }
-  return historicalAtlas.find((entry) => entry.era === appState.atlasEra && entry.country === appState.atlasCountry);
+  return atlasEntryFromSelection(appState.atlasEra, appState.atlasCountry, appState.atlasCurrency);
 }
 
 function atlasCountryName(entry) {
@@ -488,13 +484,26 @@ function latestAtlasEntryForFeatureName(featureName) {
     .sort((left, right) => Number(right.era) - Number(left.era) || Number(right.currencyOrder || 0) - Number(left.currencyOrder || 0))[0] || null;
 }
 
-function atlasEntryFromSelection(selection) {
-  if (!selection) return null;
-  if (selection.currency) {
-    const currencyEntry = historicalAtlas.find((entry) => entry.currencyKey === selection.currency);
+function atlasEntryFromSelection(era, country, currency) {
+  if (currency) {
+    const currencyEntry = historicalAtlas.find((entry) => entry.currencyKey === currency);
     if (currencyEntry) return currencyEntry;
   }
-  return historicalAtlas.find((entry) => entry.era === selection.era && entry.country === selection.country) || null;
+  return historicalAtlas.find((entry) => entry.era === era && entry.country === country);
+}
+
+function setAtlasEntry(entry) {
+  appState.atlasEra = entry.era;
+  appState.atlasRegion = atlasRegion(entry);
+  appState.atlasCountry = entry.country;
+  appState.atlasCurrency = entry.currencyKey || "";
+}
+
+function setAtlasRegion(era, region) {
+  appState.atlasEra = era;
+  appState.atlasRegion = region;
+  appState.atlasCountry = "";
+  appState.atlasCurrency = "";
 }
 
 function restoreAtlasSelection() {
@@ -511,29 +520,20 @@ function restoreAtlasSelection() {
     country: params.get("country") || "",
     currency: params.get("currency") || ""
   } : saved;
-  const requestedEntry = atlasEntryFromSelection(requested);
+  const requestedEntry = atlasEntryFromSelection(requested?.era, requested?.country, requested?.currency);
   if (requestedEntry) {
-    appState.atlasEra = requestedEntry.era;
-    appState.atlasRegion = atlasRegion(requestedEntry);
-    appState.atlasCountry = requestedEntry.country;
-    appState.atlasCurrency = requestedEntry.currencyKey || "";
+    setAtlasEntry(requestedEntry);
     return;
   }
-  if (requested?.era && historicalAtlas.some((entry) => entry.era === requested.era)) {
-    appState.atlasEra = requested.era;
-    const regions = historicalAtlas.filter((entry) => entry.era === requested.era).map(atlasRegion);
-    appState.atlasRegion = regions.includes(requested.region) ? requested.region : regions[0] || "";
+  const regions = historicalAtlas.filter((entry) => entry.era === requested?.era).map(atlasRegion);
+  if (regions.length) {
+    setAtlasRegion(requested.era, regions.includes(requested.region) ? requested.region : regions[0]);
     return;
   }
   const latestEntry = historicalAtlas
     .filter((entry) => atlasTimelineEras.has(entry.era))
     .sort((left, right) => Number(right.era) - Number(left.era))[0];
-  if (latestEntry) {
-    appState.atlasEra = latestEntry.era;
-    appState.atlasRegion = atlasRegion(latestEntry);
-    appState.atlasCountry = latestEntry.country;
-    appState.atlasCurrency = latestEntry.currencyKey || "";
-  }
+  if (latestEntry) setAtlasEntry(latestEntry);
 }
 
 function persistAtlasSelection() {
@@ -551,10 +551,13 @@ function persistAtlasSelection() {
 
 function selectAtlasEntry(entry) {
   if (!entry) return;
-  appState.atlasEra = entry.era;
-  appState.atlasRegion = atlasRegion(entry);
-  appState.atlasCountry = entry.country;
-  appState.atlasCurrency = entry.currencyKey || "";
+  setAtlasEntry(entry);
+  persistAtlasSelection();
+  renderDashboard();
+}
+
+function selectAtlasRegion(era, region) {
+  setAtlasRegion(era, region);
   persistAtlasSelection();
   renderDashboard();
 }
@@ -649,23 +652,23 @@ function renderDashboard() {
   $("#eraPickerValue").textContent = appState.atlasEra || "選択";
   $("#eraPickerSummary").textContent = `${eras.length}年代から選択`;
   $("#eraPickerTrigger").setAttribute("aria-label", `年代を選ぶ。現在は${appState.atlasEra || "未選択"}`);
-  const regions = Array.from(new Set(eraEntries.map(atlasRegion)));
-  if (appState.atlasRegion && !regions.includes(appState.atlasRegion)) {
-    appState.atlasRegion = "";
-    appState.atlasCountry = "";
-    appState.atlasCurrency = "";
+  const entriesByRegion = new Map();
+  for (const entry of eraEntries) {
+    const region = atlasRegion(entry);
+    if (!entriesByRegion.has(region)) entriesByRegion.set(region, new Map());
+    entriesByRegion.get(region).set(atlasPickerKey(entry), entry);
   }
-  $("#regionSymbols").innerHTML = regions.map((region) => {
-    const countryCount = new Set(eraEntries.filter((entry) => atlasRegion(entry) === region).map(atlasPickerKey)).size;
+  if (appState.atlasRegion && !entriesByRegion.has(appState.atlasRegion)) {
+    setAtlasRegion(appState.atlasEra, "");
+  }
+  $("#regionSymbols").innerHTML = Array.from(entriesByRegion, ([region, entries]) => {
     const active = region === appState.atlasRegion;
-    return `<button type="button" role="option" aria-selected="${active}" class="region-symbol${active ? " is-active" : ""}" data-atlas-region="${escapeHtml(region)}"><strong>${escapeHtml(region)}</strong><small>${countryCount}件の国名・通貨</small></button>`;
+    return `<button type="button" role="option" aria-selected="${active}" class="region-symbol${active ? " is-active" : ""}" data-atlas-region="${escapeHtml(region)}"><strong>${escapeHtml(region)}</strong><small>${entries.size}件の国名・通貨</small></button>`;
   }).join("");
   $("#regionPickerValue").textContent = appState.atlasRegion || "選択";
-  $("#regionPickerSummary").textContent = `${regions.length}地域から選択`;
+  $("#regionPickerSummary").textContent = `${entriesByRegion.size}地域から選択`;
   $("#regionPickerTrigger").setAttribute("aria-label", `地域を選ぶ。現在は${appState.atlasRegion || "未選択"}`);
-  const countries = Array.from(new Map(eraEntries
-    .filter((entry) => atlasRegion(entry) === appState.atlasRegion)
-    .map((entry) => [atlasPickerKey(entry), entry])).values());
+  const countries = Array.from(entriesByRegion.get(appState.atlasRegion)?.values() || []);
   $("#countrySymbols").innerHTML = appState.atlasRegion ? countries.map((entry) => {
     const count = atlasCollectionCount(entry);
     const active = entry.currencyKey ? entry.currencyKey === appState.atlasCurrency : entry.country === appState.atlasCountry;
@@ -847,6 +850,27 @@ function setMapBaseCamera(camera) {
 
 function resetMapCamera() {
   applyMapCamera(mapBaseCamera);
+}
+
+function mapCameraCenteredAt(x, y, scale) {
+  return { x: mapViewport.width / 2 - x * scale, y: mapViewport.height / 2 - y * scale, scale };
+}
+
+function showMapLabel(entry, scale, [markerX, markerY], markerScreenRadius, labelX, labelY) {
+  $("#mapGlow feGaussianBlur").setAttribute("stdDeviation", (7 / scale).toFixed(3));
+  const marker = $("#mapMarker");
+  marker.setAttribute("cx", markerX);
+  marker.setAttribute("cy", markerY);
+  marker.setAttribute("r", (markerScreenRadius / scale).toFixed(3));
+  marker.style.strokeWidth = `${(1.5 / scale).toFixed(3)}px`;
+  const label = $("#mapLabel");
+  label.setAttribute("x", labelX + 12 / scale);
+  label.setAttribute("y", labelY);
+  label.style.fontSize = `${(18 / scale).toFixed(3)}px`;
+  label.style.strokeWidth = `${(4.5 / scale).toFixed(3)}px`;
+  label.style.dominantBaseline = "middle";
+  label.textContent = entry.mapLabel || atlasCountryName(entry);
+  $("#historicalLabel").classList.add("is-visible");
 }
 
 function mapClientPoint(event) {
@@ -1043,7 +1067,7 @@ async function renderAtlasMap() {
       const scale = Math.max(1.35, Math.min(4.8, 260 / Math.max(width, height, 1)));
       const x = (bounds.minX + bounds.maxX) / 2;
       const y = (bounds.minY + bounds.maxY) / 2;
-      camera = { x: 500 - x * scale, y: 240 - y * scale, scale };
+      camera = mapCameraCenteredAt(x, y, scale);
     } else if (entry && selected.length) {
       const focus = projectedPolygonView(selected);
       const { bounds, x, y } = focus;
@@ -1053,39 +1077,14 @@ async function renderAtlasMap() {
       const scale = Math.max(1.4, Math.min(9, 180 / Math.max(span, 1)));
       const displayedMinorSpan = Math.min(width, height) * scale;
       const markerScreenRadius = Math.max(2.5, Math.min(4, displayedMinorSpan * 0.055));
-      const markerRadius = markerScreenRadius / scale;
-      const labelOffset = 12 / scale;
-      camera = { x: 500 - x * scale, y: 240 - y * scale, scale };
-      $("#mapGlow feGaussianBlur").setAttribute("stdDeviation", (7 / scale).toFixed(3));
+      camera = mapCameraCenteredAt(x, y, scale);
       const markerPoint = entry.markerCoordinates ? equalEarthPoint(entry.markerCoordinates) : [x, y];
-      $("#mapMarker").setAttribute("cx", markerPoint[0]);
-      $("#mapMarker").setAttribute("cy", markerPoint[1]);
-      $("#mapMarker").setAttribute("r", markerRadius.toFixed(3));
-      $("#mapMarker").style.strokeWidth = `${(1.5 / scale).toFixed(3)}px`;
-      $("#mapLabel").setAttribute("x", bounds.maxX + labelOffset);
-      $("#mapLabel").setAttribute("y", y);
-      $("#mapLabel").style.fontSize = `${(18 / scale).toFixed(3)}px`;
-      $("#mapLabel").style.strokeWidth = `${(4.5 / scale).toFixed(3)}px`;
-      $("#mapLabel").style.dominantBaseline = "middle";
-      $("#mapLabel").textContent = entry.mapLabel || atlasCountryName(entry);
-      $("#historicalLabel").classList.add("is-visible");
+      showMapLabel(entry, scale, markerPoint, markerScreenRadius, bounds.maxX, y);
     } else if (entry?.focusCoordinates) {
       const [x, y] = equalEarthPoint(entry.focusCoordinates);
       const scale = 7;
-      const markerRadius = 3.5 / scale;
-      camera = { x: 500 - x * scale, y: 240 - y * scale, scale };
-      $("#mapGlow feGaussianBlur").setAttribute("stdDeviation", (7 / scale).toFixed(3));
-      $("#mapMarker").setAttribute("cx", x);
-      $("#mapMarker").setAttribute("cy", y);
-      $("#mapMarker").setAttribute("r", markerRadius.toFixed(3));
-      $("#mapMarker").style.strokeWidth = `${(1.5 / scale).toFixed(3)}px`;
-      $("#mapLabel").setAttribute("x", x + 12 / scale);
-      $("#mapLabel").setAttribute("y", y);
-      $("#mapLabel").style.fontSize = `${(18 / scale).toFixed(3)}px`;
-      $("#mapLabel").style.strokeWidth = `${(4.5 / scale).toFixed(3)}px`;
-      $("#mapLabel").style.dominantBaseline = "middle";
-      $("#mapLabel").textContent = entry.mapLabel || atlasCountryName(entry);
-      $("#historicalLabel").classList.add("is-visible");
+      camera = mapCameraCenteredAt(x, y, scale);
+      showMapLabel(entry, scale, [x, y], 3.5, x, y);
     }
     setMapBaseCamera(camera);
     $("#mapDataStatus").textContent = entry && !selected.length ? (entry.focusCoordinates ? `${mapYear}年 · 位置表示` : "対象境界を特定できません") : `${mapYear}年 · ${data.features.length}地域`;
@@ -1513,22 +1512,14 @@ function attachEvents() {
     const eraTarget = event.target.closest("[data-atlas-era]");
     if (eraTarget) {
       eraTarget.closest("dialog")?.close();
-      appState.atlasEra = eraTarget.dataset.atlasEra;
-      const firstEntry = historicalAtlas.find((entry) => entry.era === appState.atlasEra);
-      appState.atlasRegion = firstEntry ? atlasRegion(firstEntry) : "";
-      appState.atlasCountry = "";
-      appState.atlasCurrency = "";
-      persistAtlasSelection();
-      renderDashboard();
+      const era = eraTarget.dataset.atlasEra;
+      const firstEntry = historicalAtlas.find((entry) => entry.era === era);
+      selectAtlasRegion(era, atlasRegion(firstEntry));
     }
     const regionTarget = event.target.closest("[data-atlas-region]");
     if (regionTarget) {
       regionTarget.closest("dialog")?.close();
-      appState.atlasRegion = regionTarget.dataset.atlasRegion;
-      appState.atlasCountry = "";
-      appState.atlasCurrency = "";
-      persistAtlasSelection();
-      renderDashboard();
+      selectAtlasRegion(appState.atlasEra, regionTarget.dataset.atlasRegion);
     }
     const countryTarget = event.target.closest("[data-atlas-entry-index]");
     if (countryTarget) {
@@ -1611,11 +1602,7 @@ function attachEvents() {
   $("#clearAtlasSelection").addEventListener("click", () => {
     const entry = selectedAtlasEntry();
     if (!entry) return;
-    appState.atlasRegion = atlasRegion(entry);
-    appState.atlasCountry = "";
-    appState.atlasCurrency = "";
-    persistAtlasSelection();
-    renderDashboard();
+    selectAtlasRegion(appState.atlasEra, atlasRegion(entry));
   });
   $("#addSaleButton").addEventListener("click", openSale);
   $("#noteForm").addEventListener("submit", saveNote);
