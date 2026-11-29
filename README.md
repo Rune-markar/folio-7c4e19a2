@@ -8,6 +8,11 @@ This repository publishes a read-only snapshot generated from the private NAS ar
 
 The URL slug is intentionally non-descriptive, but obscurity is not authentication. The published data is treated as public.
 
+## 開発の基本理念
+
+**国家・体制を表示するときは、対象の時代に対応する国旗を名称に併記する。**
+歴史地図、国家系譜図、関連国家へのリンク、同時代比較など、国や体制を識別する表示に適用する。旗の図案が変わった場合は、表示する制式・使用期間を明記する。共通の国旗が存在しない場合や根拠が足りない場合はその事情を記録し、史料として商船旗などを用いる場合は旗の種類を明記する。図案の出典と利用条件は [flags/SOURCE.md](flags/SOURCE.md) に記録する。
+
 ## 保有資料写真からの登録
 
 写真フォルダを使った棚卸し、既存登録との照合、公開用画像の選定、出典記録、検証、未確定資料の報告は [docs/BANKNOTE_REGISTRATION_WORKFLOW.md](docs/BANKNOTE_REGISTRATION_WORKFLOW.md) に従う。公開用画像の個別出典と利用条件は [media/SOURCE.md](media/SOURCE.md) に記録する。

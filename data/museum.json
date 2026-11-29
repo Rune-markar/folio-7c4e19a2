@@ -170,6 +170,8 @@
       "countryId": "japan",
       "name": "日本（明治期の制度整備）",
       "period": "1868–1890（憲法施行まで）",
+      "flag": "flags/japan-1870.svg",
+      "flagCaption": "1870年の制式",
       "description": "政府紙幣と国立銀行紙幣が併存した後、日本銀行が銀行券を発行し、紙幣の発行が一元化されていきました。",
       "sourceIds": [
         "boj-history",
@@ -185,6 +187,8 @@
       "countryId": "japan",
       "name": "大日本帝国憲法下の日本",
       "period": "1890–1947",
+      "flag": "flags/japan-1870.svg",
+      "flagCaption": "1870年の制式",
       "description": "大日本帝国憲法の施行後の体制です。1945年の降伏後、占領下で憲法改正が進められました。",
       "sourceIds": [
         "ndl",
@@ -200,6 +204,8 @@
       "countryId": "japan",
       "name": "日本国憲法下の日本",
       "period": "1947年以降",
+      "flag": "flags/japan.svg",
+      "flagCaption": "1999年以降の制式",
       "description": "1947年5月3日に日本国憲法が施行されました。円は引き続き使われ、2024年には3券種が改刷されました。",
       "sourceIds": [
         "ndl",
@@ -216,6 +222,8 @@
       "countryId": "germany",
       "name": "プロイセン王国",
       "period": "1701–1918",
+      "flag": "flags/prussia-1892.svg",
+      "flagCaption": "1892–1918年の旗",
       "description": "ドイツ帝国成立後も構成邦として存続し、帝国の政治・軍事で大きな役割を持ちました。",
       "sourceIds": [
         "prussia",
@@ -229,6 +237,7 @@
       "countryId": "germany",
       "name": "ドイツ帝国",
       "period": "1871–1918",
+      "flag": "flags/german-empire-1867.svg",
       "description": "1871年に諸邦からなる帝国が成立しました。第一次世界大戦末期の革命で君主制が終わりました。",
       "sourceIds": [
         "empire",
@@ -244,6 +253,8 @@
       "countryId": "germany",
       "name": "ヴァイマル共和国",
       "period": "1918–1933",
+      "flag": "flags/weimar-1919.svg",
+      "flagCaption": "1919–1933年の旗",
       "description": "革命後に共和制が成立しました。1923年の通貨危機を経て、のちに世界恐慌と政情悪化に直面しました。",
       "sourceIds": [
         "weimar",
@@ -260,6 +271,8 @@
       "countryId": "germany",
       "name": "ナチス・ドイツ",
       "period": "1933–1945",
+      "flag": "flags/germany-1935.svg",
+      "flagCaption": "1935–1945年の旗",
       "description": "ナチ党が権力を掌握して独裁を確立しました。第二次世界大戦の敗戦で体制が崩壊しました。",
       "sourceIds": [
         "ns",
@@ -276,6 +289,7 @@
       "countryId": "germany",
       "name": "連合国占領期のドイツ",
       "period": "1945–1949（東西両国の建国まで）",
+      "flagNote": "連合国占領期にはドイツの国旗が制定されていません。",
       "description": "敗戦後、米英仏ソの占領区域に分けられました。1948年には東西で別々に通貨改革が行われました。",
       "sourceIds": [
         "bbk",
@@ -289,6 +303,7 @@
       "countryId": "germany",
       "name": "ドイツ連邦共和国（西ドイツ）",
       "period": "1949–1990（再統一まで）",
+      "flag": "flags/germany.svg",
       "description": "西側占領地域に連邦共和国が成立しました。ドイツ・マルクは建国前の1948年に導入されていました。",
       "sourceIds": [
         "bbk",
@@ -304,6 +319,8 @@
       "countryId": "germany",
       "name": "ドイツ民主共和国（東ドイツ）",
       "period": "1949–1990",
+      "flag": "flags/east-germany.svg",
+      "flagCaption": "1959–1990年の旗",
       "description": "ソ連占領地域に成立しました。1990年7月の通貨統合が、同年10月の政治的統一に先行しました。",
       "sourceIds": [
         "bbk-union",
@@ -319,6 +336,7 @@
       "countryId": "germany",
       "name": "再統一後のドイツ連邦共和国",
       "period": "1990年以降",
+      "flag": "flags/germany.svg",
       "description": "1990年10月3日に東西ドイツが再統一されました。2002年にユーロ現金が流通を開始しました。",
       "sourceIds": [
         "unity",
@@ -334,6 +352,8 @@
       "countryId": "china",
       "name": "中華民国（大陸期）",
       "period": "1912–1949（大陸期）",
+      "flag": "flags/republic-of-china.svg",
+      "flagCaption": "1928–1949年（大陸期）の旗",
       "description": "辛亥革命後に共和国が成立しました。日中戦争期には国民政府の法幣、別系統の発券、軍票が併存しました。",
       "sourceIds": [
         "china",
@@ -351,6 +371,7 @@
       "countryId": "china",
       "name": "満洲国",
       "period": "1932–1945",
+      "flag": "flags/manchukuo-1932.svg",
       "description": "日本が占領した満洲に成立し、日本の統制下にありました。満洲中央銀行券を別系統で扱います。",
       "sourceIds": [
         "manchukuo"
@@ -365,6 +386,7 @@
       "countryId": "china",
       "name": "中華人民共和国",
       "period": "1949年以降",
+      "flag": "flags/china-1949.svg",
       "description": "国共内戦を経て、1949年10月1日に中華人民共和国の成立が宣言されました。",
       "sourceIds": [
         "china"
@@ -377,6 +399,7 @@
       "countryId": "china",
       "name": "中華民国政府（台湾）",
       "period": "1949年以降",
+      "flag": "flags/republic-of-china.svg",
       "description": "国民政府は台湾へ移りました。同年6月に発行された新台湾ドルを別の通貨経路として扱います。",
       "sourceIds": [
         "china",
@@ -392,6 +415,8 @@
       "countryId": "russia",
       "name": "ソビエト連邦",
       "period": "1922–1991",
+      "flag": "flags/soviet-union.svg",
+      "flagCaption": "1955年の制式",
       "description": "複数の共和国からなる連邦でした。1991年に解体し、構成共和国は独立国家となりました。",
       "sourceIds": [
         "ussr",
@@ -407,6 +432,8 @@
       "countryId": "russia",
       "name": "ロシア連邦",
       "period": "1991年以降",
+      "flag": "flags/russia.svg",
+      "flagCaption": "1993年以降の制式",
       "description": "ソ連の国連加盟国資格を継続しました。1997年銘の新券は1998年のデノミネーションに伴い流通しました。",
       "sourceIds": [
         "un-russia",
@@ -422,6 +449,8 @@
       "countryId": "austria",
       "name": "オーストリア＝ハンガリー帝国",
       "period": "1867–1918",
+      "flag": "flags/austria-hungary-1869.svg",
+      "flagCaption": "1869年以降の商船旗（帝国共通の国旗はなし）",
       "description": "二重帝国の解体後、旧帝国の銀行券が後継地域で再検印されました。地図期には旧帝国の境界資料を用いています。",
       "sourceIds": [
         "oenb"
@@ -436,6 +465,7 @@
       "countryId": "austria",
       "name": "オーストリア第一共和国期",
       "period": "1918–1934",
+      "flag": "flags/austria.svg",
       "description": "帝国解体後に共和国が成立し、旧クローネからシリングへの切り替えが進みました。",
       "sourceIds": [
         "oenb",
@@ -451,6 +481,8 @@
       "countryId": "austria",
       "name": "オーストリア連邦国",
       "period": "1934–1938",
+      "flag": "flags/austria.svg",
+      "flagCaption": "赤・白・赤の旗",
       "description": "権威主義体制の時期を経て、ナチス・ドイツに併合されました。",
       "sourceIds": [
         "oenb"
@@ -463,6 +495,7 @@
       "countryId": "austria",
       "name": "ドイツに併合されたオーストリア",
       "period": "1938–1945",
+      "flagNote": "併合期には独立したオーストリアの国旗がありません。",
       "description": "併合後、ライヒスマルクが導入され、オーストリア国立銀行は清算手続に入りました。",
       "sourceIds": [
         "oenb",
@@ -476,6 +509,7 @@
       "countryId": "austria",
       "name": "オーストリア第二共和国",
       "period": "1945年以降",
+      "flag": "flags/austria.svg",
       "description": "戦後にシリングが復活し、2002年にはユーロ現金へ移行しました。",
       "sourceIds": [
         "oenb",
@@ -491,6 +525,8 @@
       "countryId": "yugoslavia",
       "name": "社会主義ユーゴスラビア",
       "period": "1945–1992（社会主義連邦期）",
+      "flag": "flags/yugoslavia-1946.svg",
+      "flagCaption": "1946年の制式",
       "description": "第二次世界大戦後の連邦から、1990年代初めの解体と後継国の成立をたどります。",
       "sourceIds": [
         "un-yu"
@@ -505,6 +541,7 @@
       "countryId": "yugoslavia",
       "name": "ユーゴスラビア連邦共和国",
       "period": "1992–2003",
+      "flag": "flags/yugoslavia-1992.svg",
       "description": "セルビアとモンテネグロで構成された連邦です。2000年に新たに国連加盟が承認されました。",
       "sourceIds": [
         "un-yu"
@@ -519,6 +556,7 @@
       "countryId": "yugoslavia",
       "name": "セルビア・モンテネグロ",
       "period": "2003–2006",
+      "flag": "flags/yugoslavia-1992.svg",
       "description": "2003年に憲章の採択後に改称し、2006年にモンテネグロが独立しました。",
       "sourceIds": [
         "un-yu"
@@ -531,6 +569,8 @@
       "countryId": "yugoslavia",
       "name": "セルビア",
       "period": "2006年以降（国家連合解体後）",
+      "flag": "flags/serbia.svg",
+      "flagCaption": "2010年以降の図案",
       "description": "モンテネグロの独立後、国家連合の国連加盟国資格を継続しました。",
       "sourceIds": [
         "un-yu"
@@ -543,6 +583,7 @@
       "countryId": "yugoslavia",
       "name": "モンテネグロ",
       "period": "2006年以降",
+      "flag": "flags/montenegro.svg",
       "description": "独立を宣言し、2006年6月に国連加盟国となりました。",
       "sourceIds": [
         "un-yu"
@@ -555,6 +596,7 @@
       "countryId": "yugoslavia",
       "name": "クロアチア",
       "period": "1991年以降",
+      "flag": "flags/croatia.svg",
       "description": "連邦解体に伴う後継国の一つです。1992年に国連に加盟しました。",
       "sourceIds": [
         "un-yu"
@@ -572,6 +614,7 @@
       "countryId": "yugoslavia",
       "name": "スロベニア",
       "period": "1991年以降",
+      "flag": "flags/slovenia.svg",
       "description": "連邦解体に伴う後継国の一つです。1992年に国連に加盟しました。",
       "sourceIds": [
         "un-yu"
@@ -584,6 +627,8 @@
       "countryId": "yugoslavia",
       "name": "ボスニア・ヘルツェゴビナ",
       "period": "1992年以降",
+      "flag": "flags/bosnia-and-herzegovina-1992.svg",
+      "flagCaption": "1992–1998年の旗",
       "description": "連邦解体に伴う後継国の一つです。1992年に国連に加盟しました。",
       "sourceIds": [
         "un-yu"
@@ -596,6 +641,8 @@
       "countryId": "yugoslavia",
       "name": "北マケドニア（旧マケドニア共和国）",
       "period": "1991年以降",
+      "flag": "flags/macedonia-1992.svg",
+      "flagCaption": "1992–1995年の旗",
       "description": "1993年に国連に加盟し、2019年に北マケドニア共和国へ改称しました。",
       "sourceIds": [
         "un-yu"
@@ -1530,21 +1577,24 @@
       "regimeId": "ru-soviet",
       "sourceIds": [
         "ww2"
-      ]
+      ],
+      "flag": "flags/soviet-union-1936.svg"
     },
     {
       "name": "アメリカ合衆国",
       "year": 1943,
       "sourceIds": [
         "ww2"
-      ]
+      ],
+      "flag": "flags/united-states-1912.svg"
     },
     {
       "name": "イギリス",
       "year": 1943,
       "sourceIds": [
         "ww2"
-      ]
+      ],
+      "flag": "flags/united-kingdom.svg"
     },
     {
       "name": "ロシア連邦",

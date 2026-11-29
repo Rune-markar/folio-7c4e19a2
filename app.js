@@ -975,6 +975,9 @@ async function renderAtlasMap() {
   $("#historicalLabel").classList.remove("is-visible");
   $("#mapLabel").textContent = "";
   $("#clearAtlasSelection").hidden = !entry;
+  const mapFlag = $("#mapCountryFlag");
+  mapFlag.hidden = !entry;
+  mapFlag.innerHTML = entry ? atlasFlagMarkup(entry) : "";
   if (!entry && appState.atlasRegion) {
     const isCentralAsia = appState.atlasRegion === "中央アジア";
     $("#mapOverline").textContent = `${appState.atlasRegion} · REGION`;

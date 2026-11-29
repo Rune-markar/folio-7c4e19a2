@@ -33,8 +33,16 @@ function museumAtlasButtons(keys) {
   return entries.map((entry) => `<button class="button button-light" type="button" data-museum-map="${escapeHtml(entry.currencyKey)}">${escapeHtml(entry.period)}の地図（境界資料 ${entry.mapYear}年）</button>`).join("");
 }
 
-function museumRegimeButton(regime, text = regime.name) {
-  return `<button class="museum-link" type="button" data-museum-regime="${escapeHtml(regime.id)}">${escapeHtml(text)}</button>`;
+function museumCountryLabel(name, { flag, flagCaption } = {}) {
+  if (!flag) return escapeHtml(name);
+  return `<span class="museum-country-label">
+    <img src="${escapeHtml(flag)}" alt="" aria-hidden="true"${flagCaption ? ` title="${escapeHtml(flagCaption)}"` : ""}>
+    <span>${escapeHtml(name)}</span>
+  </span>`;
+}
+
+function museumRegimeButton(regime, { current = false, text } = {}) {
+  return `<button class="museum-link" type="button" data-museum-regime="${escapeHtml(regime.id)}"${current ? ' aria-current="true"' : ""}>${text ? escapeHtml(text) : museumCountryLabel(regime.name, regime)}</button>`;
 }
 
 function museumRegime(id) {
@@ -79,7 +87,7 @@ function museumLineage() {
       const edges = relations.filter((edge) => edge.fromId === regime.id);
       const active = regime.id === museum.regimeId;
       return `<li class="museum-lineage-node${active ? " is-current" : ""}">
-        <button class="museum-link" type="button" data-museum-regime="${regime.id}"${active ? ' aria-current="true"' : ""}>${escapeHtml(regime.name)}</button>
+        ${museumRegimeButton(regime, { current: active })}
         <span class="museum-muted">${escapeHtml(regime.period)}</span>
         ${edges.length ? `<ul class="museum-branches">${edges.map((edge) => `<li><span>${escapeHtml(edge.type)} →</span> ${museumRegimeButton(museumRegime(edge.toId))}</li>`).join("")}</ul>` : ""}
       </li>`;
@@ -93,7 +101,9 @@ function museumRegimeDetails(regime, events) {
   const regimeEvents = events.filter(([, event]) => event.regimeIds.includes(regime.id));
   return `<article class="museum-panel">
     <p class="museum-muted">${escapeHtml(regime.period)}</p>
-    <h3 id="museumRegimeHeading" tabindex="-1">${escapeHtml(regime.name)}</h3><p>${escapeHtml(regime.description)}</p>
+    <h3 id="museumRegimeHeading" tabindex="-1">${museumCountryLabel(regime.name, regime)}</h3>
+    ${regime.flagCaption || regime.flagNote ? `<p class="museum-muted">${escapeHtml(regime.flagCaption || regime.flagNote)}</p>` : ""}
+    <p>${escapeHtml(regime.description)}</p>
     ${regime.atlasKeys.length ? `<div class="museum-actions">${museumAtlasButtons(regime.atlasKeys)}</div>` : "<p class='museum-muted'>対応する歴史地図は未登録です。</p>"}
     <h4>関連収蔵品</h4>${museumNoteButtons(noteIds)}
     ${regimeEvents.length ? `<h4>関連する出来事</h4><ul>${regimeEvents.map(([id, event]) => `<li><a href="#event-${id}">${escapeHtml(event.title)}</a></li>`).join("")}</ul>` : ""}
@@ -140,8 +150,9 @@ function museumContemporaryContent() {
         ? note.circulationFromMonth <= period && period <= note.circulationToMonth
         : note.circulationFrom <= museum.year && museum.year <= note.circulationTo);
       const noteBlock = (note) => `${museumNoteButtons([note.noteId])}${museumSources(note.sourceIds)}`;
-      return `<article class="museum-panel"><h4>${escapeHtml(record.name)}</h4>
-        ${record.regimeId ? museumRegimeButton(museumRegime(record.regimeId), "国家史を読む") : ""}
+      const regime = museumRegime(record.regimeId);
+      return `<article class="museum-panel"><h4>${museumCountryLabel(record.name, record.flag ? record : regime)}</h4>
+        ${regime ? museumRegimeButton(regime, { text: "国家史を読む" }) : ""}
         ${record.atlasKey ? `<div class="museum-actions">${museumAtlasButtons([record.atlasKey])}</div>` : ""}
         <h5>${textPeriod}の発行を確認</h5>
         ${issued.length ? issued.map(noteBlock).join("") : '<p class="museum-muted">該当する確認済み収蔵品の登録はありません。</p>'}

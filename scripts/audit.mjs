@@ -111,6 +111,9 @@ check(isDeepStrictEqual(data, projectPublicSnapshot(data)), "公開台帳に許�
 check(museum.schemaVersion === 1, "博物館データのバージョンが不正です");
 const museumAtlasKeys = new Set(atlas.map((entry) => entry.currencyKey).filter(Boolean));
 const museumRegimeIds = new Set(museum.regimes.map(({ id }) => id));
+const verifyMuseumFlag = (owner, flag) => {
+  check(typeof flag === "string" && /^flags\/[a-z0-9-]+\.svg$/.test(flag) && fs.existsSync(path.join(root, flag)), `${owner}: 国旗のSVGファイルを登録してください`);
+};
 const validId = (id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
 const verifyLinks = (owner, ids, known) => {
   for (const id of ids) check(known.has(id), `${owner}: 参照先が存在しません (${id})`);
@@ -126,11 +129,14 @@ check(museumRegimeIds.size === museum.regimes.length, "政治体制IDが重複�
 for (const id of Object.keys(museum.countries)) {
   check(validId(id) && museum.regimes.some((regime) => regime.countryId === id), `${id}: 政治体制がありません`);
 }
-for (const { id, countryId, sourceIds, atlasKeys, noteIds } of museum.regimes) {
+for (const { id, countryId, sourceIds, atlasKeys, noteIds, flag, flagCaption, flagNote } of museum.regimes) {
   check(validId(id) && Object.hasOwn(museum.countries, countryId), `${id}: 国家史への参照が不正です`);
   verifySources(id, sourceIds);
   verifyLinks(id, atlasKeys, museumAtlasKeys);
   verifyLinks(id, noteIds, itemIds);
+  if (flag) verifyMuseumFlag(id, flag);
+  check(Boolean(flag) !== Boolean(typeof flagNote === "string" && flagNote.trim()), `${id}: 国旗または併記できない理由を登録してください`);
+  if (flagCaption !== undefined) check(flag && typeof flagCaption === "string" && flagCaption.trim(), `${id}: 国旗の注記が不正です`);
 }
 const edgeKeys = new Set();
 for (const { fromId, toId, type, sourceIds } of museum.relations) {
@@ -161,6 +167,8 @@ for (const record of museum.contemporaries) {
   verifySources(record.name, record.sourceIds);
   if (record.atlasKey) verifyLinks(record.name, [record.atlasKey], museumAtlasKeys);
   if (record.regimeId) verifyLinks(record.name, [record.regimeId], museumRegimeIds);
+  const regime = museum.regimes.find(({ id }) => id === record.regimeId);
+  verifyMuseumFlag(`${record.name}（${record.year}年）`, record.flag || regime?.flag);
 }
 const isMonth = (value) => /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])$/.test(value);
 const isDate = (value) => {
