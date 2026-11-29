@@ -4,6 +4,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
+import { japanBanknotes, summarizeJapanBanknotes } from "../japan-banknotes.mjs";
 import { projectPublicSnapshot } from "./public-snapshot.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,6 +34,24 @@ const flagSymbols = vm.runInNewContext(`(${expressionAfter("const atlasFlagSymbo
 const itemIds = new Set(data.items.map((item) => item.id));
 
 check(itemIds.size === data.items.length, "収蔵品IDが重複しています");
+const japanIssueIds = new Set(japanBanknotes.map((issue) => issue.id));
+check(japanIssueIds.size === japanBanknotes.length, "日本紙幣の券種IDが重複しています");
+check(japanBanknotes.filter((issue) => issue.group === "日本銀行券").length === 56, "日本銀行券の券種数が出典と一致しません");
+for (const item of data.items.filter((entry) => Object.hasOwn(entry, "japanIssueId"))) {
+  check(japanIssueIds.has(item.japanIssueId), `${item.id}: 日本紙幣の券種IDが不明です`);
+  check(item.type === "banknote" && ["日本", "大日本帝国"].includes(item.country), `${item.id}: 日本国内の紙幣ではありません`);
+}
+const sampleHoldings = summarizeJapanBanknotes([
+  { id: "zero-stock", japanIssueId: "i-1", collectionQty: 0, duplicateQty: 0 },
+  { id: "duplicate", japanIssueId: "i-1", duplicateQty: 1 },
+  { id: "main-copy", japanIssueId: "i-1", collectionQty: 1 },
+  { id: "same-face-value", denomination: 1, collectionQty: 1 }
+]);
+check(isDeepStrictEqual(sampleHoldings.find((issue) => issue.id === "i-1").ownedItemIds, ["duplicate", "main-copy"]),
+  "日本紙幣の照合で本蔵・ダブり・在庫ゼロを区別できていません");
+check(sampleHoldings.find((issue) => issue.id === "a-1").ownedItemIds.length === 0,
+  "日本紙幣の照合で同額面の異なる券種を区別できていません");
+
 check(data.collectionIndex.length === data.sourceSnapshot.countryCount, "collectionIndex件数とsourceSnapshot.countryCountが一致しません");
 
 const canonicalRegions = new Map(data.collectionIndex.map((entry) => [entry.country, entry.region]));
