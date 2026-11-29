@@ -3144,6 +3144,7 @@
     },
     {
       "id": "jp-1-1885",
+      "japanIssueId": "old-1",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3178,6 +3179,7 @@
     },
     {
       "id": "jp-1-1943",
+      "japanIssueId": "i-1",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3212,6 +3214,7 @@
     },
     {
       "id": "jp-5sen-1944",
+      "japanIssueId": "i-5-sen",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3246,6 +3249,7 @@
     },
     {
       "id": "jp-10sen-1944",
+      "japanIssueId": "i-10-sen",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3280,6 +3284,7 @@
     },
     {
       "id": "jp-50sen-1938",
+      "japanIssueId": "fuji-50-sen",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3314,6 +3319,7 @@
     },
     {
       "id": "jp-50sen-1945",
+      "japanIssueId": "gov-a-50-sen",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3348,6 +3354,7 @@
     },
     {
       "id": "jp-50sen-1943",
+      "japanIssueId": "yasukuni-50-sen",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3382,6 +3389,7 @@
     },
     {
       "id": "jp-50sen-1944",
+      "japanIssueId": "yasukuni-50-sen",
       "type": "banknote",
       "country": "大日本帝国",
       "region": "東アジア",
@@ -3416,6 +3424,7 @@
     },
     {
       "id": "jp-50sen-1948",
+      "japanIssueId": "gov-b-50-sen",
       "type": "banknote",
       "country": "日本",
       "region": "東アジア",
@@ -4372,6 +4381,7 @@
     },
     {
       "id": "jp-10000-2024",
+      "japanIssueId": "f-10000",
       "type": "banknote",
       "country": "日本",
       "region": "東アジア",
@@ -4409,6 +4419,7 @@
     },
     {
       "id": "jp-5000-2024",
+      "japanIssueId": "f-5000",
       "type": "banknote",
       "country": "日本",
       "region": "東アジア",
@@ -4446,6 +4457,7 @@
     },
     {
       "id": "jp-1000-2024",
+      "japanIssueId": "f-1000",
       "type": "banknote",
       "country": "日本",
       "region": "東アジア",

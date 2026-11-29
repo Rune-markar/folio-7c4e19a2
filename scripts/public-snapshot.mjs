@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const itemFields = [
   "id", "type", "country", "region", "currency", "denomination", "year", "series",
   "issueEndDate", "title", "story", "motifs", "collectionQty", "duplicateQty",
-  "condition", "catalogNumber", "stateStatus", "rarityScore", "issueType"
+  "condition", "catalogNumber", "stateStatus", "rarityScore", "issueType", "japanIssueId"
 ];
 
 function pick(record, fields) {

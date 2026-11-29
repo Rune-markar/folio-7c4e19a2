@@ -38,6 +38,12 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 データ仕様、実装範囲、公開出力と復元手順は [docs/MUSEUM_EXPANSION.md](docs/MUSEUM_EXPANSION.md) を参照してください。
 
+## 日本紙幣の未保有一覧
+
+「収蔵台帳」から開きます。対象は[日本銀行貨幣博物館「明治以降の紙幣」](https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf)（2024年7月版）の個別に列挙された明治初期政府紙幣、国立銀行紙幣、日本銀行券、小額政府紙幣です。国立銀行ごとの差、同一券種の年銘・記番号・刷色等の違いはまとめています。為替会社紙幣や軍票などは対象外です。
+
+公開台帳に資料を追加する際は、券種を確認し、該当する `japan-banknotes.mjs` の券種IDを公開レコードの `japanIssueId` に指定してください。本蔵とダブりの合計が1枚以上ある資料を集計します。公開台帳の「未確認」は、公開資料で保有を確認できない券種を表します。
+
 ## 必須監査
 
 変更後は依存パッケージ不要の `node scripts/audit.mjs` と `node scripts/check-atlas-interactions.mjs` を実行する。前者はJSON、ID、地域、カタログ番号、画像出典・権利確認状態、歴史地図境界、通貨系譜、国旗、収蔵スコープ、物語構造を一括確認し、後者は地図見出しとパン・ズーム操作の実装を確認する。
