@@ -24,10 +24,12 @@ function museumItem(id) {
 }
 
 function museumVisibleImage(item, side) {
-  return imageRightsReviewIds.has(item.id) ? "" : item.images?.[side] || "";
+  if (!item || !museumOwns(item) || imageRightsReviewIds.has(item.id)) return "";
+  return item.images?.[side] || "";
 }
 
 function museumImage(item, side) {
+  if (!museumOwns(item)) return "";
   const url = museumVisibleImage(item, side);
   const label = side === "front" ? "表面" : "裏面";
   if (!url) {
@@ -158,7 +160,7 @@ function renderMuseumCompare() {
       const size = sameScale ? ` style="--museum-image-width:${tech.widthMm / maxWidth * 100}%;--museum-image-ratio:${tech.widthMm}/${tech.heightMm}"` : "";
       const visual = museumVisibleImage(item, side)
         ? `<button class="museum-compare-image" type="button" data-zoom-item="${escapeHtml(item.id)}"${size} aria-label="${escapeHtml(item.title)}の選択面を拡大">${museumImage(item, side)}</button>`
-        : `${sameScale ? `<div class="museum-size-outline"${size}>寸法枠</div>` : ""}${museumImage(item, side)}`;
+        : `${(sameScale && museumOwns(item)) ? `<div class="museum-size-outline"${size}>寸法枠</div>` : ""}${museumImage(item, side)}`;
       return `<article class="museum-panel">
         <h3>${escapeHtml(item.title)}</h3>
         ${visual}
@@ -261,8 +263,10 @@ function attachMuseumGalleryEvents() {
       renderMuseumCompare();
     } else if (data.zoomItem) {
       const item = museumItem(data.zoomItem);
+      const url = museumVisibleImage(item, gallery.compareSide);
+      if (!url) return;
       const image = $("#museumZoomImage");
-      image.src = museumVisibleImage(item, gallery.compareSide);
+      image.src = url;
       image.alt = `${item.title}の${gallery.compareSide === "front" ? "表面" : "裏面"}`;
       $("#museumZoom").showModal();
     } else if (data.openCatalogue) {

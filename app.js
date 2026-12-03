@@ -434,7 +434,10 @@ function switchView(view) {
   });
   $("#viewEyebrow").textContent = viewMeta[view][0];
   $("#viewTitle").textContent = viewMeta[view][1];
-  if (view === "collection") renderCollection();
+  if (view === "collection") {
+    $("#japanBanknoteChecklist").open = false;
+    renderCollection();
+  }
   if (view === "history") renderMuseumHistory();
   museumViewReady("exhibits", renderMuseumExhibits);
   museumViewReady("directory", renderMuseumDirectory);
@@ -1136,7 +1139,8 @@ function filteredItems(excludedKeys = new Set()) {
 }
 
 function noteCard(item) {
-  const image = item.images?.front ? `<img src="${escapeHtml(item.images.front)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の表面" loading="lazy" decoding="async">` : "";
+  const showVisual = !staticArchive || museumOwns(item);
+  const image = showVisual && item.images?.front ? `<img src="${escapeHtml(item.images.front)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の表面" loading="lazy" decoding="async">` : "";
   const issueBadge = item.issueType ? `<span class="commemorative-label">${escapeHtml(item.issueType)}</span>` : "";
   const location = item.location?.binder && item.location.binder !== "未配置" ? `${item.location.binder}${item.location.page ? ` / ${item.location.page}` : ""}` : "未配置";
   const interactionLabel = staticArchive ? "の詳細を見る" : "を編集";
@@ -1144,7 +1148,7 @@ function noteCard(item) {
   const interaction = ` role="button" tabindex="0" aria-label="${escapeHtml(item.country)} ${escapeHtml(item.title)}${interactionLabel}"`;
   const rarityLabel = hasPublicRarityScore(item) ? `<span class="rarity-label">希少度 ${item.rarityScore}/100</span>` : "";
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
-    <div class="note-visual" style="--note-bg:${hashColor(item.country)}">${image}<span class="note-country-code">${escapeHtml(item.country.slice(0, 12))}</span><span class="note-denom">${escapeHtml(item.denomination)}</span></div>
+    ${showVisual ? `<div class="note-visual" style="--note-bg:${hashColor(item.country)}">${image}<span class="note-country-code">${escapeHtml(item.country.slice(0, 12))}</span><span class="note-denom">${escapeHtml(item.denomination)}</span></div>` : ""}
     <div class="note-body"><div class="note-meta"><span class="country-label">${escapeHtml(item.country)}</span>${issueBadge}${rarityLabel}</div>
       <h4>${escapeHtml(item.title || `${item.denomination} ${item.currency}`)}</h4><p>${escapeHtml(item.year || "年代不明")} · ${escapeHtml(item.series || item.currency)}</p>
       <div class="note-footer"><span class="qty-pill">本蔵 ${item.collectionQty}枚${item.duplicateQty ? ` <b class="duplicate-pill">＋ダブり ${item.duplicateQty}</b>` : ""}</span><span>${escapeHtml(footerStatus)}</span></div>
@@ -1322,9 +1326,11 @@ function openPublicNote(item) {
   const hasRarity = hasPublicRarityScore(item);
   $("#publicNoteRarity").hidden = !hasRarity;
   $("#publicNoteRarity").textContent = hasRarity ? `希少度 ${item.rarityScore}/100` : "";
-  const images = [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url);
+  const imagePane = $("#publicNoteImages");
+  imagePane.hidden = !museumOwns(item);
+  const images = imagePane.hidden ? [] : [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url);
   const rightsReview = imageRightsReviewIds.has(item.id) ? `<p class="public-note-rights">画像の出典・利用条件は再確認中です。</p>` : "";
-  $("#publicNoteImages").innerHTML = images.length ? images.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("") + rightsReview : `<p class="public-note-empty">公開画像はありません。</p>`;
+  imagePane.innerHTML = imagePane.hidden ? "" : images.length ? images.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("") + rightsReview : `<p class="public-note-empty">公開画像はありません。</p>`;
   const facts = [
     ["発行国・体制", item.country],
     ...(item.issueType ? [["発行区分", item.issueType]] : []),
@@ -1659,7 +1665,13 @@ function attachEvents() {
   japanChecklist.hidden = !staticArchive;
   japanChecklist.addEventListener("toggle", renderJapanBanknotes);
   japanChecklist.addEventListener("change", renderJapanBanknotes);
-  $("#globalSearch").addEventListener("input", (event) => { appState.collectionScopeIds = null; appState.search = event.target.value; if (appState.search && appState.view !== "collection") switchView("collection"); else renderCollection(); });
+  $("#globalSearch").addEventListener("input", (event) => {
+    japanChecklist.open = false;
+    appState.collectionScopeIds = null;
+    appState.search = event.target.value;
+    if (appState.search && appState.view !== "collection") switchView("collection");
+    else renderCollection();
+  });
   $("#macroRegionFilter").addEventListener("change", (event) => { appState.filters.macroRegion = event.target.value; appState.filters.region = ""; appState.filters.country = ""; appState.filters.currency = ""; renderCollection(); });
   $("#regionFilter").addEventListener("change", (event) => { appState.filters.region = event.target.value; appState.filters.country = ""; appState.filters.currency = ""; renderCollection(); });
   $("#countryFilter").addEventListener("change", (event) => { appState.filters.country = event.target.value; appState.filters.currency = ""; renderCollection(); });
