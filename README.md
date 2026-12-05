@@ -49,6 +49,8 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 [紙幣循環台帳の収集実績](https://2-propanol.github.io/banknote-circulation/#achievements) で所蔵の照合、未確認券種の確認、展示の選択を行います。アーカイブの展示室には、台帳で選択した達成テーマと所蔵資料が表示されます。公開登録と展示は同じ `data/collection.json` を使用します。NASの旧スナップショットでこのファイルを置換せず、新しい所蔵・展示のIDを維持してください。
 
+本蔵と重複の合計が1枚以上の資料だけを公開アーカイブの収蔵資料に含めます。券面画像には、台帳で確認した資料と同じ年銘・変種のものを使用します。
+
 収蔵資料画面のCSV・JSONは、券種単位の資料情報を書き出します。枚数の管理には共有の `data/collection.json` を使用します。
 
 ## 必須監査

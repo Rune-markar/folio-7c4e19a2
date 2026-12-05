@@ -17,8 +17,8 @@
 | `ro-500-1991` | `ro-500-1991-front.jpg`, `ro-500-1991-back.jpg` | [Numista 205411](https://en.numista.com/205411) | ページ上の画像表示は CC BY-NC 4.0。P#98b、1991年4月版とコンスタンティン・ブランクーシ肖像を照合。非営利公開に限定する。 |
 | `ro-1-2005` | `ro-1-2005-front.jpg`, `ro-1-2005-back.jpg` | [Numista 201653](https://en.numista.com/201653) | ページ上の画像表示は CC BY-NC-SA 4.0。P#117、2005年ポリマー券の額面・意匠を照合。非営利・継承条件を維持する。 |
 | `pl-50-1988` | `pl-50-1988-front.jpg`, `pl-50-1988-back.jpg` | [Numista 203924](https://en.numista.com/203924), [Wikimedia Commons 表](https://commons.wikimedia.org/wiki/File:Polish_50_Zlotych,_1988(obverse).webp), [裏](https://commons.wikimedia.org/wiki/File:Polish_50_Zlotych,_1988(reverse).webp) | NumistaでP#142cと1988年型を照合し、Commonsの1988年券画像を使用。画像は表裏ともCC0 1.0。 |
-| `pl-100-1988` | `pl-100-1988-front.jpg`, `pl-100-1988-back.jpg` | [Numista 203926](https://en.numista.com/203926) | ページ上の画像表示は CC BY-NC 4.0。P#143、1988年100ズウォティ券とルドヴィク・ヴァリンスキ肖像を照合。非営利公開に限定する。 |
-| `md-1-2010` | `md-1-2010-front.jpg`, `md-1-2010-back.jpg` | [Numista 202816](https://en.numista.com/202816) | ページ上の画像表示は CC BY-NC 4.0。P#8h1、2010年1レウ券の年・額面・意匠を照合。非営利公開に限定する。 |
+| `pl-100-1988` | （公開画像なし） | [Numista 203926](https://en.numista.com/203926) | 台帳は1988年銘。掲載画像は1986年6月1日銘のP#143e.1だったため除外。 |
+| `md-1-2010` | （公開画像なし） | [モルドバ国立銀行](https://www.bnm.md/en/content/banknotes)、[Numista 202816](https://en.numista.com/202816) | 台帳は2010年銘のP#8h1。掲載画像は1994年銘だったため除外。 |
 | `by-1000-2000` | `by-1000-2000-front.jpg`, `by-1000-2000-back.jpg` | [Numista 205190](https://en.numista.com/205190) | ページ上の画像表示は CC BY-NC-SA 4.0。P#28、2000年1000ルーブル券の額面・意匠を照合。非営利・継承条件を維持する。 |
 | `ua-1-1992` | `ua-1-1992-front.jpg`, `ua-1-1992-back.jpg` | [Numista 202869](https://en.numista.com/202869) | ページ上の画像表示は CC BY-NC 4.0。P#103、1992年初期シリーズの1フリヴニャ券を照合。非営利公開に限定する。 |
 | `ua-2-1992` | `ua-2-1992-front.jpg`, `ua-2-1992-back.jpg` | [Numista 202867](https://en.numista.com/202867) | ページ上の画像表示は CC BY-NC-SA 4.0。P#104、1992年初期シリーズの2フリヴニ券を照合。非営利・継承条件を維持する。 |
@@ -67,10 +67,10 @@
 | kp-500-2018-commemorative | kp-500-2018-commemorative-front.jpg, kp-500-2018-commemorative-back.jpg | [Numista 204566](https://en.numista.com/204566) | 建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS22、基券P#63と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。 |
 | kp-1000-2018-commemorative | kp-1000-2018-commemorative-front.jpg, kp-1000-2018-commemorative-back.jpg | [Numista 204571](https://en.numista.com/204571) | 建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS21、基券P#64と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。 |
 | kp-2000-2018-commemorative | kp-2000-2018-commemorative-front.jpg, kp-2000-2018-commemorative-back.jpg | [Numista 204589](https://en.numista.com/204589) | 建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS24、基券P#65と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。 |
-| kp-5000-2017-kim-jong-suk | kp-5000-2017-kim-jong-suk-front.jpg, kp-5000-2017-kim-jong-suk-back.jpg | [Numista 203645](https://en.numista.com/203645) | 金正淑生誕100周年（1917–2017）の記念加刷を持つ流通記念紙幣P#CS20、基券P#67と照合。選択画像の個別ライセンス表示を確認できなかったため、外部再配布・営利利用前に権利条件を再確認する。 |
+| `kp-5000-2017-kim-jong-suk` | （公開画像なし） | [Numista 203645](https://en.numista.com/203645)、[CGB P#CS20s](https://www.cgbfr.com/5000-won-specimen-coree-du-nord-2017-p-cs20s-neuf,543968,a.html) | 台帳は流通記念券P#CS20。掲載画像は記番号が全桁ゼロの見本券P#CS20sだったため除外。 |
 | kp-5000-2019-china-relations | kp-5000-2019-china-relations-front.jpg, kp-5000-2019-china-relations-back.jpg | [Numista 225251](https://en.numista.com/225251) | 中朝国交樹立70周年（1949–2019）の記念加刷を持つ流通記念紙幣P#CS27a、基券P#67と照合。選択画像の個別ライセンス表示を確認できなかったため、外部再配布・営利利用前に権利条件を再確認する。 |
 | cn-10-1936 | cn-10-1936-front.jpg, cn-10-1936-back.jpg | [Numista 211540](https://en.numista.com/211540), [スミソニアン国立アメリカ歴史博物館](https://americanhistory.si.edu/collections/object/nmah_1894043) | 民国25年（1936年）、P#214、トーマス・デ・ラ・ルー印刷、孫文と孔林の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。 |
-| cn-5-military-1938 | cn-5-military-1938-front.jpg, cn-5-military-1938-back.jpg | [Numista 206104](https://en.numista.com/206104), [Banknote.ws P#M24（比較資料）](https://www.banknote.ws/COLLECTION/countries/ASI/CIN/CIN-MIL-JAPSOV/CINM0024.htm) | 占領下中国向け日本円加刷軍票P#M25。菅原道真・北野天満宮、赤色の大日本帝國政府・軍用手票加刷を照合。透かし未確認のためM25a／M25bは切り分けず、1938～1944年型として登録した。選択画像の個別ライセンス表示を確認できなかったため、外部再配布・営利利用前に権利条件を再確認する。 |
+| `cn-5-military-1938` | （公開画像なし） | [Numista 206104](https://en.numista.com/206104) | 現物は5円軍票P#M25として登録され、M25a／M25bの別は未確定。掲載画像には追加印があるため、現物と同じ変種と確認できるまで除外。 |
 | cn-10-military-1938 | cn-10-military-1938-front.jpg, cn-10-military-1938-back.jpg | [Numista 203957](https://en.numista.com/203957) | 1938年、P#M27a、日本P#40への加刷、和気清麻呂と護王神社の表裏を照合。追加手押印のない発行券。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。 |
 | jp-50sen-1943 | jp-50sen-1943-front.jpg, jp-50sen-1943-back.jpg | [Numista 208853](https://en.numista.com/208853), [Numista実例](https://en.numista.com/catalogue/examples.php?id=208853), [日本銀行貨幣博物館](https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf), [国家文化記憶庫](https://tcmb.culture.tw/zh-tw/detail?id=107000030566&indexCode=MOCCOLLECTIONS) | 昭和18年銘、組番号91～849、P#59b、靖国神社・金鵄と高千穂峰の表裏を照合。Numista実例画像はCC BY-NC-SA表示。非営利・継承条件を維持する。 |
 | jp-50sen-1944 | jp-50sen-1944-front.jpg, jp-50sen-1944-back.jpg | [Numista 208853](https://en.numista.com/208853), [日本銀行貨幣博物館](https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf) | 昭和19年銘、組番号1～211、P#59c、靖国神社・金鵄と高千穂峰の表裏を照合。取得時、選択した表裏画像の個別ライセンス表示を確認できなかったため、外部再配布・営利利用前に権利条件を再確認する。 |
@@ -102,7 +102,7 @@
 | `ve-2-2018` | `ve-2-2018-front.jpg`, `ve-2-2018-back.jpg` | 来歴未確定・公開停止 |
 | `ve-5-2018` | `ve-5-2018-front.jpg`, `ve-5-2018-back.jpg` | 来歴未確定・公開停止 |
 | `ve-20-2014` | `ve-20-2014-front.jpg`, `ve-20-2014-back.jpg` | 来歴未確定・公開停止 |
-| `ve-50-2018` | `ve-50-2018-front.jpg`, `ve-50-2018-back.jpg` | 来歴未確定・公開停止 |
+| `ve-50-2018` | （公開画像なし） | [Numista 205351](https://en.numista.com/205351)。台帳の年記録は2018年。掲載画像は2015年銘の旧50ボリバル券で、P#92の発行年は2007～2015年。現物の年銘を確定できるまで画像を除外。 |
 | `ve-2000-2016` | `ve-2000-2016-front.jpg`, `ve-2000-2016-back.jpg` | 来歴未確定・公開停止 |
 | `ar-1-1985` | `ar-1-1985-front.jpg`, `ar-1-1985-back.jpg` | 来歴未確定・公開停止 |
 | `ar-5-1985` | `ar-5-1985-front.jpg`, `ar-5-1985-back.jpg` | 来歴未確定・公開停止 |

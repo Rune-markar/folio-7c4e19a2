@@ -23,6 +23,10 @@ function museumItem(id) {
   return appState.database.items.find((item) => item.id === id);
 }
 
+function museumExhibitItems(exhibit) {
+  return exhibit.noteIds.map(museumItem).filter(Boolean);
+}
+
 function museumVisibleImage(item, side) {
   if (!item || !museumOwns(item) || imageRightsReviewIds.has(item.id)) return "";
   return item.images?.[side] || "";
@@ -43,7 +47,6 @@ function galleryExhibits() {
   const exhibits = { ...museum.data.exhibits };
   for (const entry of appState.database.achievementExhibits || []) {
     if (!/^[a-z0-9-]+$/.test(entry.id) || !entry.noteIds?.length) continue;
-    if (!entry.noteIds.every(id => { const item = museumItem(id); return item && museumOwns(item); })) continue;
     exhibits["achievement-" + entry.id] = { ...entry, achievement: true, eventIds: [], atlasKeys: [] };
   }
   return exhibits;
@@ -56,7 +59,7 @@ function renderMuseumExhibits() {
   const content = $("#museumExhibitsContent");
   if (!chosen) {
     content.innerHTML = `<div class="museum-comparison">${Object.entries(exhibits).map(([id, exhibit]) => {
-      const imageNote = exhibit.noteIds.map(museumItem).find((item) => museumVisibleImage(item, "front"));
+      const imageNote = museumExhibitItems(exhibit).find((item) => museumVisibleImage(item, "front"));
       return `<article class="museum-panel museum-exhibit-card">
         ${imageNote ? museumImage(imageNote, "front") : ""}
         ${exhibit.achievement ? "<small>収集実績展</small>" : ""}
@@ -67,19 +70,17 @@ function renderMuseumExhibits() {
     return;
   }
   const timeline = chosen.eventIds.map((id) => [id, events[id]]).sort(([, a], [, b]) => a.date.localeCompare(b.date));
+  const items = museumExhibitItems(chosen);
   content.innerHTML = `<button class="button button-light" type="button" data-open-exhibit="">展示室一覧へ</button>
     <h3 id="museumExhibitHeading" tabindex="-1">${escapeHtml(chosen.title)}</h3><p>${escapeHtml(chosen.description)}</p>
     ${timeline.length ? `<h4>歴史年表</h4><ol>${timeline.map(([id, event]) => `<li>${escapeHtml(event.date)} · <button class="museum-link" data-museum-event="${id}" type="button">${escapeHtml(event.title)}</button></li>`).join("")}</ol>` : ""}
     ${chosen.atlasKeys.length ? `<h4>関連地図</h4><div class="museum-actions">${museumAtlasButtons(chosen.atlasKeys)}</div>` : ""}
     <h4>代表資料</h4>
-    <div class="museum-comparison">${chosen.noteIds.map((id) => {
-      const item = museumItem(id);
-      return `<article class="museum-panel museum-exhibit-card">
+    ${items.length ? `<div class="museum-comparison">${items.map((item) => `<article class="museum-panel museum-exhibit-card">
         ${museumImage(item, "front")}<small>${escapeHtml(item.country)} · ${escapeHtml(item.year || "年代未確認")}</small>
-        <h5><button class="museum-link" type="button" data-museum-note="${id}">${escapeHtml(item.title)}</button></h5>
-      </article>`;
-    }).join("")}</div>
-    <button class="button button-light museum-print-trigger" type="button" data-open-catalogue="exhibit">この展示の図録</button>`;
+        <h5><button class="museum-link" type="button" data-museum-note="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h5>
+      </article>`).join("")}</div>
+      <button class="button button-light museum-print-trigger" type="button" data-open-catalogue="exhibit">この展示の図録</button>` : "<p>展示できる所蔵資料はありません。</p>"}`;
 }
 
 function museumFacts(rows) {
@@ -297,7 +298,7 @@ function attachMuseumGalleryEvents() {
       $("#museumZoom").showModal();
     } else if (data.openCatalogue) {
       const exhibit = galleryExhibits()[gallery.exhibitId];
-      gallery.printItems = data.openCatalogue === "exhibit" ? exhibit.noteIds.map(museumItem) : filteredItems();
+      gallery.printItems = data.openCatalogue === "exhibit" ? museumExhibitItems(exhibit) : filteredItems();
       gallery.printTitle = data.openCatalogue === "exhibit" ? exhibit.title : "公開収蔵品図録";
       switchView("catalogue");
     }

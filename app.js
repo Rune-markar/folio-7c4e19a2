@@ -388,7 +388,16 @@ function showToast(message, error = false) {
 }
 
 async function refresh() {
-  appState.database = await api("/api/database");
+  const database = await api("/api/database");
+  if (staticArchive) {
+    database.items = database.items.filter(museumOwns);
+    if (database.achievementExhibits) {
+      const heldIds = new Set(database.items.map((item) => item.id));
+      database.achievementExhibits = database.achievementExhibits.filter((exhibit) =>
+        exhibit.noteIds?.length && exhibit.noteIds.every((id) => heldIds.has(id)));
+    }
+  }
+  appState.database = database;
   if (!atlasStateRestored) restoreAtlasSelection();
   renderAll();
 }
