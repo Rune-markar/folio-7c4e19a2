@@ -51,6 +51,31 @@ function galleryExhibits() {
   return exhibits;
 }
 
+function exhibitNoteCard(item, guide) {
+  const story = new Map(publicNoteStoryPoints(item.story));
+  const caption = guide?.notes?.[item.id];
+  const context = caption ? [caption]
+    : [story.get("発行背景"), story.get("この紙幣の特徴") || item.motifs].filter(Boolean);
+  const metadata = [item.country, item.year || "年代未確認", item.catalogNumber].filter(Boolean);
+  return `<article class="museum-panel museum-exhibit-card">
+    <h5><button class="museum-link" type="button" data-museum-note="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h5>
+    <p class="museum-muted">${escapeHtml(metadata.join(" · "))}</p>
+    ${context.map(text => `<p>${escapeHtml(text)}</p>`).join("")}
+    ${museumImage(item, "front")}
+  </article>`;
+}
+
+function exhibitReading(guide, items) {
+  if (guide) return guide.sections.map(({ heading, text }) =>
+    `<section class="museum-exhibit-reading"><h4>${escapeHtml(heading)}</h4><p>${escapeHtml(text)}</p></section>`).join("");
+  const currencies = [...new Set(items.map(item => item.currency).filter(Boolean))];
+  const years = items.flatMap(item => (String(item.year || "").match(/\b\d{4}\b/g) || []).map(Number));
+  const first = Math.min(...years), last = Math.max(...years);
+  const period = years.length ? (first === last ? `${first}年` : `${first}–${last}年`) : "";
+  const evidence = [period && `記録上の年代 ${period}`, currencies.length && `通貨 ${currencies.join("、")}`].filter(Boolean);
+  return evidence.length ? `<p>${escapeHtml(evidence.join(" · "))}</p>` : "";
+}
+
 function renderMuseumExhibits() {
   const { events } = museum.data;
   const exhibits = galleryExhibits();
@@ -61,27 +86,29 @@ function renderMuseumExhibits() {
       ? "<p role=\"status\">収集実績展を読み込めませんでした。再読み込みしてお試しください。</p>" : "";
     content.innerHTML = `${notice}<div class="museum-comparison">${Object.entries(exhibits).map(([id, exhibit]) => {
       const imageNote = museumExhibitItems(exhibit).find((item) => museumVisibleImage(item, "front"));
+      const summary = exhibit.achievement ? museum.data.exhibitGuides?.[id]?.sections[0]?.heading || exhibit.description : exhibit.description;
       return `<article class="museum-panel museum-exhibit-card">
         ${imageNote ? museumImage(imageNote, "front") : ""}
         ${exhibit.achievement ? "<small>収集実績展</small>" : ""}
         <h3><button class="museum-link" type="button" data-open-exhibit="${id}">${escapeHtml(exhibit.title)}</button></h3>
-        <p>${escapeHtml(exhibit.description)}</p>
+        <p>${escapeHtml(summary)}</p>
       </article>`;
     }).join("")}</div>`;
     return;
   }
   const timeline = chosen.eventIds.map((id) => [id, events[id]]).sort(([, a], [, b]) => a.date.localeCompare(b.date));
   const items = museumExhibitItems(chosen);
+  const guide = museum.data.exhibitGuides?.[gallery.exhibitId];
   content.innerHTML = `<button class="button button-light" type="button" data-open-exhibit="">展示室一覧へ</button>
-    <h3 id="museumExhibitHeading" tabindex="-1">${escapeHtml(chosen.title)}</h3><p>${escapeHtml(chosen.description)}</p>
-    ${timeline.length ? `<h4>歴史年表</h4><ol>${timeline.map(([id, event]) => `<li>${escapeHtml(event.date)} · <button class="museum-link" data-museum-event="${id}" type="button">${escapeHtml(event.title)}</button></li>`).join("")}</ol>` : ""}
-    ${chosen.atlasKeys.length ? `<h4>関連地図</h4><div class="museum-actions">${museumAtlasButtons(chosen.atlasKeys)}</div>` : ""}
+    <h3 id="museumExhibitHeading" tabindex="-1">${escapeHtml(chosen.title)}</h3>
+    ${!chosen.achievement || !guide ? `<p>${escapeHtml(chosen.description)}</p>` : ""}
+    ${exhibitReading(guide, items)}
     <h4>代表資料</h4>
-    ${items.length ? `<div class="museum-comparison">${items.map((item) => `<article class="museum-panel museum-exhibit-card">
-        ${museumImage(item, "front")}<small>${escapeHtml(item.country)} · ${escapeHtml(item.year || "年代未確認")}</small>
-        <h5><button class="museum-link" type="button" data-museum-note="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h5>
-      </article>`).join("")}</div>
-      <button class="button button-light museum-print-trigger" type="button" data-open-catalogue="exhibit">この展示の図録</button>` : "<p>展示できる所蔵資料はありません。</p>"}`;
+    ${items.length ? `<div class="museum-comparison">${items.map(item => exhibitNoteCard(item, guide)).join("")}</div>
+      <button class="button button-light museum-print-trigger" type="button" data-open-catalogue="exhibit">この展示の図録</button>` : "<p>展示できる所蔵資料はありません。</p>"}
+    ${guide?.sourceIds.length ? `<h4>解説の出典</h4>${museumSources(guide.sourceIds)}` : ""}
+    ${timeline.length ? `<h4>関連年表</h4><ol>${timeline.map(([id, event]) => `<li>${escapeHtml(event.date)} · <button class="museum-link" data-museum-event="${id}" type="button">${escapeHtml(event.title)}</button></li>`).join("")}</ol>` : ""}
+    ${chosen.atlasKeys.length ? `<h4>関連地図</h4><div class="museum-actions">${museumAtlasButtons(chosen.atlasKeys)}</div>` : ""}`;
 }
 
 function museumFacts(rows) {

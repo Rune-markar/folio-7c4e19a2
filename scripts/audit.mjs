@@ -238,6 +238,20 @@ for (const [id, exhibit] of Object.entries(museum.exhibits)) {
   verifyLinks(id, exhibit.noteIds, itemIds);
   verifyLinks(id, exhibit.atlasKeys, museumAtlasKeys);
   verifyLinks(id, exhibit.eventIds, new Set(Object.keys(museum.events)));
+  check(Object.hasOwn(museum.exhibitGuides, id), `${id}: 常設展示の解説がありません`);
+}
+for (const [id, guide] of Object.entries(museum.exhibitGuides)) {
+  check(Object.hasOwn(museum.exhibits, id) || (id.startsWith("achievement-") && validId(id)),
+    `${id}: 展示解説のIDが不正です`);
+  check(guide.sections.length > 1 && guide.sections.every(({ heading, text }) => heading.trim() && text.trim()),
+    `${id}: 展示解説が不足しています`);
+  verifySources(id, guide.sourceIds);
+  for (const [noteId, caption] of Object.entries(guide.notes || {})) {
+    check(itemIds.has(noteId) && caption.trim(), `${id}: 代表資料の解説が不正です (${noteId})`);
+    if (Object.hasOwn(museum.exhibits, id)) {
+      check(museum.exhibits[id].noteIds.includes(noteId), `${id}: 展示にない資料の解説です (${noteId})`);
+    }
+  }
 }
 for (const [id, record] of Object.entries({ ...museum.people, ...museum.places })) {
   check(validId(id) && record.noteIds.length > 0, `${id}: 事典IDまたは関連紙幣が不正です`);

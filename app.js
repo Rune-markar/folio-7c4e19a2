@@ -1,4 +1,4 @@
-const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "" });
+const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", type: "" });
 
 const appState = {
   database: null,
@@ -31,9 +31,6 @@ function macroRegionForItem(item) {
   return macroRegionByRegion.get(item?.region) || "その他";
 }
 
-function hasPublicRarityScore(item) {
-  return item?.rarityScore !== null && item?.rarityScore !== "" && Number.isFinite(Number(item?.rarityScore));
-}
 
 const viewMeta = {
   dashboard: ["HISTORICAL ATLAS", "紙幣の歴史地図"],
@@ -1157,11 +1154,6 @@ function itemMatchesFilters(item, excludedKeys) {
   if (!excludedKeys.has("period") && appState.filters.period === "1980-1999" && !overlaps(1980, 1999)) return false;
   if (!excludedKeys.has("period") && appState.filters.period === "after-2000" && !overlaps(2000, 9999)) return false;
   if (!excludedKeys.has("period") && appState.filters.period === "unknown" && issueStart !== null) return false;
-  const rarity = Number(item.rarityScore);
-  if (!excludedKeys.has("rarity") && appState.filters.rarity && !hasPublicRarityScore(item)) return false;
-  if (!excludedKeys.has("rarity") && appState.filters.rarity === "50-plus" && rarity < 50) return false;
-  if (!excludedKeys.has("rarity") && appState.filters.rarity === "40-49" && (rarity < 40 || rarity >= 50)) return false;
-  if (!excludedKeys.has("rarity") && appState.filters.rarity === "under-40" && rarity >= 40) return false;
   if (!excludedKeys.has("type") && appState.filters.type && item.type !== appState.filters.type) return false;
   return true;
 }
@@ -1176,10 +1168,9 @@ function noteCard(item) {
   const issueBadge = item.issueType ? `<span class="commemorative-label">${escapeHtml(item.issueType)}</span>` : "";
   const interactionLabel = staticArchive ? "の詳細を見る" : "を編集";
   const interaction = ` role="button" tabindex="0" aria-label="${escapeHtml(item.country)} ${escapeHtml(item.title)} ${escapeHtml(item.year || "")}${interactionLabel}"`;
-  const rarityLabel = hasPublicRarityScore(item) ? `<span class="rarity-label">希少度 ${item.rarityScore}/100</span>` : "";
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
     ${showVisual ? `<div class="note-visual" style="--note-bg:${hashColor(item.country)}">${image}<span class="note-country-code">${escapeHtml(item.country.slice(0, 12))}</span><span class="note-denom">${escapeHtml(item.denomination)}</span></div>` : ""}
-    <div class="note-body"><div class="note-meta"><span class="country-label">${escapeHtml(item.country)}</span>${issueBadge}${rarityLabel}</div>
+    <div class="note-body"><div class="note-meta"><span class="country-label">${escapeHtml(item.country)}</span>${issueBadge}</div>
       <h4>${escapeHtml(item.title || `${item.denomination} ${item.currency}`)}</h4><p>${escapeHtml(item.year || "年代不明")} · ${escapeHtml(item.series || item.currency)}</p>
       ${item.catalogNumber ? `<small class="note-catalog-number">${escapeHtml(item.catalogNumber)}</small>` : ""}
       <div class="note-footer"><span>詳細を見る →</span></div>
@@ -1215,7 +1206,6 @@ function renderCollection() {
   fillFilter("#currencyFilter", itemsByLabel("currency", new Set(["currency"])), appState.filters.currency);
   $("#periodFilter").value = appState.filters.period;
   $("#stateStatusFilter").value = appState.filters.stateStatus;
-  $("#rarityFilter").value = appState.filters.rarity;
   $("#typeFilter").value = appState.filters.type;
   const items = filteredItems(new Set(), candidates);
   const total = appState.database.items.length;
@@ -1321,9 +1311,6 @@ function openPublicNote(item) {
   dialog.dataset.itemId = item.id;
   $("#publicNoteDialogTitle").textContent = `${item.country} · ${item.title}`;
   $("#publicNoteKicker").textContent = `${item.year || "年代不明"} · ${item.series || item.currency}`;
-  const hasRarity = hasPublicRarityScore(item);
-  $("#publicNoteRarity").hidden = !hasRarity;
-  $("#publicNoteRarity").textContent = hasRarity ? `希少度 ${item.rarityScore}/100` : "";
   const imagePane = $("#publicNoteImages");
   imagePane.hidden = !museumOwns(item);
   const images = imagePane.hidden ? [] : [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url);
@@ -1353,16 +1340,8 @@ function openPublicNote(item) {
   $(".public-note-body", dialog).scrollTop = 0;
 }
 
-function renderPublicNoteStory(story) {
-  const container = $("#publicNoteStory");
-  container.replaceChildren();
-  if (!story) {
-    const empty = document.createElement("p");
-    empty.className = "public-note-empty";
-    empty.textContent = "歴史解説はまだ登録されていません。";
-    container.append(empty);
-    return;
-  }
+function publicNoteStoryPoints(story) {
+  if (!story) return [];
   const sections = [
     ["肖像・人物：", "肖像・人物"], ["発行背景：", "発行背景"],
     ["当時の社会情勢：", "当時の社会情勢"], ["特殊な点：", "この紙幣の特徴"],
@@ -1384,6 +1363,20 @@ function renderPublicNoteStory(story) {
     remaining = remaining.slice(end);
   }
   if (!points.length) points.push(["", story]);
+  return points;
+}
+
+function renderPublicNoteStory(story) {
+  const container = $("#publicNoteStory");
+  container.replaceChildren();
+  const points = publicNoteStoryPoints(story);
+  if (!points.length) {
+    const empty = document.createElement("p");
+    empty.className = "public-note-empty";
+    empty.textContent = "歴史解説はまだ登録されていません。";
+    container.append(empty);
+    return;
+  }
   for (const [heading, text] of points) {
     const block = document.createElement("div");
     block.className = "public-note-story-block";
@@ -1675,7 +1668,6 @@ function attachEvents() {
   $("#currencyFilter").addEventListener("change", (event) => { appState.filters.currency = event.target.value; renderCollection(); });
   $("#periodFilter").addEventListener("change", (event) => { appState.filters.period = event.target.value; renderCollection(); });
   $("#stateStatusFilter").addEventListener("change", (event) => { appState.filters.stateStatus = event.target.value; renderCollection(); });
-  $("#rarityFilter").addEventListener("change", (event) => { appState.filters.rarity = event.target.value; renderCollection(); });
   $("#typeFilter").addEventListener("change", (event) => { appState.filters.type = event.target.value; renderCollection(); });
   const resetCollection = () => {
     appState.search = "";

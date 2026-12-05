@@ -362,7 +362,6 @@ img, video { height: auto; }
 .note-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .country-label { color: var(--burgundy); font-size: 9px; font-weight: 700; }
 .commemorative-label { color: #7a4b00; background: #fff1ca; border: 1px solid #e4c06b; border-radius: 999px; padding: 2px 7px; font-size: 9px; font-weight: 800; }
-.rarity-label { color: var(--muted); font-size: 9px; }
 .note-body h4 { margin: 5px 0 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 16px var(--serif); }
 .note-body p { margin: 0; min-height: 35px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--muted); font-size: 10px; }
 .note-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); text-align: end; color: var(--muted); font-size: 9px; }
@@ -481,7 +480,6 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .public-note-empty { margin: 0; padding: 40px 16px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
 .public-note-rights { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 11px; text-align: center; }
 .public-note-copy { min-width: 0; }
-.public-note-rarity { display: inline-block; margin-bottom: 14px; padding: 5px 9px; border-radius: 999px; background: var(--burgundy-soft); color: var(--burgundy); font-size: 10px; font-weight: 700; }
 .public-note-facts { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line); }
 .public-note-facts div { min-width: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .public-note-facts div:nth-child(odd) { padding-right: 14px; }
@@ -648,6 +646,7 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .museum-view h3 { font-family: var(--serif); font-size: 1.45rem; margin: .8em 0 .35em; }
 .museum-view h4, .museum-view h5 { margin: .75em 0 .35em; }
 .museum-view p { margin: .35em 0 .85em; }
+.museum-exhibit-reading { max-inline-size: 46rem; line-height: 1.75; }
 .museum-view .button { white-space: normal; text-align: left; }
 .museum-view ul { padding-inline-start: 1.25em; }
 .museum-view button:focus-visible, .museum-view a:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
@@ -657,7 +656,7 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .museum-field select { min-width: min(14rem, 100%); max-width: 100%; min-height: 44px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--card-solid); }
 .museum-history-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .museum-panel { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(14px, 2vw, 22px); }
-.museum-panel > h3:first-child, .museum-panel > h4:first-child { margin-top: 0; }
+.museum-panel > h3:first-child, .museum-panel > h4:first-child, .museum-exhibit-card > h5:first-child { margin-top: 0; }
 .museum-event-list { display: grid; gap: 10px; }
 .museum-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
 .museum-link { border: 0; background: transparent; padding: 6px 3px; min-height: 36px; color: var(--ink-soft); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; text-align: left; }
