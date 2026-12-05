@@ -147,3 +147,12 @@
 ## 2026-08-15 表示方針の更新
 
 上記の公開停止は2026-08-14監査時点の記録として保存する。2026-08-15以降、リポジトリへ既に収録済みの画像はカードと詳細画面で表示し、権利・来歴を確定できていない71件には「画像の出典・利用条件は再確認中です」と明示する。新たに追加する画像は、従来どおり出典と表示ライセンスを確認できるものに限定する。
+
+## 2026-12-06 写真照合で追加した券種
+
+| 登録ID | 画像ファイル | 同定・画像出典 | 利用条件・画像処理 |
+| --- | --- | --- | --- |
+| `jp-100-1953` | `jp-100-1953-front.jpg`、`jp-100-1953-back.jpg` | [日本銀行 百円券](https://www.boj.or.jp/note_tfjgs/note/valid/past_issue/pbn_100.htm)、[Numista P#90](https://en.numista.com/202546)、Wikimedia Commons [表](https://commons.wikimedia.org/wiki/File:SeriesB100Yen_Bank_of_Japan_note.jpg)・[裏](https://commons.wikimedia.org/wiki/File:SeriesB100Yen_Bank_of_Japan_note_-_back.jpg) | Commonsの各ファイルにPD-Japan-exemptの表示。表はNesnad更新版、裏はEclipse2009撮影。表裏の額面、板垣退助と国会議事堂を照合。 |
+| `mm-5-1942` | `mm-5-1942-front.jpg`、`mm-5-1942-back.jpg` | [Numista P#15b](https://en.numista.com/202411)、[インド準備銀行 ビルマの通貨史](https://rbi.org.in/scriptS/pm_burma.aspx)、[Wikimedia Commons 表裏画像](https://commons.wikimedia.org/wiki/File:BUR-15b-Burma-Japanese_Occupation-Five_Rupees_ND_(1942-44).jpg) | National Numismatic Collection, National Museum of American History（撮影 Godot13）。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。BBブロックの表裏を分割し、券面全体を残して縮小した。 |
+| `jp-500-1969` | `jp-500-1969-front.jpg`、`jp-500-1969-back.jpg` | [日本銀行 五百円券](https://www.boj.or.jp/note_tfjgs/note/valid/past_issue/pbn_500.htm)、[Numista P#95b](https://ja.numista.com/201827)、Wikimedia Commons [表](https://commons.wikimedia.org/wiki/File:Series_C_500_Yen_Bank_of_Japan_note_-_front.jpg)・[裏](https://commons.wikimedia.org/wiki/File:Series_C_500_Yen_Bank_of_Japan_note_-_back.jpg) | Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009撮影。英字2文字で始まる記番号、岩倉具視と富士山を照合。縦横比を維持して縮小した。 |
+| `jp-100-1946` | `jp-100-1946-front.jpg`、`jp-100-1946-back.jpg` | [日本銀行 百円券](https://www.boj.or.jp/note_tfjgs/note/valid/past_issue/pbn_100.htm)、[Numista P#89](https://en.numista.com/204440)、Wikimedia Commons [表](https://commons.wikimedia.org/wiki/File:Series_A_100_Yen_Bank_of_Japan_note_-_front.jpg)・[裏](https://commons.wikimedia.org/wiki/File:Series_A_100_Yen_Bank_of_Japan_note_-_Back.jpg) | Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009登録。表の赤い新円標識と青系の裏面を照合。表は縦横比を維持して縮小し、裏は500pxの配信画像を使用した。 |

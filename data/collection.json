@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "updatedAt": "2026-08-16T03:30:00+09:00",
+  "updatedAt": "2026-12-06T00:35:00+09:00",
   "settings": {
     "archiveName": "World Banknote Archive"
   },
@@ -9,7 +9,7 @@
     "countryCount": 100,
     "detailedNotionCount": 34,
     "sheetCount": 12,
-    "photoRegistrationCount": 140,
+    "photoRegistrationCount": 144,
     "note": "NAS正本から生成した閲覧専用スナップショット（保有資料写真との照合登録を含む）"
   },
   "collectionIndex": [
@@ -6417,6 +6417,122 @@
         "追加写真2026-08-16",
         "記念券"
       ]
+    },
+    {
+      "id": "jp-100-1953",
+      "japanIssueId": "b-100",
+      "country": "日本",
+      "region": "東アジア",
+      "currency": "円",
+      "denomination": "100",
+      "year": "1953-12-01",
+      "series": "日本銀行券B号",
+      "issueEndDate": "1974-08-01",
+      "title": "B号100円券（板垣退助）",
+      "catalogNumber": "P#90・N#202546",
+      "stateStatus": "現存",
+      "tags": [
+        "写真照合登録",
+        "日本銀行券",
+        "B号券"
+      ],
+      "story": "肖像・人物：自由民権運動を進め、自由党の結成に携わった板垣退助を描く。発行背景：戦後の新円切替で使われたA百円券に続き、日本銀行が1953年12月1日に発行を始めた。当時の社会情勢：戦後復興期に流通し、1957年に百円硬貨が登場した後もしばらく併用された。特殊な点：148×76mm。桐と額面の透かしがあり、1974年8月1日に発行を停止した。現在も有効な日本銀行券である。採用モチーフは、表面が板垣退助と額面、裏面が国会議事堂と額面である。",
+      "motifs": "表：板垣退助、額面／裏：国会議事堂、額面",
+      "type": "banknote",
+      "collectionQty": 1,
+      "duplicateQty": 0,
+      "condition": "未評価",
+      "images": {
+        "front": "media/jp-100-1953-front.jpg",
+        "back": "media/jp-100-1953-back.jpg"
+      }
+    },
+    {
+      "id": "mm-5-1942",
+      "country": "ミャンマー",
+      "region": "東南アジア",
+      "currency": "日本軍占領地ルピー",
+      "denomination": "5",
+      "year": "1942-1944",
+      "series": "日本政府ビルマ占領地券",
+      "issueEndDate": "",
+      "title": "5ルピー（日本政府占領地券・BB）",
+      "catalogNumber": "P#15b・N#202411",
+      "stateStatus": "消滅国家・体制",
+      "tags": [
+        "写真照合登録",
+        "占領地通貨",
+        "BBブロック"
+      ],
+      "story": "肖像・人物：人物肖像を配さず、ビルマの寺院と植物を描く。発行背景：第二次世界大戦中、日本政府が占領下のビルマで流通させたルピー建ての軍票である。当時の社会情勢：1942年に日本軍が進出し、英領時代にインド準備銀行が供給していた通貨に代わって軍票が使われた。特殊な点：無年号の1942～1944年型で151×71mm。券面の赤いBBは印刷ブロックを示し、PickではP#15bに分類される。採用モチーフは、表面がバガンのアーナンダ寺院、ヤシとパパイヤ、裏面が数字の5と彩紋である。",
+      "motifs": "表：アーナンダ寺院、ヤシ、パパイヤ／裏：額面5、彩紋",
+      "type": "banknote",
+      "collectionQty": 1,
+      "duplicateQty": 0,
+      "condition": "未評価",
+      "images": {
+        "front": "media/mm-5-1942-front.jpg",
+        "back": "media/mm-5-1942-back.jpg"
+      }
+    },
+    {
+      "id": "jp-500-1969",
+      "japanIssueId": "c-500",
+      "country": "日本",
+      "region": "東アジア",
+      "currency": "円",
+      "denomination": "500",
+      "year": "1969-11-01",
+      "series": "日本銀行券C号",
+      "issueEndDate": "1994-04-01",
+      "title": "C号500円券（岩倉具視）",
+      "catalogNumber": "P#95b・N#201827",
+      "stateStatus": "現存",
+      "tags": [
+        "写真照合登録",
+        "日本銀行券",
+        "C号券"
+      ],
+      "story": "肖像・人物：明治維新に関わり、岩倉使節団を率いた岩倉具視を描く。発行背景：B五百円券に続き、日本銀行が1969年11月1日に発行を始め、肖像や透かしなどの意匠を改めた。当時の社会情勢：高度経済成長期に流通し、1982年の五百円硬貨の登場後は硬貨と併用された。特殊な点：159×72mm。桜と波線の透かしがあり、記番号の先頭が英字2文字の型はP#95bに当たる。1994年4月1日に発行を停止し、現在も有効である。採用モチーフは、表面が岩倉具視と桜、裏面が富士山と額面である。",
+      "motifs": "表：岩倉具視、桜、額面／裏：富士山、額面",
+      "type": "banknote",
+      "collectionQty": 1,
+      "duplicateQty": 0,
+      "condition": "未評価",
+      "images": {
+        "front": "media/jp-500-1969-front.jpg",
+        "back": "media/jp-500-1969-back.jpg"
+      }
+    },
+    {
+      "id": "jp-100-1946",
+      "japanIssueId": "a-100",
+      "country": "日本",
+      "region": "東アジア",
+      "currency": "円",
+      "denomination": "100",
+      "year": "1946-02-25",
+      "series": "日本銀行券A号",
+      "issueEndDate": "1956-06-05",
+      "title": "A号100円券（聖徳太子・新円標識）",
+      "catalogNumber": "P#89・N#204440",
+      "stateStatus": "現存",
+      "tags": [
+        "写真照合登録",
+        "日本銀行券",
+        "A号券",
+        "新円切替"
+      ],
+      "story": "肖像・人物：飛鳥時代の皇族で仏教の興隆に関わった聖徳太子を右側に描く。発行背景：戦後の急激な物価上昇に対応した新円切替に伴い、日本銀行が1946年2月25日に発行を始めた。当時の社会情勢：終戦直後の物資不足とインフレのなか、旧円の預金封鎖と新円への交換が進められた。特殊な点：162×93mm。い百円券の版面を引き継ぎ、表面中央下に桜花と雲の赤い新円標識を加え、裏面は青系とした。1956年6月5日に発行を停止し、現在も有効である。採用モチーフは、表面が聖徳太子と法隆寺夢殿、裏面が法隆寺西院伽藍である。",
+      "motifs": "表：聖徳太子、法隆寺夢殿、赤い新円標識／裏：法隆寺西院伽藍、額面",
+      "type": "banknote",
+      "collectionQty": 1,
+      "duplicateQty": 0,
+      "condition": "未評価",
+      "images": {
+        "front": "media/jp-100-1946-front.jpg",
+        "back": "media/jp-100-1946-back.jpg"
+      }
     }
   ],
   "lots": [],
