@@ -64,7 +64,7 @@
             <label class="global-search">
               <span aria-hidden="true">⌕</span>
               <span class="sr-only">収蔵品を検索</span>
-              <input id="globalSearch" type="search" placeholder="国・通貨・年代を検索" autocomplete="off">
+              <input id="globalSearch" type="search" placeholder="券名・国・年代・カタログ番号で検索" autocomplete="off">
             </label>
             <button class="button button-primary" id="addNoteButton" type="button"><span aria-hidden="true">＋</span> 紙幣を登録</button>
           </div>
@@ -191,8 +191,8 @@
             <div class="section-intro collection-intro">
               <div class="collection-summary" id="collectionSummary" role="status"></div>
               <div class="segmented" role="group" aria-label="表示形式">
-                <button class="is-active" type="button" data-layout="cards">カード</button>
-                <button type="button" data-layout="table">一覧</button>
+                <button class="is-active" type="button" data-layout="cards" aria-pressed="true">カード</button>
+                <button type="button" data-layout="table" aria-pressed="false">一覧</button>
               </div>
             </div>
             <div class="collection-controls">
@@ -456,13 +456,14 @@
       </form>
     </dialog>
 
-    <dialog class="modal public-note-modal" id="publicNoteDialog">
+    <dialog class="modal public-note-modal" id="publicNoteDialog" aria-labelledby="publicNoteDialogTitle">
       <article class="modal-shell">
         <header class="modal-header">
           <div><p class="eyebrow" id="publicNoteKicker">CATALOG ENTRY</p><h2 id="publicNoteDialogTitle">紙幣の詳細</h2></div>
           <button class="icon-button" type="button" data-close-dialog="publicNoteDialog" aria-label="閉じる">×</button>
         </header>
         <div class="modal-body public-note-body">
+          <dl class="note-inventory" id="publicNoteInventory" aria-label="収蔵情報"></dl>
           <div class="public-note-images" id="publicNoteImages"></div>
           <div class="public-note-copy">
             <span class="public-note-rarity" id="publicNoteRarity"></span>
@@ -476,7 +477,7 @@
             </details>
           </div>
         </div>
-        <footer class="modal-footer"><span class="footer-spacer"></span><button class="button button-secondary" type="button" data-close-dialog="publicNoteDialog">閉じる</button></footer>
+        <footer class="modal-footer"><span class="footer-spacer"></span><button class="button button-secondary" id="publicNoteClose" type="button" data-close-dialog="publicNoteDialog">閉じる</button></footer>
       </article>
     </dialog>
 

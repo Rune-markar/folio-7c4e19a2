@@ -370,16 +370,24 @@ img, video { height: auto; }
 .qty-pill { color: var(--ink); font-weight: 700; }
 .duplicate-pill { color: var(--burgundy); }
 .empty-state { grid-column: 1 / -1; padding: 70px 20px; border: 1px dashed var(--line); border-radius: 18px; text-align: center; color: var(--muted); }
+.note-catalog-number { display: none; }
+.empty-state .button { display: block; margin: 14px auto 0; }
 .collection-grid.is-table { display: block; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); }
 .collection-grid.is-table .note-card { border: 0; border-radius: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 125px 1fr; }
 .note-card > .note-body:only-child { grid-column: 1 / -1; padding-top: 12px; }
 .collection-grid.is-table .note-card:first-child { border-top: 0; }
-.collection-grid.is-table .note-visual { margin: 10px; }
-.collection-grid.is-table .note-body { display: grid; grid-template-columns: 140px 1fr auto; gap: 12px; align-items: center; padding: 12px 16px; }
-.collection-grid.is-table .note-meta { align-items: flex-start; flex-direction: column; }
-.collection-grid.is-table .note-body h4 { margin: 0; }
-.collection-grid.is-table .note-body p { min-height: 0; }
-.collection-grid.is-table .note-footer { margin: 0; padding: 0; border: 0; align-items: flex-end; flex-direction: column; }
+.collection-grid.is-table .note-visual { align-self: center; margin: 10px; }
+.collection-grid.is-table .note-body {
+  min-width: 0; display: grid; align-content: center; align-items: center;
+  grid-template-columns: minmax(82px,.45fr) minmax(0,1.6fr) auto;
+  grid-template-areas: "issuer title stock" "issuer edition stock" "issuer catalog stock";
+  gap: 3px 14px; padding: 10px 16px;
+}
+.collection-grid.is-table .note-meta { grid-area: issuer; align-items: flex-start; flex-direction: column; }
+.collection-grid.is-table .note-body h4 { grid-area: title; margin: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.collection-grid.is-table .note-body p { grid-area: edition; min-height: 0; font-size: 12px; line-height: 1.4; }
+.collection-grid.is-table .note-catalog-number { grid-area: catalog; display: block; overflow-wrap: anywhere; color: var(--muted); font-size: 11px; }
+.collection-grid.is-table .note-footer { grid-area: stock; margin: 0; padding: 0; gap: 4px; border: 0; align-items: flex-end; flex-direction: column; }
 
 .trade-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 18px; }
 .trade-stat { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
@@ -469,6 +477,9 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .public-note-modal { width: min(1080px, calc(100vw - 30px)); }
 .public-note-body { padding-top: 24px; display: grid; grid-template-columns: minmax(300px,.9fr) minmax(0,1.1fr); gap: 26px; }
 .public-note-body:has(.public-note-images[hidden]) { grid-template-columns: 1fr; }
+.note-inventory { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1fr); gap: 10px 24px; margin: 0; padding: 12px 16px; background: var(--paper); border-inline-start: 3px solid var(--gold); }
+.note-inventory dt { color: var(--muted); font-size: 11px; }
+.note-inventory dd { margin: 3px 0 0; color: var(--ink); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
 .public-note-images { min-width: 0; display: grid; gap: 14px; align-content: start; }
 .public-note-images figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
 .public-note-images img { width: 100%; max-height: 280px; display: block; object-fit: contain; }
@@ -585,9 +596,8 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
   .filter-bar .button { flex: 1 1 100%; }
   .collection-grid { grid-template-columns: 1fr; }
   .collection-grid.is-table .note-card { grid-template-columns: 90px 1fr; }
-  .collection-grid.is-table .note-body { grid-template-columns: 1fr; padding: 9px; }
-  .collection-grid.is-table .note-body p { display: none; }
-  .collection-grid.is-table .note-footer { align-items: flex-start; }
+  .collection-grid.is-table .note-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "issuer" "title" "edition" "catalog" "stock"; padding: 10px 12px 10px 0; }
+  .collection-grid.is-table .note-meta, .collection-grid.is-table .note-footer { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
   .trade-metrics { grid-template-columns: repeat(2,1fr); }
   .storage-hero { align-items: flex-start; }
   .storage-gauge { width: 82px; height: 82px; }
@@ -602,6 +612,8 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
   .form-grid .span-2 { grid-column: span 1; }
   .note-image-preview { grid-template-columns: 1fr; }
   .public-note-body { display: block; padding-top: 17px; }
+  .note-inventory { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 14px; }
+  .note-inventory > :last-child { grid-column: 1 / -1; }
   .public-note-images { grid-template-columns: 1fr; }
   .public-note-images img { max-height: 34vh; }
   .public-note-copy { padding-top: 18px; }
