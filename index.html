@@ -212,21 +212,7 @@
                   <button class="button button-secondary" id="clearFilters" type="button">絞り込み解除</button>
                 </div>
               </details>
-              <details class="museum-panel museum-collection-goals" id="japanBanknoteChecklist" hidden>
-                <summary>日本紙幣の未保有一覧</summary>
-                <p class="museum-muted">公開台帳の本蔵・ダブりを券種単位で照合します。記番号や年銘などの違いは同じ券種にまとめます。公開台帳に保有記録がない券種を「未確認」と表示します。</p>
-                <div class="japan-checklist-filters">
-                  <label><span>保有状況</span><select id="japanBanknoteStatus">
-                    <option value="missing">公開台帳で未確認</option>
-                    <option value="owned">公開台帳で確認済み</option>
-                    <option value="all">全券種</option>
-                  </select></label>
-                  <label><span>分類</span><select id="japanBanknoteGroup"><option value="">すべて</option></select></label>
-                </div>
-                <p id="japanBanknoteSummary" role="status"></p>
-                <div id="japanBanknoteResults"></div>
-                <p class="museum-sources"><a href="https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf" target="_blank" rel="noopener noreferrer">出典 · 日本銀行貨幣博物館「明治以降の紙幣」（PDF）</a></p>
-              </details>
+              <a class="museum-link" href="https://2-propanol.github.io/banknote-circulation/#achievements">収集実績・未確認の券種を台帳で見る ↗</a>
               <details class="ledger-tools">
                 <summary>比較・図録・台帳資料</summary>
                 <div class="museum-actions museum-collection-actions" id="museumCollectionActions" hidden>
@@ -241,10 +227,6 @@
                     </div>
                   </details>
                 </div>
-                <details class="museum-panel museum-collection-goals" id="museumCollectionGoals" hidden>
-                  <summary>公開収集目標・未登録資料</summary>
-                  <div id="museumCollectionGoalsContent"></div>
-                </details>
                 <aside class="image-collection-policy" aria-labelledby="imageCollectionPolicyTitle">
                   <div>
                     <p class="eyebrow">IMAGE COLLECTION POLICY</p>

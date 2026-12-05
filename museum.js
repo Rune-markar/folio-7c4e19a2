@@ -269,7 +269,6 @@ async function initMuseum() {
     renderMuseumHistory();
     syncMuseumAtlasLink(selectedAtlasEntry());
     renderMuseumCoverage(selectedAtlasEntry());
-    renderMuseumGoals();
     $("#museumCollectionActions").hidden = false;
     $("#museumDirectoryField").hidden = false;
     $("#museumDirectoryTabs").hidden = false;
@@ -361,6 +360,8 @@ function syncMuseumUrl(view) {
   const url = fromAtlas ? atlasSelectionUrl() : new URL(location.href);
   if (!fromAtlas) atlasParamKeys.forEach(key => url.searchParams.delete(key));
   if (view !== "history") museum.returnNoteId = "";
+  if (view === "exhibits") url.searchParams.set("view", "exhibits");
+  else url.searchParams.delete("view");
   url.searchParams.delete("world");
   url.searchParams.delete("history");
   if (view === "history" && museum.tab === "world") url.searchParams.set("world", museumPeriod());
@@ -372,37 +373,8 @@ function museumOwns(item) {
   return Number(item.collectionQty || 0) + Number(item.duplicateQty || 0) > 0;
 }
 
-function museumGoalProgress(goal) {
-  const ownedIds = new Set(appState.database.items.filter(museumOwns).map(({ id }) => id));
-  const covered = goal.targets.filter(({ noteId }) => ownedIds.has(noteId)).length;
-  const total = goal.targets.length;
-  return { covered, total, percent: Math.round(covered / total * 100) };
-}
-
-function renderMuseumGoals() {
-  const goals = Object.values(museum.data.goals);
-  $("#museumCollectionGoals").hidden = !goals.length;
-  $("#museumCollectionGoalsContent").innerHTML = `<p>公開展示向けに設定した資料目標です。件数は公開台帳に基づきます。</p>
-    <div class="museum-comparison">${goals.map((goal) => {
-      const { covered, total, percent } = museumGoalProgress(goal);
-      const missing = goal.targets.filter(({ noteId }) => !appState.database.items.some((item) => item.id === noteId && museumOwns(item)));
-      return `<article>
-        <h4>${escapeHtml(goal.title)}</h4><p>${escapeHtml(goal.kind)} · ${covered}/${total}件（${percent}%）</p>
-        <progress aria-label="${escapeHtml(goal.title)}" value="${covered}" max="${total}"></progress>
-        ${missing.map(({ noteId, referenceId }) => {
-          const reference = museum.data.references[referenceId];
-          const note = appState.database.items.find((item) => item.id === noteId);
-          return `<p>公開収蔵台帳に未登録 · ${escapeHtml(reference?.title || note?.title)}</p>${reference ? museumSources(reference.sourceIds) : ""}`;
-        }).join("")}
-        ${museumSources(goal.sourceIds)}
-      </article>`;
-    }).join("")}</div>`;
-}
-
 const museumCoverageLabels = {
-  complete: "収集目標達成",
-  partial: "一部保有",
-  planned: "未保有・公開目標あり",
+  partial: "所蔵あり",
   noPlan: "未保有・収集計画なし",
   outOfScope: "収集対象外",
   unknown: "資料不足・未確認"
@@ -410,12 +382,9 @@ const museumCoverageLabels = {
 
 function museumCoverageFor(entry) {
   const owned = atlasCollectionItems(entry).filter(museumOwns).length;
-  const goals = Object.values(museum.data.goals).filter((goal) => goal.atlasKey === entry.currencyKey);
-  const progress = goals.map(museumGoalProgress);
-  const complete = progress.length && progress.every(({ covered, total }) => covered === total);
   const declared = museum.data.coverageScopeStatus[atlasScopeKey(entry)];
-  const state = complete ? "complete" : owned ? "partial" : progress.length ? "planned" : declared?.state || "unknown";
-  return { entry, owned, progress, state, declared };
+  const state = owned ? "partial" : declared?.state || "unknown";
+  return { entry, owned, state, declared };
 }
 
 function renderMuseumCoverage(entry) {
@@ -435,7 +404,7 @@ function renderMuseumCoverage(entry) {
   const chosen = entry ? museumCoverageFor(entry) : null;
   if (chosen) {
     borders.dataset.coverage = chosen.state;
-    status.textContent = `${museumCoverageLabels[chosen.state]} · 公開収蔵 ${chosen.owned}券種${chosen.progress.length ? ` · ${chosen.progress.map(({ covered, total }) => `${covered}/${total}件`).join("・")}` : ""}`;
+    status.textContent = `${museumCoverageLabels[chosen.state]} · 公開収蔵 ${chosen.owned}券種`;
   } else {
     status.textContent = `${appState.atlasEra}年の公開台帳と照合した ${entries.length} 件の地図期`;
   }

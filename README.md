@@ -1,9 +1,9 @@
 # World Banknote Archive - public snapshot
 
-This repository publishes a read-only snapshot generated from the private NAS archive.
+This repository serves the public collection and exhibits. FOLIO registers public accessions and exhibit selections in the shared collection file.
 
 - Live site: https://rune-markar.github.io/folio-7c4e19a2/
-- Source of truth: private NAS archive
+- Shared public database: `data/collection.json` (the initial holdings were imported from the NAS archive)
 - Excluded from this snapshot: write operations, storage locations, acquisition prices, private source URLs
 
 The URL slug is intentionally non-descriptive, but obscurity is not authentication. The published data is treated as public.
@@ -45,11 +45,9 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 データ仕様、実装範囲、公開出力と復元手順は [docs/MUSEUM_EXPANSION.md](docs/MUSEUM_EXPANSION.md) を参照してください。
 
-## 日本紙幣の未保有一覧
+## 収集実績と展示
 
-「収蔵台帳」から開きます。対象は[日本銀行貨幣博物館「明治以降の紙幣」](https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf)（2024年7月版）の個別に列挙された明治初期政府紙幣、国立銀行紙幣、日本銀行券、小額政府紙幣です。国立銀行ごとの差、同一券種の年銘・記番号・刷色等の違いはまとめています。為替会社紙幣や軍票などは対象外です。
-
-公開台帳に資料を追加する際は、券種を確認し、該当する `japan-banknotes.mjs` の券種IDを公開レコードの `japanIssueId` に指定してください。本蔵とダブりの合計が1枚以上ある資料を集計します。公開台帳の「未確認」は、公開資料で保有を確認できない券種を表します。
+[紙幣循環台帳の収集実績](https://2-propanol.github.io/banknote-circulation/#achievements) で所蔵の照合、未確認券種の確認、展示の選択を行います。アーカイブの展示室には、台帳で選択した達成テーマと所蔵資料が表示されます。公開登録と展示は同じ `data/collection.json` を使用します。NASの旧スナップショットでこのファイルを置換せず、新しい所蔵・展示のIDを維持してください。
 
 ## 必須監査
 

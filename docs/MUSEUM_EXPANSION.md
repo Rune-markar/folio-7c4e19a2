@@ -41,7 +41,7 @@
 | --- | --- |
 | `countries`, `regimes`, `relations` | 国家史の編集上のテーマ、体制と期間、体制同士の方向付き関係・類型・根拠。1体制から複数の関係へ接続できます。テーマの所属は法的な国家分類を意味しません |
 | `currencies`, `events` | 通貨ID、旧・新制度IDの配列、関連する体制・収蔵ID・参考資料ID。日付は出典の精度に合わせ YYYY / YYYY-MM / YYYY-MM-DD。交換比率は出典付きの表記と適用条件を保存 |
-| `references`, `goals` | 台帳外の参考資料と、目標ごとの対象ID。達成計算は所蔵枚数が正の券種IDだけを数えます。目標がない地図期には分母を表示しません |
+| `references` | 台帳外の参考資料。目標の達成判定は紙幣循環台帳で行い、選択した展示を共有台帳の `achievementExhibits` に保存します |
 | `contemporaries`, `datedNotes` | 比較年の政治体制、発行開始年、流通が確認できた年の範囲・典拠。流通情報を発行情報から補間しません。月別表示には `issueDate` または `circulationFromMonth` / `circulationToMonth` の出典付き記録が必要です。体制カードには年単位の確認範囲を表示します |
 | `people`, `places`, `techniques`, `exhibits` | 人物・史跡の独立ID、技術情報は券種ID、テーマは券種IDと出来事IDを参照。各券種は複数の展示に所属できます |
 | `sources`, `cataloguePrintImages` | 出典名とHTTPS URL、図録で再配布条件の確認を終えた画像の券種ID |

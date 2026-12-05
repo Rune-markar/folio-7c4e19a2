@@ -439,7 +439,6 @@ function switchView(view, { syncUrl = true } = {}) {
   $("#viewEyebrow").textContent = viewMeta[view][0];
   $("#viewTitle").textContent = viewMeta[view][1];
   if (view === "collection") {
-    $("#japanBanknoteChecklist").open = false;
     renderCollection();
   }
   if (view === "history") renderMuseumHistory();
@@ -1188,45 +1187,6 @@ function noteCard(item) {
     </div></article>`;
 }
 
-let japanBanknoteCatalog;
-
-async function renderJapanBanknotes() {
-  const checklist = $("#japanBanknoteChecklist");
-  if (!checklist.open || !appState.database) return;
-
-  const summary = $("#japanBanknoteSummary");
-  const results = $("#japanBanknoteResults");
-  const groupFilter = $("#japanBanknoteGroup");
-  if (!japanBanknoteCatalog) summary.textContent = "券種一覧を読み込んでいます…";
-  try {
-    japanBanknoteCatalog ??= await import("./japan-banknotes.mjs");
-  } catch {
-    summary.textContent = "券種一覧を読み込めませんでした。ページを再読み込みしてください。";
-    return;
-  }
-
-  const issues = japanBanknoteCatalog.summarizeJapanBanknotes(appState.database.items);
-  const groups = [...new Set(issues.map((issue) => issue.group))];
-  if (groupFilter.options.length === 1) {
-    for (const group of groups) groupFilter.add(new Option(group, group));
-  }
-  const groupIssues = issues.filter((issue) => !groupFilter.value || issue.group === groupFilter.value);
-  const ownedCount = groupIssues.filter((issue) => issue.ownedItemIds.length).length;
-  const status = $("#japanBanknoteStatus").value;
-  const visibleIssues = groupIssues.filter((issue) => status === "all" || (status === "owned") === Boolean(issue.ownedItemIds.length));
-  summary.textContent = `全${groupIssues.length}券種 · 公開台帳で未確認 ${groupIssues.length - ownedCount} · 確認済み ${ownedCount} · ${visibleIssues.length}件表示`;
-
-  results.innerHTML = groups.map((group) => {
-    const entries = visibleIssues.filter((issue) => issue.group === group);
-    if (!entries.length) return "";
-    const rows = entries.map(({ title, year, design, ownedItemIds }) => `<li class="japan-checklist-row">
-      <div><strong>${escapeHtml(title)}</strong><br><small>${year}年発行${design ? ` · ${escapeHtml(design)}` : ""}</small></div>
-      ${ownedItemIds.length ? `<button class="button button-light" type="button" data-note-id="${escapeHtml(ownedItemIds[0])}" aria-label="${escapeHtml(title)}の収蔵品を見る">確認済み · 収蔵品を見る</button>` : "<span>未確認</span>"}
-    </li>`).join("");
-    return `<section class="japan-checklist-group"><h3>${escapeHtml(group)}（${entries.length}）</h3><ul>${rows}</ul></section>`;
-  }).join("") || "<p>条件に当てはまる券種はありません。</p>";
-}
-
 function renderCollection() {
   $("#view-collection").classList.toggle("has-active-search", Boolean(appState.search.trim()));
   const scope = appState.collectionAtlasEntry;
@@ -1318,7 +1278,6 @@ function renderSettings() {
 function renderAll() {
   if (appState.view === "dashboard") renderDashboard();
   renderCollection();
-  renderJapanBanknotes();
   renderTrades();
   renderStorage();
   renderSettings();
@@ -1714,12 +1673,7 @@ function attachEvents() {
     if (!id || !window.confirm("この紙幣を台帳から削除します。自動バックアップには直前の状態が残ります。")) return;
     try { await api(`/api/items/${encodeURIComponent(id)}`, { method: "DELETE" }); $("#noteDialog").close(); await refresh(); showToast("紙幣を削除しました。"); } catch (error) { showToast(error.message, true); }
   });
-  const japanChecklist = $("#japanBanknoteChecklist");
-  japanChecklist.hidden = !staticArchive;
-  japanChecklist.addEventListener("toggle", renderJapanBanknotes);
-  japanChecklist.addEventListener("change", renderJapanBanknotes);
   $("#globalSearch").addEventListener("input", (event) => {
-    japanChecklist.open = false;
     appState.collectionAtlasEntry = null;
     appState.search = event.target.value;
     if (appState.search && appState.view !== "collection") switchView("collection");
@@ -1770,9 +1724,10 @@ async function init() {
     await refresh();
     const params = new URLSearchParams(location.search);
     const hasAtlas = atlasParamKeys.some(key => params.has(key));
-    switchView(hasAtlas ? "dashboard" : "collection", { syncUrl: false });
+    switchView(hasAtlas ? "dashboard" : params.get("view") === "exhibits" ? "exhibits" : "collection", { syncUrl: false });
     const museumReady = initMuseum();
-    if (params.has("history") || params.has("world")) await museumReady;
+    if (params.has("history") || params.has("world") || params.has("note")) await museumReady;
+    if (params.has("note")) openPublicNote(appState.database.items.find(item => item.id === params.get("note")));
     $("#loadingState").hidden = true;
     $("#appViews").hidden = false;
     $("#statusDot").classList.add("is-online");

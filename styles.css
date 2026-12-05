@@ -775,22 +775,12 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .historical-border-data[data-coverage="noPlan"] .map-selected-border { stroke: #d5bfd8; }
 .historical-border-data[data-coverage="outOfScope"] .map-selected-border { stroke: #aaa6b5; }
 
-#view-collection:has(#japanBanknoteChecklist[open]) > :not(.collection-controls, .app-footer),
-.collection-controls:has(#japanBanknoteChecklist[open]) > :not(#japanBanknoteChecklist) { display: none; }
 .collection-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; margin: 0 0 16px; border-block: 1px solid var(--line); }
 .collection-controls > details { margin: 0; }
 .collection-controls > details[open] { flex-basis: 100%; }
-.collection-controls #japanBanknoteChecklist:not([open]) { background: transparent; border: 0; padding: 0; margin: 0; font-size: 13px; }
 .collection-controls > details > summary { min-height: 44px; padding-block: 12px; cursor: pointer; }
 @media (max-width: 680px) {
   .collection-controls { column-gap: 12px; }
   .collection-controls .collection-filter-panel > summary { background: transparent; border: 0; padding-inline: 0; gap: 6px; }
   .collection-controls .collection-filter-panel > summary small { margin: 0; }
 }
-.japan-checklist-filters { display: flex; flex-wrap: wrap; gap: 10px; }
-.japan-checklist-filters label { flex: 1 1 190px; min-width: 0; }
-.japan-checklist-filters select { width: 100%; }
-.japan-checklist-group h3 { margin: 18px 0 6px; }
-.japan-checklist-group ul { list-style: none; margin: 0; padding: 0; }
-.japan-checklist-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 8px 0; border-top: 1px solid var(--line); }
-.japan-checklist-row small, .japan-checklist-row > span { color: var(--muted); }

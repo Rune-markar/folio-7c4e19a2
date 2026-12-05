@@ -1666,40 +1666,6 @@
       "circulationToMonth": "1998-12"
     }
   ],
-  "goals": {
-    "jp-f-denominations": {
-      "title": "日本銀行 F号券の3額面",
-      "kind": "額面",
-      "atlasKey": "japan-f-series",
-      "sourceIds": [
-        "boj-f"
-      ],
-      "targets": [
-        {
-          "noteId": "jp-10000-2024"
-        },
-        {
-          "noteId": "jp-5000-2024"
-        },
-        {
-          "noteId": "jp-1000-2024"
-        }
-      ]
-    },
-    "de-euro-example": {
-      "title": "ユーロ現金導入の代表資料",
-      "kind": "代表券種",
-      "atlasKey": "germany-euro",
-      "sourceIds": [
-        "ecb"
-      ],
-      "targets": [
-        {
-          "referenceId": "euro-first-five"
-        }
-      ]
-    }
-  },
   "exhibits": {
     "wartime": {
       "title": "大日本帝国と戦時通貨圏",

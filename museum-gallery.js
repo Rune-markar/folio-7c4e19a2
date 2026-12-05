@@ -39,8 +39,19 @@ function museumImage(item, side) {
   return `<img src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}の${label}" loading="lazy" decoding="async">`;
 }
 
+function galleryExhibits() {
+  const exhibits = { ...museum.data.exhibits };
+  for (const entry of appState.database.achievementExhibits || []) {
+    if (!/^[a-z0-9-]+$/.test(entry.id) || !entry.noteIds?.length) continue;
+    if (!entry.noteIds.every(id => { const item = museumItem(id); return item && museumOwns(item); })) continue;
+    exhibits["achievement-" + entry.id] = { ...entry, achievement: true, eventIds: [], atlasKeys: [] };
+  }
+  return exhibits;
+}
+
 function renderMuseumExhibits() {
-  const { exhibits, events } = museum.data;
+  const { events } = museum.data;
+  const exhibits = galleryExhibits();
   const chosen = exhibits[gallery.exhibitId];
   const content = $("#museumExhibitsContent");
   if (!chosen) {
@@ -48,6 +59,7 @@ function renderMuseumExhibits() {
       const imageNote = exhibit.noteIds.map(museumItem).find((item) => museumVisibleImage(item, "front"));
       return `<article class="museum-panel museum-exhibit-card">
         ${imageNote ? museumImage(imageNote, "front") : ""}
+        ${exhibit.achievement ? "<small>収集実績展</small>" : ""}
         <h3><button class="museum-link" type="button" data-open-exhibit="${id}">${escapeHtml(exhibit.title)}</button></h3>
         <p>${escapeHtml(exhibit.description)}</p>
       </article>`;
@@ -121,7 +133,8 @@ function renderMuseumDirectory() {
 }
 
 function renderMuseumGalleryLinks(item) {
-  const { exhibits = {}, people = {}, places = {}, techniques = {} } = museum.data || {};
+  const { people = {}, places = {}, techniques = {} } = museum.data || {};
+  const exhibits = museum.data ? galleryExhibits() : {};
   const sections = Object.entries(exhibits).filter(([, record]) => record.noteIds.includes(item.id));
   const dictionary = [["people", people], ["places", places]].flatMap(([category, records]) =>
     Object.entries(records).filter(([, record]) => record.noteIds.includes(item.id))
@@ -270,7 +283,7 @@ function attachMuseumGalleryEvents() {
       image.alt = `${item.title}の${gallery.compareSide === "front" ? "表面" : "裏面"}`;
       $("#museumZoom").showModal();
     } else if (data.openCatalogue) {
-      const exhibit = museum.data.exhibits[gallery.exhibitId];
+      const exhibit = galleryExhibits()[gallery.exhibitId];
       gallery.printItems = data.openCatalogue === "exhibit" ? exhibit.noteIds.map(museumItem) : filteredItems();
       gallery.printTitle = data.openCatalogue === "exhibit" ? exhibit.title : "公開収蔵品図録";
       switchView("catalogue");

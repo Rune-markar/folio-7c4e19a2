@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const itemFields = [
   "id", "type", "country", "region", "currency", "denomination", "year", "series",
   "issueEndDate", "title", "story", "motifs", "collectionQty", "duplicateQty",
-  "condition", "catalogNumber", "stateStatus", "rarityScore", "issueType", "japanIssueId"
+  "condition", "catalogNumber", "stateStatus", "rarityScore", "issueType", "japanIssueId", "referenceId", "cataloguingStatus"
 ];
 
 function pick(record, fields) {
@@ -46,6 +46,21 @@ function publicItem(record) {
   }));
 }
 
+function publicExhibits(exhibits, items) {
+  const ids = new Set(items.map(item => item.id));
+  const themes = new Set();
+  return exhibits.map(exhibit => {
+    if (!/^[a-z0-9-]+$/.test(exhibit.id) || themes.has(exhibit.id) ||
+        !exhibit.title || typeof exhibit.title !== "string" || typeof exhibit.description !== "string" ||
+        !Array.isArray(exhibit.noteIds) || !exhibit.noteIds.length ||
+        new Set(exhibit.noteIds).size !== exhibit.noteIds.length || !exhibit.noteIds.every(id => ids.has(id))) {
+      throw Error("実績展示のID・資料を確認してください");
+    }
+    themes.add(exhibit.id);
+    return { ...scalarFields(exhibit, ["id", "title", "description"]), noteIds: exhibit.noteIds };
+  });
+}
+
 export function projectPublicSnapshot(input) {
   if (input.runtime?.mediaDirectory !== "GitHub Pages（閲覧専用）" ||
       !Array.isArray(input.lots) || input.lots.length || !Array.isArray(input.trades) || input.trades.length) {
@@ -59,6 +74,7 @@ export function projectPublicSnapshot(input) {
     ]),
     collectionIndex: input.collectionIndex.map((record) => scalarFields(record, ["country", "region"])),
     items: input.items.map(publicItem),
+    ...(input.achievementExhibits ? { achievementExhibits: publicExhibits(input.achievementExhibits, input.items) } : {}),
     lots: [],
     trades: [],
     runtime: { mediaDirectory: "GitHub Pages（閲覧専用）" }

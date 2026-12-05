@@ -54,6 +54,17 @@ check(sampleHoldings.find((issue) => issue.id === "a-1").ownedItemIds.length ===
 
 check(data.collectionIndex.length === data.sourceSnapshot.countryCount, "collectionIndex件数とsourceSnapshot.countryCountが一致しません");
 
+// New ledger accessions can await editorial text and historical map attribution.
+function isPendingItem(item) {
+  return /^folio-[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(item.id) && item.cataloguingStatus === "pending";
+}
+for (const item of data.items) {
+  if (item.cataloguingStatus) check(isPendingItem(item), item.id + ": 整理待ち資料の識別子が不正です");
+  if (isPendingItem(item)) check(item.type === "banknote" && item.title && item.country && item.currency && item.denomination &&
+    Number.isSafeInteger(item.collectionQty) && item.collectionQty >= 0 && Number.isSafeInteger(item.duplicateQty) && item.duplicateQty >= 0,
+    item.id + ": 登録資料の所蔵情報が不足しています");
+  if (item.referenceId) check(item.referenceId === "euro-first-five", item.id + ": 不明な参照券種です");
+}
 const canonicalRegions = new Map(data.collectionIndex.map((entry) => [entry.country, entry.region]));
 const centralAsiaCountries = ["アフガニスタン", "カザフスタン", "キルギス", "タジキスタン", "トルクメニスタン", "ウズベキスタン"];
 for (const country of centralAsiaCountries) check(canonicalRegions.get(country) === "中央アジア", `${country}: collectionIndexの地域が中央アジアではありません`);
@@ -64,7 +75,7 @@ for (const item of data.items) {
   const story = String(item.story || "");
   const markers = ["肖像・人物：", "発行背景：", "当時の社会情勢：", "特殊な点：", "採用モチーフは"];
   let previous = -1;
-  for (const marker of markers) {
+  for (const marker of (isPendingItem(item) && !story ? [] : markers)) {
     const index = story.indexOf(marker);
     check(index > previous, `${item.id}: storyの必須区分または順序が不正です (${marker})`);
     previous = index;
@@ -104,7 +115,7 @@ for (const entry of atlas) {
   }
   if (String(entry.era) !== String(entry.mapYear)) check(Boolean(entry.mapLegend), `${entry.country} ${entry.era}: mapYearとの差の凡例がありません`);
 }
-for (const item of data.items) check(scopedIds.has(item.id), `${item.id}: どの歴史地図期にも収蔵スコープ登録されていません`);
+for (const item of data.items) check(isPendingItem(item) || scopedIds.has(item.id), `${item.id}: どの歴史地図期にも収蔵スコープ登録されていません`);
 
 for (const entry of atlas) {
   check(entry.flag || flagSymbols.has(entry.country), `${entry.country} ${entry.era}: 国旗表示が不足しています`);
@@ -220,20 +231,6 @@ for (const [key, declaration] of Object.entries(museum.coverageScopeStatus)) {
   const scope = scopes.get(key);
   check(scope?.length === 0 && ["noPlan", "outOfScope"].includes(declaration.state), `${key}: 個別の収集区分が不正です`);
   verifySources(key, declaration.sourceIds);
-}
-
-for (const [id, goal] of Object.entries(museum.goals)) {
-  verifySources(id, goal.sourceIds);
-  verifyLinks(id, [goal.atlasKey], museumAtlasKeys);
-  check(goal.targets.length > 0, `${id}: 目標の分母がありません`);
-  const keys = new Set();
-  for (const { noteId, referenceId } of goal.targets) {
-    const target = noteId || referenceId;
-    check(Boolean(noteId) !== Boolean(referenceId) && !keys.has(target), `${id}: 目標資料が不正または重複しています`);
-    keys.add(target);
-    if (noteId) verifyLinks(id, [noteId], new Set(scopes.get(goal.atlasKey) || []));
-    if (referenceId) verifyLinks(id, [referenceId], new Set(Object.keys(museum.references)));
-  }
 }
 
 for (const [id, exhibit] of Object.entries(museum.exhibits)) {
