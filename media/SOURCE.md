@@ -186,7 +186,7 @@
 
 ### 2026-12-06 画像追加を保留した保有券
 
-収蔵台帳193件のうち、本蔵またはダブりが1枚以上ある163券種を照合した。表裏とも画像がない44券種のうち20券種に計40点を追加した。以下の24券種は、券面の型式、公開用画像の品質、利用条件のうち未解決の項目がある。
+本蔵数またはダブり数の合計が1枚以上の全193券種を照合した。数量欄が欠けている場合はその欄を0枚として集計する。画像のなかった74券種のうち、初回20券種と追加照合11券種に計62点を追加した。未掲載の43券種は下表の24券種と追加照合分の19券種。
 
 | 登録ID | 券種 | 保留理由・照合先 |
 | --- | --- | --- |
@@ -209,3 +209,40 @@
 | `md-1-2010` | モルドバ 1レウ | 2010年銘の公開画像は記番号が全桁ゼロで見本の穿孔がある。流通券の表裏が未確保。[見本の表](https://commons.wikimedia.org/wiki/File:1_leu_Moldova_2010_obverse.jpg) |
 | `kp-5000-2017-kim-jong-suk` | 北朝鮮 5,000ウォン 金正淑生誕100周年 | 記番号のある流通記念券P#CS20で利用条件が確認できる表裏が未確保。[型式資料](https://en.numista.com/203645) |
 | `cn-5-military-1938` | 占領下中国向け 5円軍票 | 所蔵券の透かしによる変種照合待ち。公開候補にはAI加工の履歴があり、採用を保留した。[候補画像の履歴](https://commons.wikimedia.org/wiki/File:5_yen_1938_obverse.jpg#filehistory) |
+
+## 2026-12-06 追加照合で採用した画像
+
+ダブり数欄がない30券種も本蔵数で保有を判定し、画像を照合した。うち11券種の表裏を追加した。
+
+| 登録ID | 画像ファイル | 出典 | 表示条件・照合結果 |
+| --- | --- | --- | --- |
+| `ru-10-1997` | `ru-10-1997-front.jpg`, `ru-10-1997-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:Banknote_10_rubles_(1997)_front.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/7/70/Banknote_10_rubles_%281997%29_front.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:Banknote_10_rubles_(1997)_back.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/9/96/Banknote_10_rubles_%281997%29_back.jpg)、[ロシア銀行の識別資料](https://www.cbr.ru/eng/cash_circulation/banknotes/10rub/?tab.current=y1997) | ロシア銀行。PD-RU-exempt（通貨）。1997年型の初版。表示用に等比縮小・JPEG化。 |
+| `pmr-1-2007` | `pmr-1-2007-front.jpg`, `pmr-1-2007-back.jpg` | [Bank Note Museum P#42](http://www.banknote.ws/COLLECTION/countries/EUR/TDN/TDN0042.htm)、[表原画像](http://www.banknote.ws/COLLECTION/countries/EUR/TDN/TDN0042o.jpg)、[裏原画像](http://www.banknote.ws/COLLECTION/countries/EUR/TDN/TDN0042r.jpg)、[Numista](https://en.numista.com/203746) | 沿ドニエストル共和国銀行。PD-MD-exempt・PD-PMR-exempt（通貨）。P#42a、2007年銘通常券。表示用に等比縮小・JPEG化。 |
+| `eg-50pt-2017` | `eg-50pt-2017-front.jpg`, `eg-50pt-2017-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:0.50_EGP_obverse_2017-1-8.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/0/0c/0.50_EGP_obverse_2017-1-8.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:0.50_EGP_reverse_2017-1-8.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/d/d9/0.50_EGP_reverse_2017-1-8.jpg) | エジプト中央銀行。公式文書としてパブリックドメインと表示。2017年1月8日銘。表示用に等比縮小・JPEG化。 |
+| `kz-200-2006` | `kz-200-2006-front.jpg`, `kz-200-2006-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:200_tenge_(2006).jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/2/28/200_tenge_%282006%29.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:200_tenge_(2006)_r.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/8/8a/200_tenge_%282006%29_r.jpg)、[カザフスタン国立銀行の識別資料](https://nationalbank.kz/en/news/banknoty/6786) | カザフスタン国立銀行。PD-KZ-exempt（通貨）。裏面写真はOmer Yalcinkaya。2006年のバイテレク系列。表面は発行元資料の向きに回転。表示用に等比縮小・JPEG化。 |
+| `uz-5-1994` | `uz-5-1994-front.jpg`, `uz-5-1994-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:UZS5_1994_front.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/f/f0/UZS5_1994_front.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:UZS5_1994_back.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/3/3b/UZS5_1994_back.jpg)、[ウズベキスタン中央銀行](https://cbu.uz/en/banknotes-coins/banknotes/1994/5/) | ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1994年銘。表示用に等比縮小・JPEG化。 |
+| `uz-100-1994` | `uz-100-1994-front.jpg`, `uz-100-1994-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:UZS100_1994_front.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/c/c4/UZS100_1994_front.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:UZS100_1994_back.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/5/5c/UZS100_1994_back.jpg)、[ウズベキスタン中央銀行](https://cbu.uz/en/banknotes-coins/banknotes/1994/100/) | ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1994年銘。表示用に等比縮小・JPEG化。 |
+| `uz-500-1999` | `uz-500-1999-front.jpg`, `uz-500-1999-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:UZS500_1999_front.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/0/0b/UZS500_1999_front.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:UzbekistanP81-500sum-1999-donatedoy_b.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/4/4e/UzbekistanP81-500sum-1999-donatedoy_b.jpg)、[ウズベキスタン中央銀行](https://cbu.uz/en/banknotes-coins/banknotes/1999/500/) | ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1999年銘。表示用に等比縮小・JPEG化。 |
+| `kg-1tyiyn-1993` | `kg-1tyiyn-1993-front.jpg`, `kg-1tyiyn-1993-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:KyrgyzstanP1-1Tyiyn-(1993)-doy_f.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/2/2b/KyrgyzstanP1-1Tyiyn-%281993%29-doy_f.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:KyrgyzstanP1-1Tyiyn-(1993)-doy_b.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/9/9c/KyrgyzstanP1-1Tyiyn-%281993%29-doy_b.jpg)、[キルギス国立銀行](https://www.nbkr.kg/printver.jsp?item=146&lang=ENG) | キルギス共和国国立銀行。PD-KG-exempt（通貨）と画像のパブリックドメイン表示。1993年導入の初回発行券。表示用に等比縮小・JPEG化。 |
+| `kg-10tyiyn-1993` | `kg-10tyiyn-1993-front.jpg`, `kg-10tyiyn-1993-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:KyrgyzstanP2-10Tyiyn-(1993)-doy_f.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/f/f6/KyrgyzstanP2-10Tyiyn-%281993%29-doy_f.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:KyrgyzstanP2-10Tyiyn-(1993)-doy_b.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/b/b2/KyrgyzstanP2-10Tyiyn-%281993%29-doy_b.jpg)、[キルギス国立銀行](https://www.nbkr.kg/printver.jsp?item=146&lang=ENG) | キルギス共和国国立銀行。PD-KG-exempt（通貨）と画像のパブリックドメイン表示。1993年導入の初回発行券。表示用に等比縮小・JPEG化。 |
+| `us-1-1923-silver` | `us-1-1923-silver-front.jpg`, `us-1-1923-silver-back.jpg` | [表裏の出典](https://commons.wikimedia.org/wiki/File:US-$1-SC-1923-Fr.237.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/a/a1/US-%241-SC-1923-Fr.237.jpg)、[米財務省の画像利用条件](https://www.uscurrency.gov/media/currency-image-use?language=en) | スミソニアン国立アメリカ歴史博物館資料。画像提供 Godot13。米国通貨としてパブリックドメインの表示。Series of 1923銀証券。券面外の台紙を除いて片面ずつに分離。片面ごとに320px幅・72dpiで掲載。 |
+| `us-1-2009` | `us-1-2009-front.jpg`, `us-1-2009-back.jpg` | [表の出典](https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_obverse,_series_2009.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg)、[裏の出典](https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_reverse,_series_2009.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/9/96/US_one_dollar_bill%2C_reverse%2C_series_2009.jpg)、[米財務省の画像利用条件](https://www.uscurrency.gov/media/currency-image-use?language=en) | 米国通貨としてパブリックドメインの表示。表面スキャン ESEMES。Series 2009の連邦準備券。片面ごとに320px幅・72dpiで掲載。 |
+
+### 追加照合で保留した19券種
+
+| 登録ID | 券種 | 保留理由・照合先 |
+| --- | --- | --- |
+| `mx-1-1970` | メキシコ 1ペソ | 1970年7月22日銘と合う、利用条件が明示された表裏が未確保。 |
+| `sy-50-2009` | シリア 50ポンド | 2009年銘と合う公開用の表裏が未確保。 |
+| `lb-25-1983` | レバノン 25ポンド | 1983年1月1日付と合う利用許諾済みの表裏が未確保。 |
+| `bh-1-1973` | バーレーン 1ディナール | 台帳の赤い年号を照合でき、利用条件が明示された表裏が未確保。 |
+| `ss-10-2011` | 南スーダン 10ポンド | 独立時の2011年型に合う、利用条件が明示された表裏が未確保。 |
+| `gn-100-1960` | ギニア 100フラン | 1960年3月1日の印字がある候補でも別年が併記される。候補画像は1998年銘のため除外。初期型の表裏が未確保。[ギニア中央銀行の資料](https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf#page=12) |
+| `gy-50-2016` | ガイアナ 50ドル 独立50周年 | 1966–2016の記念意匠に合う、利用許諾済みの表裏が未確保。 |
+| `mw-20-2016`、`mw-50-2016` | マラウイ 20・50クワチャ | 2016年1月1日付と各額面の意匠を照合でき、利用条件が明示された表裏が未確保。 |
+| `eg-25pt-2002`、`eg-25pt-2008` | エジプト 25ピアストル2型 | 2002年8月14日銘と2008年11月25日銘の表裏は未確保。公開の2008年候補は12月25日銘のため除外。[候補画像](https://commons.wikimedia.org/wiki/File:EGP_25_Piastres_2008_(Front).png) |
+| `za-100-2012` | 南アフリカ 100ランド | 2012年マンデラ・シリーズのケープバッファロー券で、利用条件が明示された表裏が未確保。 |
+| `er-1-1997` | エリトリア 1ナクファ | 1997年5月24日銘の表候補は見つかったが、利用条件が明示された同型の表裏が未確保。[表の候補](https://commons.wikimedia.org/wiki/File:One_Eritrean_Nakfa.png) |
+| `hr-10-1991`、`hr-200-1991` | クロアチア 10・200ディナール | 1991年のクロアチア独立期券。検索で見つかった同額面のユーゴスラビア券を除外し、利用許諾済みの表裏を保留。[型式資料](https://www.muzej-senj.hr/wp-content/uploads/2024/05/07-TABLA-NUMIZMATIKA-HRD-v06-EN.pdf) |
+| `hr-50000-1993`、`hr-100000-1993` | クロアチア 50,000・100,000ディナール | 1993年銘の高額面型に合う、利用許諾済みの表裏が未確保。[型式資料](https://www.kunalipa.com/katalog/hrvatski-dinar/hrd-2.php) |
+| `mk-10-1992`、`mk-10-2018` | 北マケドニア 10デナル 初期券・ポリマー券 | 1992年初回発行券と2018年透明窓付き券を区別して照合し、公開に使える表裏は未確保。 |
