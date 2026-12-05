@@ -393,20 +393,6 @@ async function refresh() {
   renderAll();
 }
 
-async function refreshPublishedCommit() {
-  try {
-    const response = await fetch("https://api.github.com/repos/Rune-markar/folio-7c4e19a2/commits/main", {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: AbortSignal.timeout(2500)
-    });
-    if (!response.ok) return;
-    const { sha } = await response.json();
-    if (/^[0-9a-f]{40}$/i.test(sha)) $("#appCommit").textContent = sha.slice(0, 7);
-  } catch {
-    // Keep the embedded snapshot commit when GitHub is unavailable.
-  }
-}
-
 function switchView(view, { syncUrl = true } = {}) {
   if (!appState.database) return;
   if (view === "history" && appState.view !== "history") museum.returnView = appState.view;
@@ -1711,7 +1697,6 @@ async function init() {
   attachEvents();
   attachMuseumEvents();
   attachMuseumGalleryEvents();
-  refreshPublishedCommit();
   try {
     await refresh();
     const params = new URLSearchParams(location.search);
