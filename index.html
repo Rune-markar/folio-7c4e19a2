@@ -1,3 +1,6 @@
+---
+layout: none
+---
 <!doctype html>
 <html lang="ja">
   <head>
@@ -346,8 +349,8 @@
           </section>
         </div>
         <footer class="app-footer" aria-label="アプリ情報">
-          <span>更新版 <strong>v2026.08.16</strong></span>
-          <span>Commit <strong id="appCommit">8849c95</strong></span>
+          <span>更新版 <strong>v{{ site.time | date: "%Y.%m.%d.%H%M%S" }}</strong></span>
+          <span>Commit <strong>{{ site.github.build_revision | slice: 0, 7 }}</strong></span>
         </footer>
       </main>
     </div>

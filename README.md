@@ -53,6 +53,10 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 収蔵資料画面のCSV・JSONは、券種単位の資料情報を書き出します。枚数の管理には共有の `data/collection.json` を使用します。
 
+## 公開版の表示
+
+GitHub Pages が `main` をビルドすると、フッターにビルド時刻（日本時間、`vYYYY.MM.DD.HHMMSS`）とビルドに使ったコミットを埋め込みます。ローカルで同じ表示を確認するには、GitHub Pages の Jekyll ビルドを経由してください。
+
 ## 必須監査
 
 変更後は依存パッケージ不要の `node scripts/audit.mjs` と `node scripts/check-atlas-interactions.mjs` を実行する。前者はJSON、ID、地域、カタログ番号、画像出典・権利確認状態、歴史地図境界、通貨系譜、国旗、収蔵スコープ、物語構造を一括確認し、後者は地図見出しとパン・ズーム操作の実装を確認する。
