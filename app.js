@@ -1,6 +1,6 @@
 const appState = {
   database: null,
-  view: "collection",
+  view: "dashboard",
   layout: "cards",
   search: "",
   atlasEra: "2018",
@@ -420,6 +420,7 @@ function switchView(view, { syncUrl = true } = {}) {
   if (!appState.database) return;
   if (view === "history" && appState.view !== "history") museum.returnView = appState.view;
   appState.view = view;
+  $(".global-search").hidden = view === "dashboard";
   document.body.classList.toggle("printing-catalogue", view === "catalogue");
   $$(".view").forEach((element) => {
     const active = element.dataset.view === view;
@@ -1724,7 +1725,12 @@ async function init() {
     await refresh();
     const params = new URLSearchParams(location.search);
     const hasAtlas = atlasParamKeys.some(key => params.has(key));
-    switchView(hasAtlas ? "dashboard" : params.get("view") === "exhibits" ? "exhibits" : "collection", { syncUrl: false });
+    let initialView = "dashboard";
+    if (!hasAtlas) {
+      if (params.get("view") === "exhibits") initialView = "exhibits";
+      else if (params.get("view") === "collection" || ["note", "history", "world"].some(key => params.has(key))) initialView = "collection";
+    }
+    switchView(initialView, { syncUrl: false });
     const museumReady = initMuseum();
     if (params.has("history") || params.has("world") || params.has("note")) await museumReady;
     if (params.has("note")) openPublicNote(appState.database.items.find(item => item.id === params.get("note")));

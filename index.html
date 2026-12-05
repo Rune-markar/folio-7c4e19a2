@@ -25,7 +25,7 @@
         </div>
 
         <nav class="primary-nav">
-          <button class="nav-item is-active" aria-current="page" type="button" aria-label="収蔵台帳" data-view-target="collection">
+          <button class="nav-item" type="button" aria-label="収蔵台帳" data-view-target="collection">
             <span class="nav-icon" aria-hidden="true">▤</span><span>収蔵台帳</span>
           </button>
           <button class="nav-item" type="button" aria-label="展示室" data-view-target="exhibits">
@@ -34,7 +34,7 @@
           <button class="nav-item" type="button" aria-label="紙幣事典" data-view-target="directory">
             <span class="nav-icon" aria-hidden="true">▥</span><span>紙幣事典</span>
           </button>
-          <button class="nav-item" type="button" aria-label="歴史地図" data-view-target="dashboard">
+          <button class="nav-item is-active" aria-current="page" type="button" aria-label="歴史地図" data-view-target="dashboard">
             <span class="nav-icon" aria-hidden="true">⌖</span><span>歴史地図</span>
           </button>
           <button class="nav-item" type="button" data-view-target="trades">
@@ -57,11 +57,11 @@
       <main class="main-content">
         <header class="topbar">
           <div>
-            <p class="eyebrow" id="viewEyebrow">COLLECTION</p>
-            <h2 id="viewTitle">収蔵台帳</h2>
+            <p class="eyebrow" id="viewEyebrow">HISTORICAL ATLAS</p>
+            <h2 id="viewTitle">紙幣の歴史地図</h2>
           </div>
           <div class="topbar-actions">
-            <label class="global-search">
+            <label class="global-search" hidden>
               <span aria-hidden="true">⌕</span>
               <span class="sr-only">収蔵品を検索</span>
               <input id="globalSearch" type="search" placeholder="券名・国・年代・カタログ番号で検索" autocomplete="off">
@@ -72,11 +72,11 @@
 
         <div class="loading-state" id="loadingState">
           <div class="loading-seal">幣</div>
-          <p>収蔵台帳を開いています…</p>
+          <p>読み込み中…</p>
         </div>
 
         <div id="appViews" hidden>
-          <section class="view" id="view-dashboard" data-view="dashboard">
+          <section class="view is-active" id="view-dashboard" data-view="dashboard">
             <section class="atlas-hero" aria-labelledby="atlasTitle">
               <header class="atlas-heading">
                 <div>
@@ -187,7 +187,7 @@
             <div id="museumHistoryContent"><p>国家史を読み込んでいます…</p></div>
           </section>
 
-          <section class="view is-active" id="view-collection" data-view="collection">
+          <section class="view" id="view-collection" data-view="collection">
             <div class="section-intro collection-intro">
               <div class="collection-summary" id="collectionSummary" role="status"></div>
               <div class="segmented" role="group" aria-label="表示形式">
