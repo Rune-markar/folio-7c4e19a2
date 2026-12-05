@@ -362,6 +362,8 @@ function syncMuseumUrl(view) {
   if (view !== "history") museum.returnNoteId = "";
   if (view === "exhibits") url.searchParams.set("view", "exhibits");
   else url.searchParams.delete("view");
+  if (view === "exhibits" && gallery.exhibitId) url.searchParams.set("exhibit", gallery.exhibitId);
+  else url.searchParams.delete("exhibit");
   url.searchParams.delete("world");
   url.searchParams.delete("history");
   if (view === "history" && museum.tab === "world") url.searchParams.set("world", museumPeriod());

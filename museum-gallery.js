@@ -45,8 +45,7 @@ function museumImage(item, side) {
 
 function galleryExhibits() {
   const exhibits = { ...museum.data.exhibits };
-  for (const entry of appState.database.achievementExhibits || []) {
-    if (!/^[a-z0-9-]+$/.test(entry.id) || !entry.noteIds?.length) continue;
+  for (const entry of appState.achievementExhibits || []) {
     exhibits["achievement-" + entry.id] = { ...entry, achievement: true, eventIds: [], atlasKeys: [] };
   }
   return exhibits;
@@ -58,7 +57,9 @@ function renderMuseumExhibits() {
   const chosen = exhibits[gallery.exhibitId];
   const content = $("#museumExhibitsContent");
   if (!chosen) {
-    content.innerHTML = `<div class="museum-comparison">${Object.entries(exhibits).map(([id, exhibit]) => {
+    const notice = appState.achievementExhibits === null
+      ? "<p role=\"status\">収集実績展を読み込めませんでした。再読み込みしてお試しください。</p>" : "";
+    content.innerHTML = `${notice}<div class="museum-comparison">${Object.entries(exhibits).map(([id, exhibit]) => {
       const imageNote = museumExhibitItems(exhibit).find((item) => museumVisibleImage(item, "front"));
       return `<article class="museum-panel museum-exhibit-card">
         ${imageNote ? museumImage(imageNote, "front") : ""}
@@ -232,9 +233,10 @@ function downloadMuseumCsv() {
 }
 
 function downloadMuseumJson() {
-  const { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items, achievementExhibits } = appState.database;
+  const { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items } = appState.database;
   const records = items.map(({ collectionQty, duplicateQty, ...record }) => record);
-  const archive = { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items: records, achievementExhibits };
+  const archive = { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items: records,
+    achievementExhibits: appState.achievementExhibits ?? undefined };
   const json = JSON.stringify(archive, null, 2) + "\n";
   downloadMuseumFile(new Blob([json], { type: "application/json" }), "world-banknotes-archive.json");
 }

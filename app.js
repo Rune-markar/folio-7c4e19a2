@@ -2,6 +2,7 @@ const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: ""
 
 const appState = {
   database: null,
+  achievementExhibits: null,
   view: "dashboard",
   layout: "cards",
   search: "",
@@ -372,7 +373,8 @@ function formatDate(value) {
 
 async function api(path, options = {}) {
   if (staticArchive && path !== "/api/database") throw new Error("公開版は閲覧専用です。");
-  const response = await fetch(staticArchive ? "data/collection.json" : path, options);
+  const response = await fetch(staticArchive ? "data/collection.json" : path,
+    staticArchive ? { cache: "no-store" } : options);
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || "通信に失敗しました。");
   return payload;
@@ -389,17 +391,19 @@ function showToast(message, error = false) {
 
 async function refresh() {
   const database = await api("/api/database");
+  try {
+    const { summarizeThemes } = await import("./achievements.mjs");
+    appState.achievementExhibits = summarizeThemes(database).exhibits;
+  } catch {
+    appState.achievementExhibits = null;
+  }
   if (staticArchive) {
     database.items = database.items.filter(museumOwns);
-    if (database.achievementExhibits) {
-      const heldIds = new Set(database.items.map((item) => item.id));
-      database.achievementExhibits = database.achievementExhibits.filter((exhibit) =>
-        exhibit.noteIds?.length && exhibit.noteIds.every((id) => heldIds.has(id)));
-    }
   }
   appState.database = database;
   if (!atlasStateRestored) restoreAtlasSelection();
   renderAll();
+  museumViewReady("exhibits", renderMuseumExhibits);
 }
 
 function switchView(view, { syncUrl = true } = {}) {
@@ -1711,8 +1715,12 @@ async function init() {
     const hasAtlas = atlasParamKeys.some(key => params.has(key));
     let initialView = "dashboard";
     if (!hasAtlas) {
-      if (params.get("view") === "exhibits") initialView = "exhibits";
-      else if (params.get("view") === "collection" || ["note", "history", "world"].some(key => params.has(key))) initialView = "collection";
+      if (params.get("view") === "exhibits") {
+        initialView = "exhibits";
+        gallery.exhibitId = params.get("exhibit") || "";
+      } else if (params.get("view") === "collection" || ["note", "history", "world"].some(key => params.has(key))) {
+        initialView = "collection";
+      }
     }
     switchView(initialView, { syncUrl: false });
     const museumReady = initMuseum();
