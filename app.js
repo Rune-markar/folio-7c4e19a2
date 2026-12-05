@@ -416,8 +416,7 @@ function switchView(view, { syncUrl = true } = {}) {
       if (footer) element.append(footer);
     }
   });
-  const parentView = view === "history" ? museum.returnView : view;
-  const navView = ["compare", "catalogue"].includes(parentView) ? "collection" : parentView;
+  const navView = ["compare", "catalogue"].includes(view) ? "collection" : view;
   $$(".nav-item").forEach((element) => {
     const active = element.dataset.viewTarget === navView;
     element.classList.toggle("is-active", active);

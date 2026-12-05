@@ -691,7 +691,7 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 #museumNoteLinks { margin-top: 14px; }
 #museumNoteLinks summary { padding-block: 10px; color: var(--muted); font-size: 13px; cursor: pointer; }
 @media (max-width: 680px) {
-  .static-snapshot .primary-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .static-snapshot .primary-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .static-snapshot .nav-item { font-size: 11px; }
   .museum-history-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .museum-view .button, .museum-link { min-height: 44px; }
