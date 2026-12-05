@@ -12,6 +12,7 @@ const appState = {
 };
 
 const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "", location: "", duplicates: false });
+const mobileAtlasLayout = window.matchMedia("(max-width: 680px), (pointer: coarse) and (max-width: 1000px) and (max-height: 500px)");
 const atlasParamKeys = ["era", "region", "country", "currency"];
 const atlasStateStorageKey = "world-banknote-atlas-selection-v1";
 let atlasStateRestored = false;
@@ -620,6 +621,12 @@ function atlasRegion(entry) {
   return atlasRegionOverrides.get(entry.country) || indexedRegion || collectedRegion || "その他";
 }
 
+function placeAtlasMap() {
+  const map = $(".world-map-wrap");
+  if (mobileAtlasLayout.matches) $(".atlas-heading").before(map);
+  else $(".atlas-stage").append(map);
+}
+
 function renderCurrencyChronology(entry) {
   const chronology = $("#currencyChronology");
   const list = $("#currencyChronologyList");
@@ -643,7 +650,16 @@ function renderCurrencyChronology(entry) {
   }).join("");
   requestAnimationFrame(() => {
     const active = $(".currency-era.is-active", list);
-    if (active) active.scrollIntoView({ block: "nearest" });
+    if (!active) return;
+    if (!mobileAtlasLayout.matches) {
+      active.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    // Keep the selected period visible within its list without moving the map offscreen.
+    const row = active.getBoundingClientRect();
+    const panel = list.getBoundingClientRect();
+    if (row.top < panel.top) list.scrollTop += row.top - panel.top;
+    else if (row.bottom > panel.bottom) list.scrollTop += row.bottom - panel.bottom;
   });
 }
 
@@ -1717,6 +1733,8 @@ function attachEvents() {
 }
 
 async function init() {
+  if (mobileAtlasLayout.matches) placeAtlasMap();
+  mobileAtlasLayout.addEventListener("change", placeAtlasMap);
   attachEvents();
   attachMuseumEvents();
   attachMuseumGalleryEvents();
