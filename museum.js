@@ -27,7 +27,7 @@ function museumNoteButtons(ids) {
   const items = appState.database.items.filter((item) => uniqueIds.has(item.id));
   return items.length
     ? `<ul class="museum-note-links">${items.map((item) => `<li><button class="museum-link" type="button" data-museum-note="${escapeHtml(item.id)}">${escapeHtml(item.title)} <small>· ${escapeHtml(item.year || "年代未確認")}</small></button></li>`).join("")}</ul>`
-    : '<p class="museum-muted">収蔵台帳との関連付けはありません。</p>';
+    : '<p class="museum-muted">関連する収蔵資料はありません。</p>';
 }
 
 function museumAtlasButtons(keys) {
@@ -374,17 +374,13 @@ function museumOwns(item) {
 }
 
 const museumCoverageLabels = {
-  partial: "所蔵あり",
-  noPlan: "未保有・収集計画なし",
-  outOfScope: "収集対象外",
-  unknown: "資料不足・未確認"
+  available: "収蔵資料あり",
+  unavailable: "収蔵資料なし"
 };
 
 function museumCoverageFor(entry) {
-  const owned = atlasCollectionItems(entry).filter(museumOwns).length;
-  const declared = museum.data.coverageScopeStatus[atlasScopeKey(entry)];
-  const state = owned ? "partial" : declared?.state || "unknown";
-  return { entry, owned, state, declared };
+  const count = atlasCollectionCount(entry);
+  return { entry, count, state: count ? "available" : "unavailable" };
 }
 
 function renderMuseumCoverage(entry) {
@@ -404,9 +400,9 @@ function renderMuseumCoverage(entry) {
   const chosen = entry ? museumCoverageFor(entry) : null;
   if (chosen) {
     borders.dataset.coverage = chosen.state;
-    status.textContent = `${museumCoverageLabels[chosen.state]} · 公開収蔵 ${chosen.owned}券種`;
+    status.textContent = `この時期の収蔵資料 ${chosen.count}件`;
   } else {
-    status.textContent = `${appState.atlasEra}年の公開台帳と照合した ${entries.length} 件の地図期`;
+    status.textContent = `${appState.atlasEra}年の収蔵資料を ${entries.length}件の地図期で表示`;
   }
 
   const context = museum.coverageMap;
@@ -425,7 +421,7 @@ function renderMuseumCoverage(entry) {
     }
     overlay.replaceChildren(...Array.from(geometries, ([name, records], index) => {
       const states = new Set(records.map(({ state }) => state));
-      const tone = states.size === 1 ? records[0].state : "unknown";
+      const tone = states.size === 1 ? records[0].state : "unavailable";
       const outline = records.some(({ entry: scope }) => scope.territoryMode === "outline-only") || states.size > 1;
       const path = mapHighlightPath(features.get(name), `map-coverage-path map-coverage-${tone}${outline ? " coverage-outline" : ""}`, index);
       path.dataset.coverageState = states.size === 1 ? tone : "mixed";
@@ -437,14 +433,13 @@ function renderMuseumCoverage(entry) {
   const legend = Object.entries(museumCoverageLabels).filter(([key]) => recorded.has(key))
     .map(([key, label]) => `<li class="map-coverage-${key}">${label}</li>`).join("");
   $("#mapCoverageContents").innerHTML = `
-    <p>${comparable ? `境界資料 ${context.mapYear}年。この境界資料で表示できる地図期を着色します。` : "境界資料を読み込んでいます。"} 同じ境界に複数の収集状況がある場合は、輪郭と期別一覧を表示します。</p>
+    <p>${comparable ? `境界資料 ${context.mapYear}年。この境界資料で表示できる地図期を着色します。` : "境界資料を読み込んでいます。"} 同じ境界で収蔵資料の有無が異なる場合は、輪郭と期別一覧を表示します。</p>
     <button class="button button-light" type="button" data-museum-coverage-overview="world">地図全体を表示</button>
     <ul class="map-coverage-legend">${legend}</ul>
-    <ul class="map-coverage-records">${entries.map(({ entry: item, state, owned, declared }) => {
+    <ul class="map-coverage-records">${entries.map(({ entry: item, state, count }) => {
       const index = historicalAtlas.indexOf(item);
       return `<li><button type="button" data-atlas-entry-index="${index}">${escapeHtml(atlasPickerCountryName(item))} · ${escapeHtml(item.period)}</button>
-        <span class="map-coverage-${state}">${museumCoverageLabels[state]} · ${owned}券種</span>
-        ${declared?.sourceIds.length ? museumSources(declared.sourceIds) : ""}
+        <span class="map-coverage-${state}">${count ? `収蔵資料 ${count}件` : museumCoverageLabels[state]}</span>
       </li>`;
     }).join("")}</ul>`;
 }

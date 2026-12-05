@@ -31,7 +31,7 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 中央アジア地域表示は、アフガニスタン、アルメニア、アゼルバイジャン、カザフスタン、キルギス、ジョージア、タジキスタン、トルクメニスタン、ウズベキスタンの明示的な集合として扱う。緯度経度の概略範囲がヨーロッパの地域表示と重なっても、これらの国をヨーロッパ側の網掛けへ含めない。
 
-各地図期の収蔵件数と「収集済み紙幣を見る」は `atlasCollectionScopes` のID集合を正本とし、国名全文検索で代用しない。収蔵0件の比較用・後続期は地図に残し、件数を0件と表示して台帳ボタンを無効化する。
+各地図期の収蔵件数と「収蔵資料を見る」は `atlasCollectionScopes` のID集合を正本とし、国名全文検索で代用しない。収蔵0件の比較用・後続期は地図に残し、件数を0件と表示して収蔵資料のボタンを無効化する。
 
 1. 同一系統の各期に共通の `currencyFamily` を設定する。国号や政治体制が変わっても、紙幣史として連続して比較する対象なら同じ値を使う。
 2. 各期には一意な `currencyKey` と、古い期を `1` とする昇順の `currencyOrder` を設定する。画面ではこの順番どおり上から下へ並べる。
@@ -48,6 +48,8 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 ## 収集実績と展示
 
 [紙幣循環台帳の収集実績](https://2-propanol.github.io/banknote-circulation/#achievements) で所蔵の照合、未確認券種の確認、展示の選択を行います。アーカイブの展示室には、台帳で選択した達成テーマと所蔵資料が表示されます。公開登録と展示は同じ `data/collection.json` を使用します。NASの旧スナップショットでこのファイルを置換せず、新しい所蔵・展示のIDを維持してください。
+
+収蔵資料画面のCSV・JSONは、券種単位の資料情報を書き出します。枚数の管理には共有の `data/collection.json` を使用します。
 
 ## 必須監査
 

@@ -18,15 +18,12 @@
       <aside class="sidebar" aria-label="主な機能">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">幣</div>
-          <div>
-            <p class="eyebrow">PRIVATE COLLECTION</p>
-            <h1>World Banknote Archive</h1>
-          </div>
+          <div><h1>World Banknote Archive</h1></div>
         </div>
 
         <nav class="primary-nav">
-          <button class="nav-item" type="button" aria-label="収蔵台帳" data-view-target="collection">
-            <span class="nav-icon" aria-hidden="true">▤</span><span>収蔵台帳</span>
+          <button class="nav-item" type="button" aria-label="収蔵資料" data-view-target="collection">
+            <span class="nav-icon" aria-hidden="true">▤</span><span>収蔵資料</span>
           </button>
           <button class="nav-item" type="button" aria-label="展示室" data-view-target="exhibits">
             <span class="nav-icon" aria-hidden="true">◇</span><span>展示室</span>
@@ -113,7 +110,7 @@
                   <div class="map-facts" id="mapFacts" hidden>
                     <p><span>当時の通貨</span><strong id="mapCurrency"></strong></p>
                   </div>
-                  <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収集済み紙幣を見る <span aria-hidden="true">→</span></button>
+                  <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収蔵資料を見る <span aria-hidden="true">→</span></button>
                   <details class="map-history" id="mapHistory" hidden>
                     <summary>発行当時の背景</summary>
                     <div class="map-facts" id="mapControlFact" hidden><span id="mapControlLabel">当時の状態</span><strong id="mapControl"></strong></div>
@@ -130,11 +127,11 @@
                     <div class="currency-chronology-list" id="currencyChronologyList" role="listbox" aria-label="紙幣・通貨期"></div>
                   </section>
                   <label class="map-coverage-control" id="mapCoverageControl" hidden>
-                    <input type="checkbox" id="mapCoverageToggle"> 収集状況を表示
+                    <input type="checkbox" id="mapCoverageToggle"> 収蔵資料の分布を表示
                   </label>
                   <p class="map-coverage-status" id="mapCoverageStatus" role="status" hidden></p>
                   <details class="map-coverage-details" id="mapCoverageDetails" hidden>
-                    <summary>この年代の収集状況</summary><div id="mapCoverageContents"></div>
+                    <summary>この年代の収蔵資料</summary><div id="mapCoverageContents"></div>
                   </details>
                 </div>
 
@@ -181,7 +178,7 @@
           </section>
 
           <section class="view museum-view" id="view-history" data-view="history">
-            <button class="museum-link" id="historyReturn" type="button">収蔵台帳へ</button>
+            <button class="museum-link" id="historyReturn" type="button">収蔵資料へ</button>
             <div class="museum-actions" id="museumTabs" aria-label="国家史の閲覧方法"></div>
             <label class="museum-field" id="museumCountryField" hidden>国家史のテーマ<select id="museumCountry"></select></label>
             <div id="museumHistoryContent"><p>国家史を読み込んでいます…</p></div>
@@ -207,21 +204,19 @@
                   <label><span>国家・体制</span><select id="stateStatusFilter"><option value="">すべて</option><option value="現存">現存</option><option value="消滅国家・体制">消滅国家・体制</option></select></label>
                   <label><span>希少度</span><select id="rarityFilter"><option value="">すべて</option><option value="50-plus">50以上</option><option value="40-49">40–49</option><option value="under-40">39以下</option></select></label>
                   <label><span>種別</span><select id="typeFilter"><option value="">すべて</option><option value="banknote">紙幣</option><option value="coin">コイン</option></select></label>
-                  <label class="private-filter"><span>保管状態</span><select id="locationFilter"><option value="">すべて</option><option value="placed">配置済み</option><option value="unplaced">未配置</option></select></label>
-                  <label class="switch-filter"><input id="duplicateFilter" type="checkbox"><span>ダブりあり</span></label>
                   <button class="button button-secondary" id="clearFilters" type="button">絞り込み解除</button>
                 </div>
               </details>
               <details class="ledger-tools">
-                <summary>比較・図録・台帳資料</summary>
+                <summary>比較・図録・資料データ</summary>
                 <div class="museum-actions museum-collection-actions" id="museumCollectionActions" hidden>
                   <button class="button button-light" type="button" data-view-target="compare">比較鑑賞</button>
                   <button class="button button-light" type="button" data-open-catalogue="collection">現在の一覧を図録にする</button>
                   <details class="museum-exports">
-                    <summary>公開データを書き出す</summary>
+                    <summary>公開資料を書き出す</summary>
                     <div class="museum-actions">
                       <button class="button button-light" id="downloadMuseumCsv" type="button">現在の一覧（CSV）</button>
-                      <a class="button button-light" href="data/collection.json" download="world-banknotes-public.json">全公開台帳（JSON）</a>
+                      <button class="button button-light" id="downloadMuseumJson" type="button">全収蔵資料（JSON）</button>
                       <a class="button button-light" href="data/museum.json" download="world-banknotes-museum.json">国家史・展示資料（JSON）</a>
                     </div>
                   </details>
@@ -268,7 +263,7 @@
           </section>
 
           <section class="view museum-view" id="view-compare" data-view="compare">
-            <button class="button button-light" type="button" data-view-target="collection">収蔵台帳へ</button>
+            <button class="button button-light" type="button" data-view-target="collection">収蔵資料へ</button>
             <div class="museum-compare-grid">
               <label class="museum-field">比較する紙幣 1<select data-compare-slot="0"><option value="">資料を選ぶ</option></select></label>
               <label class="museum-field">比較する紙幣 2<select data-compare-slot="1"><option value="">資料を選ぶ</option></select></label>
@@ -282,7 +277,7 @@
 
           <section class="view museum-view museum-print" id="view-catalogue" data-view="catalogue">
             <div class="museum-actions museum-print-actions">
-              <button class="button button-light" type="button" data-view-target="collection">収蔵台帳へ</button>
+              <button class="button button-light" type="button" data-view-target="collection">収蔵資料へ</button>
               <button class="button button-primary" id="printMuseumCatalogue" type="button">印刷・PDFに保存</button>
             </div>
             <h3 id="museumCatalogueHeading"></h3>
@@ -444,7 +439,6 @@
           <button class="icon-button" type="button" data-close-dialog="publicNoteDialog" aria-label="閉じる">×</button>
         </header>
         <div class="modal-body public-note-body">
-          <dl class="note-inventory" id="publicNoteInventory" aria-label="収蔵情報"></dl>
           <div class="public-note-images" id="publicNoteImages"></div>
           <div class="public-note-copy">
             <span class="public-note-rarity" id="publicNoteRarity"></span>

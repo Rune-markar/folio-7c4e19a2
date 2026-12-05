@@ -1,3 +1,5 @@
+const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "" });
+
 const appState = {
   database: null,
   view: "dashboard",
@@ -8,10 +10,9 @@ const appState = {
   atlasCountry: "",
   atlasCurrency: "",
   collectionAtlasEntry: null,
-  filters: { macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "", location: "", duplicates: false }
+  filters: emptyCollectionFilters()
 };
 
-const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "", location: "", duplicates: false });
 const mobileAtlasLayout = window.matchMedia("(max-width: 680px), (pointer: coarse) and (max-width: 1000px) and (max-height: 500px)");
 const atlasParamKeys = ["era", "region", "country", "currency"];
 const atlasStateStorageKey = "world-banknote-atlas-selection-v1";
@@ -36,7 +37,7 @@ function hasPublicRarityScore(item) {
 const viewMeta = {
   dashboard: ["HISTORICAL ATLAS", "紙幣の歴史地図"],
   history: ["STATE & CURRENCY HISTORY", "国家史と通貨史"],
-  collection: ["COLLECTION", "収蔵台帳"],
+  collection: ["CATALOGUE", "収蔵資料"],
   exhibits: ["EXHIBITIONS", "展示室"],
   directory: ["ENCYCLOPEDIA", "紙幣事典"],
   compare: ["COMPARE", "紙幣の比較鑑賞"],
@@ -406,17 +407,6 @@ async function refreshPublishedCommit() {
   }
 }
 
-function collectionStats() {
-  const items = appState.database.items;
-  const totalPieces = items.reduce((sum, item) => sum + Number(item.collectionQty || 0) + Number(item.duplicateQty || 0), 0);
-  const duplicates = items.reduce((sum, item) => sum + Number(item.duplicateQty || 0), 0);
-  const cataloguedCountries = new Set(items.map((item) => item.country)).size;
-  const countries = appState.database.collectionIndex?.length || cataloguedCountries;
-  const acquisition = appState.database.lots.filter((lot) => lot.kind === "banknotes").reduce((sum, lot) => sum + Number(lot.cost || 0), 0);
-  const estimate = items.reduce((sum, item) => sum + Number(item.estimatedValue || 0) * (Number(item.collectionQty || 0) + Number(item.duplicateQty || 0)), 0);
-  return { types: items.length, totalPieces, duplicates, countries, cataloguedCountries, acquisition, estimate };
-}
-
 function switchView(view, { syncUrl = true } = {}) {
   if (!appState.database) return;
   if (view === "history" && appState.view !== "history") museum.returnView = appState.view;
@@ -664,8 +654,7 @@ function renderCurrencyChronology(entry) {
 }
 
 function renderDashboard() {
-  const stats = collectionStats();
-  $("#heroSpecimenCount").textContent = String(stats.types).padStart(2, "0");
+  $("#heroSpecimenCount").textContent = String(appState.database.items.length).padStart(2, "0");
   const eras = Array.from(new Map(historicalAtlas
     .filter((entry) => atlasTimelineEras.has(entry.era))
     .map((entry) => [entry.era, entry])).values()).sort((a, b) => Number(a.era) - Number(b.era));
@@ -1049,7 +1038,7 @@ async function renderAtlasMap() {
     const collectionCount = atlasCollectionCount(entry);
     $("#viewCountryCollection").hidden = false;
     $("#viewCountryCollection").disabled = collectionCount === 0;
-    $("#viewCountryCollection").innerHTML = collectionCount ? `収集済み紙幣を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : "収蔵紙幣なし";
+    $("#viewCountryCollection").innerHTML = collectionCount ? `収蔵資料を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : "収蔵紙幣なし";
     $("#mapEraLegend").textContent = entry.mapLegend || `${entry.mapYear}年境界資料`;
     $("#mapBoundaryLabel").textContent = entry.mapBoundaryLabel || "選択国の国境";
     $("#mapLegend").classList.toggle("is-outline-only", entry.territoryMode === "outline-only");
@@ -1176,9 +1165,6 @@ function itemMatchesFilters(item, excludedKeys) {
   if (!excludedKeys.has("rarity") && appState.filters.rarity === "40-49" && (rarity < 40 || rarity >= 50)) return false;
   if (!excludedKeys.has("rarity") && appState.filters.rarity === "under-40" && rarity >= 40) return false;
   if (!excludedKeys.has("type") && appState.filters.type && item.type !== appState.filters.type) return false;
-  if (!excludedKeys.has("location") && appState.filters.location === "placed" && (!item.location?.binder || item.location.binder === "未配置")) return false;
-  if (!excludedKeys.has("location") && appState.filters.location === "unplaced" && item.location?.binder && item.location.binder !== "未配置") return false;
-  if (!excludedKeys.has("duplicates") && appState.filters.duplicates && item.duplicateQty < 1) return false;
   return true;
 }
 
@@ -1190,9 +1176,7 @@ function noteCard(item) {
   const showVisual = !staticArchive || museumOwns(item);
   const image = showVisual && item.images?.front ? `<img src="${escapeHtml(item.images.front)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の表面" loading="lazy" decoding="async">` : "";
   const issueBadge = item.issueType ? `<span class="commemorative-label">${escapeHtml(item.issueType)}</span>` : "";
-  const location = item.location?.binder && item.location.binder !== "未配置" ? `${item.location.binder}${item.location.page ? ` / ${item.location.page}` : ""}` : "未配置";
   const interactionLabel = staticArchive ? "の詳細を見る" : "を編集";
-  const footerStatus = staticArchive ? "詳細を見る →" : location;
   const interaction = ` role="button" tabindex="0" aria-label="${escapeHtml(item.country)} ${escapeHtml(item.title)} ${escapeHtml(item.year || "")}${interactionLabel}"`;
   const rarityLabel = hasPublicRarityScore(item) ? `<span class="rarity-label">希少度 ${item.rarityScore}/100</span>` : "";
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
@@ -1200,7 +1184,7 @@ function noteCard(item) {
     <div class="note-body"><div class="note-meta"><span class="country-label">${escapeHtml(item.country)}</span>${issueBadge}${rarityLabel}</div>
       <h4>${escapeHtml(item.title || `${item.denomination} ${item.currency}`)}</h4><p>${escapeHtml(item.year || "年代不明")} · ${escapeHtml(item.series || item.currency)}</p>
       ${item.catalogNumber ? `<small class="note-catalog-number">${escapeHtml(item.catalogNumber)}</small>` : ""}
-      <div class="note-footer"><span class="qty-pill">本蔵 ${item.collectionQty}枚${item.duplicateQty ? ` <b class="duplicate-pill">＋ダブり ${item.duplicateQty}</b>` : ""}</span><span>${escapeHtml(footerStatus)}</span></div>
+      <div class="note-footer"><span>詳細を見る →</span></div>
     </div></article>`;
 }
 
@@ -1235,15 +1219,11 @@ function renderCollection() {
   $("#stateStatusFilter").value = appState.filters.stateStatus;
   $("#rarityFilter").value = appState.filters.rarity;
   $("#typeFilter").value = appState.filters.type;
-  $("#locationFilter").value = appState.filters.location;
-  $("#duplicateFilter").checked = appState.filters.duplicates;
   const items = filteredItems(new Set(), candidates);
-  const mainCopies = items.reduce((sum, item) => sum + Number(item.collectionQty || 0), 0);
-  const duplicates = items.reduce((sum, item) => sum + Number(item.duplicateQty || 0), 0);
   const total = appState.database.items.length;
   const totalLabel = items.length === total ? "" : ` <small>／ 全${total}件</small>`;
-  $("#collectionSummary").innerHTML = `<span><strong>${items.length}</strong> 件を表示${totalLabel}</span><span>本蔵 ${mainCopies}枚 · ダブり ${duplicates}枚</span>`;
-  const activeFilterCount = Object.entries(appState.filters).filter(([, value]) => value === true || (typeof value === "string" && value)).length;
+  $("#collectionSummary").innerHTML = `<span><strong>${items.length}</strong> 件を表示${totalLabel}</span>`;
+  const activeFilterCount = Object.values(appState.filters).filter(Boolean).length;
   $("#activeFilterCount").textContent = activeFilterCount ? `${activeFilterCount}条件を適用中` : "条件なし";
   const grid = $("#collectionGrid");
   grid.classList.toggle("is-table", appState.layout === "table");
@@ -1351,31 +1331,26 @@ function openPublicNote(item) {
   const images = imagePane.hidden ? [] : [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url);
   const rightsReview = imageRightsReviewIds.has(item.id) ? `<p class="public-note-rights">画像の出典・利用条件は再確認中です。</p>` : "";
   imagePane.innerHTML = imagePane.hidden ? "" : images.length ? images.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("") + rightsReview : `<p class="public-note-empty">公開画像はありません。</p>`;
-  const inventory = [
-    ["本蔵", `${Number(item.collectionQty || 0)}枚`],
-    ["ダブり", `${Number(item.duplicateQty || 0)}枚`],
-    ["保存状態", item.condition || "未記録"],
-    ["カタログ番号", item.catalogNumber || "未確認"]
-  ];
   const facts = [
     ["発行国・体制", item.country],
     ...(item.issueType ? [["発行区分", item.issueType]] : []),
     ["通貨", item.currency],
     ["額面", item.denomination],
-    ["台帳上の年代・年銘", item.year || "不明"],
+    ["記録上の年代・年銘", item.year || "不明"],
     ...museumNoteDateFacts(item),
     ["シリーズ", item.series || "未記録"],
-    ["国家・体制", item.stateStatus || "未記録"]
+    ["国家・体制", item.stateStatus || "未記録"],
+    ["カタログ番号", item.catalogNumber || "未確認"],
+    ["保存状態", item.condition || "未記録"]
   ];
   const renderFacts = entries => entries.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
-  $("#publicNoteInventory").innerHTML = renderFacts(inventory);
   $("#publicNoteFacts").innerHTML = renderFacts(facts);
   renderPublicNoteStory(item.story);
   const motifs = item.motifs || "";
   $("#publicNoteMotifs").textContent = motifs || "モチーフはまだ登録されていません。";
   renderMuseumNoteLinks(item);
   renderMuseumGalleryLinks(item);
-  $("#publicNoteClose").textContent = appState.view === "collection" ? "収蔵台帳に戻る" : "閉じる";
+  $("#publicNoteClose").textContent = appState.view === "collection" ? "収蔵資料へ戻る" : "閉じる";
   dialog.showModal();
   $(".public-note-body", dialog).scrollTop = 0;
 }
@@ -1704,8 +1679,6 @@ function attachEvents() {
   $("#stateStatusFilter").addEventListener("change", (event) => { appState.filters.stateStatus = event.target.value; renderCollection(); });
   $("#rarityFilter").addEventListener("change", (event) => { appState.filters.rarity = event.target.value; renderCollection(); });
   $("#typeFilter").addEventListener("change", (event) => { appState.filters.type = event.target.value; renderCollection(); });
-  $("#locationFilter").addEventListener("change", (event) => { appState.filters.location = event.target.value; renderCollection(); });
-  $("#duplicateFilter").addEventListener("change", (event) => { appState.filters.duplicates = event.target.checked; renderCollection(); });
   const resetCollection = () => {
     appState.search = "";
     appState.collectionAtlasEntry = null;

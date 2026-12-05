@@ -179,7 +179,7 @@ function renderMuseumCompare() {
         ${visual}
         ${museumFacts([
           ["額面", `${item.denomination} ${item.currency}`], ["国・体制", item.country],
-          ["台帳上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["発行主体", tech.issuer],
+          ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["発行主体", tech.issuer],
           ["図柄", item.motifs], ["人物", names(people, item)], ["史跡", names(places, item)],
           ["寸法", tech.widthMm && tech.heightMm ? `${tech.widthMm} × ${tech.heightMm} mm` : ""],
           ["印刷技術", tech.printing], ["保存状態", item.condition], ["カタログ番号", item.catalogNumber]
@@ -200,11 +200,11 @@ function renderMuseumCatalogue() {
     const images = eligible.has(item.id) ? ["front", "back"].filter((side) => museumVisibleImage(item, side)) : [];
     return `<article class="museum-catalogue-record"><h3>${escapeHtml(item.title)}</h3>
       ${museumFacts([["資料番号", item.id], ["額面", `${item.denomination} ${item.currency}`],
-        ["台帳上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["国・体制", item.country],
+        ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["国・体制", item.country],
         ["発行主体", tech?.issuer], ["カタログ番号", item.catalogNumber]])}
       ${images.length ? `<div class="museum-catalogue-images">${images.map((side) => `<figure>${museumImage(item, side)}<figcaption>${side === "front" ? "表面" : "裏面"}</figcaption></figure>`).join("")}</div>` : '<p class="museum-muted">図録用の公開画像なし</p>'}
       <p>${escapeHtml(item.story)}</p>
-      <p class="museum-muted">資料情報・解説 · World Banknote Archive 公開台帳</p>
+      <p class="museum-muted">資料情報・解説 · World Banknote Archive</p>
       ${sources.length ? museumSources(sources) : ""}
       ${images.length ? '<p class="museum-muted">画像 · Wikimedia Commons（CC0 1.0） <a href="media/SOURCE.md">出典一覧</a></p>' : ""}
     </article>`;
@@ -216,9 +216,9 @@ function renderMuseumCatalogue() {
 function downloadMuseumCsv() {
   const columns = [
     ["資料番号", "id"], ["国・体制", "country"], ["地域", "region"], ["通貨", "currency"],
-    ["額面", "denomination"], ["台帳上の年代・年銘", "year"], ["系列", "series"],
+    ["額面", "denomination"], ["記録上の年代・年銘", "year"], ["系列", "series"],
     ["資料名", "title"], ["カタログ番号", "catalogNumber"], ["図柄", "motifs"],
-    ["解説", "story"], ["本蔵枚数", "collectionQty"], ["重複枚数", "duplicateQty"]
+    ["解説", "story"]
   ];
   const escapeCell = (value) => {
     const text = String(value ?? "");
@@ -227,10 +227,22 @@ function downloadMuseumCsv() {
   };
   const rows = [columns.map(([title]) => title), ...filteredItems().map((item) => columns.map(([, field]) => item[field]))];
   const csv = rows.map((row) => row.map(escapeCell).join(",")).join("\r\n") + "\r\n";
-  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  downloadMuseumFile(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }), "world-banknotes-public.csv");
+}
+
+function downloadMuseumJson() {
+  const { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items, achievementExhibits } = appState.database;
+  const records = items.map(({ collectionQty, duplicateQty, ...record }) => record);
+  const archive = { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items: records, achievementExhibits };
+  const json = JSON.stringify(archive, null, 2) + "\n";
+  downloadMuseumFile(new Blob([json], { type: "application/json" }), "world-banknotes-archive.json");
+}
+
+function downloadMuseumFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "world-banknotes-public.csv";
+  link.download = filename;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -239,6 +251,7 @@ function attachMuseumGalleryEvents() {
   const search = $("#museumDirectorySearch");
   search.addEventListener("input", renderMuseumDirectory);
   $("#downloadMuseumCsv").addEventListener("click", downloadMuseumCsv);
+  $("#downloadMuseumJson").addEventListener("click", downloadMuseumJson);
   $("#view-compare").addEventListener("change", (event) => {
     if (!event.target.matches("[data-compare-slot]")) return;
     gallery.compareIds[Number(event.target.dataset.compareSlot)] = event.target.value;
