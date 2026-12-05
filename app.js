@@ -1,17 +1,18 @@
 const appState = {
   database: null,
-  view: "dashboard",
+  view: "collection",
   layout: "cards",
   search: "",
   atlasEra: "2018",
   atlasRegion: "",
   atlasCountry: "",
   atlasCurrency: "",
-  collectionScopeIds: null,
+  collectionAtlasEntry: null,
   filters: { macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "", location: "", duplicates: false }
 };
 
 const emptyCollectionFilters = () => ({ macroRegion: "", region: "", country: "", currency: "", period: "", stateStatus: "", rarity: "", type: "", location: "", duplicates: false });
+const atlasParamKeys = ["era", "region", "country", "currency"];
 const atlasStateStorageKey = "world-banknote-atlas-selection-v1";
 let atlasStateRestored = false;
 let atlasResizeTimer = 0;
@@ -34,7 +35,7 @@ function hasPublicRarityScore(item) {
 const viewMeta = {
   dashboard: ["HISTORICAL ATLAS", "紙幣の歴史地図"],
   history: ["STATE & CURRENCY HISTORY", "国家史と通貨史"],
-  collection: ["CATALOG", "収蔵台帳"],
+  collection: ["COLLECTION", "収蔵台帳"],
   exhibits: ["EXHIBITIONS", "展示室"],
   directory: ["ENCYCLOPEDIA", "紙幣事典"],
   compare: ["COMPARE", "紙幣の比較鑑賞"],
@@ -415,7 +416,9 @@ function collectionStats() {
   return { types: items.length, totalPieces, duplicates, countries, cataloguedCountries, acquisition, estimate };
 }
 
-function switchView(view) {
+function switchView(view, { syncUrl = true } = {}) {
+  if (!appState.database) return;
+  if (view === "history" && appState.view !== "history") museum.returnView = appState.view;
   appState.view = view;
   document.body.classList.toggle("printing-catalogue", view === "catalogue");
   $$(".view").forEach((element) => {
@@ -426,9 +429,10 @@ function switchView(view) {
       if (footer) element.append(footer);
     }
   });
+  const parentView = view === "history" ? museum.returnView : view;
+  const navView = ["compare", "catalogue"].includes(parentView) ? "collection" : parentView;
   $$(".nav-item").forEach((element) => {
-    const active = element.dataset.viewTarget === view ||
-      (["compare", "catalogue"].includes(view) && element.dataset.viewTarget === "collection");
+    const active = element.dataset.viewTarget === navView;
     element.classList.toggle("is-active", active);
     if (active) element.setAttribute("aria-current", "page"); else element.removeAttribute("aria-current");
   });
@@ -443,11 +447,8 @@ function switchView(view) {
   museumViewReady("directory", renderMuseumDirectory);
   museumViewReady("compare", renderMuseumCompare);
   museumViewReady("catalogue", renderMuseumCatalogue);
-  if (museum.data) syncMuseumUrl(view);
-  if (view === "dashboard") requestAnimationFrame(() => requestAnimationFrame(() => {
-    centerActiveEra("auto");
-    syncHorizontalPickers();
-  }));
+  if (syncUrl) syncMuseumUrl(view);
+  if (view === "dashboard") renderDashboard();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -512,7 +513,7 @@ function setAtlasRegion(era, region) {
 function restoreAtlasSelection() {
   atlasStateRestored = true;
   const params = new URLSearchParams(window.location.search);
-  const hasUrlSelection = ["era", "region", "country", "currency"].some((key) => params.has(key));
+  const hasUrlSelection = atlasParamKeys.some((key) => params.has(key));
   let saved = null;
   if (!hasUrlSelection) {
     try { saved = JSON.parse(window.localStorage.getItem(atlasStateStorageKey) || "null"); } catch { saved = null; }
@@ -539,17 +540,25 @@ function restoreAtlasSelection() {
   if (latestEntry) setAtlasEntry(latestEntry);
 }
 
-function persistAtlasSelection() {
-  const selection = {
+function atlasSelection() {
+  return {
     era: appState.atlasEra,
     region: appState.atlasRegion,
     country: appState.atlasCountry,
     currency: appState.atlasCurrency
   };
-  try { window.localStorage.setItem(atlasStateStorageKey, JSON.stringify(selection)); } catch { /* Storage may be unavailable in private contexts. */ }
+}
+
+function atlasSelectionUrl() {
   const url = new URL(window.location.href);
-  Object.entries(selection).forEach(([key, value]) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
-  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  Object.entries(atlasSelection()).forEach(([key, value]) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
+  return url;
+}
+
+function persistAtlasSelection() {
+  const url = atlasSelectionUrl();
+  try { window.localStorage.setItem(atlasStateStorageKey, JSON.stringify(atlasSelection())); } catch { /* Storage may be unavailable. */ }
+  window.history.replaceState(null, "", url);
 }
 
 function selectAtlasEntry(entry) {
@@ -981,6 +990,7 @@ async function renderAtlasMap() {
   const mapFlag = $("#mapCountryFlag");
   mapFlag.hidden = !entry;
   mapFlag.innerHTML = entry ? atlasFlagMarkup(entry) : "";
+  $("#mapCountryDetail").hidden = Boolean(entry);
   if (!entry && appState.atlasRegion) {
     const isCentralAsia = appState.atlasRegion === "中央アジア";
     $("#mapOverline").textContent = `${appState.atlasRegion} · REGION`;
@@ -1015,7 +1025,6 @@ async function renderAtlasMap() {
     $("#mapCountryName").textContent = atlasPickerCountryName(entry);
     $("#mapCountryNative").textContent = entry.nativeName || "";
     $("#mapCountryNative").hidden = !entry.nativeName;
-    $("#mapCountryDetail").textContent = entry.detail;
     $("#mapCurrency").textContent = entry.currency;
     $("#mapControlLabel").textContent = entry.mapControlLabel || `${entry.label}の状態`;
     $("#mapControl").textContent = entry.mapControl || "";
@@ -1104,7 +1113,7 @@ async function renderAtlasMap() {
 
 function itemMatchesFilters(item, excludedKeys = new Set()) {
   const query = appState.search.trim().normalize("NFKC").toLocaleLowerCase("ja");
-  if (appState.collectionScopeIds && !appState.collectionScopeIds.has(item.id)) return false;
+  if (appState.collectionAtlasEntry && !atlasCollectionScopes.get(atlasScopeKey(appState.collectionAtlasEntry))?.includes(item.id)) return false;
   const haystack = [item.country, item.region, item.currency, item.denomination, item.year, item.series, item.issueType, item.title, item.story, item.catalogNumber, ...(item.tags || [])].join(" ").normalize("NFKC").toLocaleLowerCase("ja");
   if (query && !haystack.includes(query)) return false;
   if (!excludedKeys.has("macroRegion") && appState.filters.macroRegion && macroRegionForItem(item) !== appState.filters.macroRegion) return false;
@@ -1196,6 +1205,9 @@ async function renderJapanBanknotes() {
 
 function renderCollection() {
   $("#view-collection").classList.toggle("has-active-search", Boolean(appState.search.trim()));
+  const scope = appState.collectionAtlasEntry;
+  $("#collectionAtlasScope").hidden = !scope;
+  $("#collectionAtlasLabel").textContent = scope ? `歴史地図 · ${atlasPickerCountryName(scope)} · ${scope.label} · ${scope.currency}` : "";
   const source = appState.database.sourceSnapshot || {};
   const ribbon = $("#sourceRibbon");
   if (source.countryCount) {
@@ -1223,7 +1235,11 @@ function renderCollection() {
   $("#locationFilter").value = appState.filters.location;
   $("#duplicateFilter").checked = appState.filters.duplicates;
   const items = filteredItems();
-  $("#collectionSummary").innerHTML = `<span><strong>${items.length}</strong>件を表示</span><span>全${appState.database.items.length}件 · 検索と絞り込みは同時に使えます</span>`;
+  const mainCopies = items.reduce((sum, item) => sum + Number(item.collectionQty || 0), 0);
+  const duplicates = items.reduce((sum, item) => sum + Number(item.duplicateQty || 0), 0);
+  const total = appState.database.items.length;
+  const totalLabel = items.length === total ? "" : ` <small>／ 全${total}件</small>`;
+  $("#collectionSummary").innerHTML = `<span><strong>${items.length}</strong> 件を表示${totalLabel}</span><span>本蔵 ${mainCopies}枚 · ダブり ${duplicates}枚</span>`;
   const activeFilterCount = Object.entries(appState.filters).filter(([, value]) => value === true || (typeof value === "string" && value)).length;
   $("#activeFilterCount").textContent = activeFilterCount ? `${activeFilterCount}条件を適用中` : "条件なし";
   const grid = $("#collectionGrid");
@@ -1274,7 +1290,7 @@ function renderSettings() {
 }
 
 function renderAll() {
-  renderDashboard();
+  if (appState.view === "dashboard") renderDashboard();
   renderCollection();
   renderJapanBanknotes();
   renderTrades();
@@ -1321,6 +1337,7 @@ function openNote(item = null) {
 
 function openPublicNote(item) {
   if (!item) return;
+  $("#publicNoteDialog").dataset.itemId = item.id;
   $("#publicNoteDialogTitle").textContent = `${item.country} · ${item.title}`;
   $("#publicNoteKicker").textContent = `${item.year || "年代不明"} · ${item.series || item.currency}`;
   const hasRarity = hasPublicRarityScore(item);
@@ -1332,6 +1349,8 @@ function openPublicNote(item) {
   const rightsReview = imageRightsReviewIds.has(item.id) ? `<p class="public-note-rights">画像の出典・利用条件は再確認中です。</p>` : "";
   imagePane.innerHTML = imagePane.hidden ? "" : images.length ? images.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("") + rightsReview : `<p class="public-note-empty">公開画像はありません。</p>`;
   const facts = [
+    ["本蔵", `${Number(item.collectionQty || 0)}枚`],
+    ["ダブり", `${Number(item.duplicateQty || 0)}枚`],
     ["発行国・体制", item.country],
     ...(item.issueType ? [["発行区分", item.issueType]] : []),
     ["通貨", item.currency],
@@ -1638,15 +1657,15 @@ function attachEvents() {
     const items = atlasCollectionItems(entry);
     if (!items.length) return;
     appState.search = "";
-    appState.collectionScopeIds = new Set(items.map((item) => item.id));
+    appState.collectionAtlasEntry = entry;
     appState.filters = emptyCollectionFilters();
-    const first = items[0];
-    appState.filters.macroRegion = macroRegionForItem(first);
-    appState.filters.region = items.every((item) => item.region === first.region) ? first.region : "";
-    appState.filters.country = items.every((item) => item.country === first.country) ? first.country : "";
-    appState.filters.currency = items.every((item) => item.currency === first.currency) ? first.currency : "";
     $("#globalSearch").value = "";
     switchView("collection");
+  });
+  $("#clearAtlasScope").addEventListener("click", () => {
+    appState.collectionAtlasEntry = null;
+    renderCollection();
+    $("#globalSearch").focus();
   });
   $("#clearAtlasSelection").addEventListener("click", () => {
     const entry = selectedAtlasEntry();
@@ -1667,7 +1686,7 @@ function attachEvents() {
   japanChecklist.addEventListener("change", renderJapanBanknotes);
   $("#globalSearch").addEventListener("input", (event) => {
     japanChecklist.open = false;
-    appState.collectionScopeIds = null;
+    appState.collectionAtlasEntry = null;
     appState.search = event.target.value;
     if (appState.search && appState.view !== "collection") switchView("collection");
     else renderCollection();
@@ -1683,7 +1702,7 @@ function attachEvents() {
   $("#locationFilter").addEventListener("change", (event) => { appState.filters.location = event.target.value; renderCollection(); });
   $("#duplicateFilter").addEventListener("change", (event) => { appState.filters.duplicates = event.target.checked; renderCollection(); });
   $("#clearFilters").addEventListener("click", () => {
-    appState.search = ""; appState.collectionScopeIds = null; appState.filters = emptyCollectionFilters();
+    appState.search = ""; appState.collectionAtlasEntry = null; appState.filters = emptyCollectionFilters();
     $("#globalSearch").value = ""; $("#duplicateFilter").checked = false; renderCollection();
   });
   $$("[data-layout]").forEach((button) => button.addEventListener("click", () => { appState.layout = button.dataset.layout; $$("[data-layout]").forEach((item) => item.classList.toggle("is-active", item === button)); renderCollection(); }));
@@ -1698,9 +1717,13 @@ async function init() {
   refreshPublishedCommit();
   try {
     await refresh();
+    const params = new URLSearchParams(location.search);
+    const hasAtlas = atlasParamKeys.some(key => params.has(key));
+    switchView(hasAtlas ? "dashboard" : "collection", { syncUrl: false });
+    const museumReady = initMuseum();
+    if (params.has("history") || params.has("world")) await museumReady;
     $("#loadingState").hidden = true;
     $("#appViews").hidden = false;
-    void initMuseum();
     $("#statusDot").classList.add("is-online");
     $("#statusText").textContent = staticArchive ? "公開スナップショット" : "NAS台帳に接続";
   } catch (error) {

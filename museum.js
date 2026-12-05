@@ -6,6 +6,8 @@ const museum = {
   tab: "history",
   year: 1943,
   month: "",
+  returnView: "collection",
+  returnNoteId: "",
   coverageMap: null
 };
 
@@ -104,8 +106,8 @@ function museumRegimeDetails(regime, events) {
     <h3 id="museumRegimeHeading" tabindex="-1">${museumCountryLabel(regime.name, regime)}</h3>
     ${regime.flagCaption || regime.flagNote ? `<p class="museum-muted">${escapeHtml(regime.flagCaption || regime.flagNote)}</p>` : ""}
     <p>${escapeHtml(regime.description)}</p>
+    <h4>関連する収蔵紙幣</h4>${museumNoteButtons(noteIds)}
     ${regime.atlasKeys.length ? `<div class="museum-actions">${museumAtlasButtons(regime.atlasKeys)}</div>` : "<p class='museum-muted'>対応する歴史地図は未登録です。</p>"}
-    <h4>関連収蔵品</h4>${museumNoteButtons(noteIds)}
     ${regimeEvents.length ? `<h4>関連する出来事</h4><ul>${regimeEvents.map(([id, event]) => `<li><a href="#event-${id}">${escapeHtml(event.title)}</a></li>`).join("")}</ul>` : ""}
     ${related.length ? `<h4>前後・関連の体制</h4><ul>${related.map((edge) => {
       const direction = edge.fromId === regime.id ? "後続・接続" : "先行・接続";
@@ -176,6 +178,11 @@ function renderMuseumHistory() {
   const country = museum.data.countries[museum.countryId];
   const events = museumResearchEvents(museum.countryId);
   const regime = museumRegime(museum.regimeId);
+  const returnNote = appState.database.items.find(item => item.id === museum.returnNoteId);
+  const entry = selectedAtlasEntry();
+  $("#historyReturn").textContent = returnNote ? `← ${returnNote.title}に戻る`
+    : museum.returnView === "dashboard" && entry ? `← ${entry.era}年・${atlasPickerCountryName(entry)}の地図に戻る`
+    : `← ${viewMeta[museum.returnView][1]}へ`;
   const tabs = [["history", "国家の一生"], ["currency", "通貨系譜・改革年表"], ["world", "同時代の世界"]];
   const currentTab = museum.tab;
   const heading = currentTab === "currency" ? "通貨系譜・改革年表" : country[0];
@@ -188,7 +195,7 @@ function renderMuseumHistory() {
     return;
   }
   $("#museumHistoryContent").innerHTML = `<header><h3>${escapeHtml(heading)}</h3><p>${escapeHtml(country[1])}</p></header>
-    ${currentTab === "history" ? `<div class="museum-history-grid">${museumLineage()}${museumRegimeDetails(regime, events)}</div><h3>歴史年表</h3>` : ""}
+    ${currentTab === "history" ? `<div class="museum-history-grid">${museumRegimeDetails(regime, events)}${museumLineage()}</div><h3>歴史年表</h3>` : ""}
     <div class="museum-event-list">${shownEvents.map(museumEvent).join("") || '<p>確認済みの通貨イベントは未登録です。</p>'}</div>`;
 }
 
@@ -222,16 +229,28 @@ function renderMuseumNoteLinks(item) {
   const events = Object.entries(museum.data?.events || {}).filter(([, event]) => event.noteIds.includes(item.id));
   const container = $("#museumNoteLinks");
   container.hidden = !regimes.length && !events.length;
-  container.innerHTML = `<h3>関連する国家史・出来事</h3><div class="museum-actions">
+  container.open = false;
+  container.querySelector(".museum-actions").innerHTML = `
     ${regimes.map((regime) => museumRegimeButton(regime)).join("")}
-    ${events.map(([id, event]) => `<button class="museum-link" type="button" data-museum-event="${id}">${escapeHtml(event.title)}</button>`).join("")}</div>`;
+    ${events.map(([id, event]) => `<button class="museum-link" type="button" data-museum-event="${id}">${escapeHtml(event.title)}</button>`).join("")}`;
 }
 
 function syncMuseumAtlasLink(entry) {
-  const button = $("#mapMuseumHistory");
-  const regime = (museum.data?.regimes || []).find((regime) => regime.atlasKeys.includes(entry?.currencyKey));
-  button.hidden = !regime;
-  button.dataset.museumRegime = regime?.id || "";
+  const details = $("#mapHistory");
+  const link = $("#mapMuseumHistory");
+  const regime = (museum.data?.regimes || []).find(regime => regime.atlasKeys.includes(entry?.currencyKey));
+  const key = entry ? atlasScopeKey(entry) : "";
+  if (details.dataset.entry !== key) details.open = false;
+  details.dataset.entry = key;
+  details.hidden = !entry;
+  $("#mapHistorySummary").textContent = entry?.detail || "";
+  link.hidden = !regime;
+  if (regime) {
+    const url = atlasSelectionUrl();
+    url.searchParams.set("history", regime.id);
+    link.href = url;
+    link.textContent = `${regime.name}の国家史を読む`;
+  } else link.removeAttribute("href");
 }
 
 async function initMuseum() {
@@ -271,6 +290,15 @@ async function initMuseum() {
 }
 
 function attachMuseumEvents() {
+  $("#historyReturn").addEventListener("click", () => {
+    const note = appState.database.items.find(item => item.id === museum.returnNoteId);
+    switchView(museum.returnView);
+    if (note) openPublicNote(note);
+    else if (museum.returnView === "dashboard" && !$("#mapHistory").hidden) {
+      $("#mapHistory").open = true;
+      $("#mapHistory summary").focus();
+    }
+  });
   $("#mapCoverageToggle").addEventListener("change", () => renderMuseumCoverage(selectedAtlasEntry()));
   $("#museumCountry").addEventListener("change", (event) => {
     museum.countryId = event.target.value;
@@ -289,6 +317,9 @@ function attachMuseumEvents() {
     const target = event.target.closest("[data-museum-regime], [data-museum-note], [data-museum-map], [data-museum-world-map], [data-museum-quick-year], [data-museum-coverage-overview], [data-museum-tab], [data-museum-event]");
     if (!target) return;
     const { museumRegime: regimeId, museumNote: noteId, museumMap: mapKey, museumWorldMap: mapYear, museumQuickYear: quickYear, museumCoverageOverview: overview, museumTab: tab, museumEvent: eventId } = target.dataset;
+    if ((regimeId || eventId) && appState.view !== "history") {
+      museum.returnNoteId = target.closest("#publicNoteDialog")?.dataset.itemId || "";
+    }
     if (regimeId) {
       target.closest("dialog")?.close();
       showMuseumRegime(regimeId);
@@ -326,7 +357,10 @@ function attachMuseumEvents() {
 }
 
 function syncMuseumUrl(view) {
-  const url = new URL(location.href);
+  const fromAtlas = view === "dashboard" || (view === "history" && museum.returnView === "dashboard");
+  const url = fromAtlas ? atlasSelectionUrl() : new URL(location.href);
+  if (!fromAtlas) atlasParamKeys.forEach(key => url.searchParams.delete(key));
+  if (view !== "history") museum.returnNoteId = "";
   url.searchParams.delete("world");
   url.searchParams.delete("history");
   if (view === "history" && museum.tab === "world") url.searchParams.set("world", museumPeriod());

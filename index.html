@@ -25,20 +25,17 @@
         </div>
 
         <nav class="primary-nav">
-          <button class="nav-item is-active" type="button" data-view-target="dashboard" aria-current="page">
-            <span class="nav-icon" aria-hidden="true">⌖</span><span>歴史地図</span>
-          </button>
-          <button class="nav-item" type="button" data-view-target="history">
-            <span class="nav-icon" aria-hidden="true">⤳</span><span>国家史</span>
-          </button>
-          <button class="nav-item" type="button" data-view-target="collection">
+          <button class="nav-item is-active" aria-current="page" type="button" aria-label="収蔵台帳" data-view-target="collection">
             <span class="nav-icon" aria-hidden="true">▤</span><span>収蔵台帳</span>
           </button>
-          <button class="nav-item" type="button" data-view-target="exhibits">
+          <button class="nav-item" type="button" aria-label="展示室" data-view-target="exhibits">
             <span class="nav-icon" aria-hidden="true">◇</span><span>展示室</span>
           </button>
-          <button class="nav-item" type="button" data-view-target="directory">
-            <span class="nav-icon" aria-hidden="true">▥</span><span>事典</span>
+          <button class="nav-item" type="button" aria-label="紙幣事典" data-view-target="directory">
+            <span class="nav-icon" aria-hidden="true">▥</span><span>紙幣事典</span>
+          </button>
+          <button class="nav-item" type="button" aria-label="歴史地図" data-view-target="dashboard">
+            <span class="nav-icon" aria-hidden="true">⌖</span><span>歴史地図</span>
           </button>
           <button class="nav-item" type="button" data-view-target="trades">
             <span class="nav-icon" aria-hidden="true">↔</span><span>売買</span>
@@ -60,8 +57,8 @@
       <main class="main-content">
         <header class="topbar">
           <div>
-            <p class="eyebrow" id="viewEyebrow">HISTORICAL ATLAS</p>
-            <h2 id="viewTitle">紙幣の歴史地図</h2>
+            <p class="eyebrow" id="viewEyebrow">COLLECTION</p>
+            <h2 id="viewTitle">収蔵台帳</h2>
           </div>
           <div class="topbar-actions">
             <label class="global-search">
@@ -79,13 +76,13 @@
         </div>
 
         <div id="appViews" hidden>
-          <section class="view is-active" id="view-dashboard" data-view="dashboard">
+          <section class="view" id="view-dashboard" data-view="dashboard">
             <section class="atlas-hero" aria-labelledby="atlasTitle">
               <header class="atlas-heading">
                 <div>
                   <p class="eyebrow">HISTORICAL BANKNOTE ATLAS</p>
-                  <h3 id="atlasTitle">紙幣から、かつての世界へ。</h3>
-                  <p>年代軸をたどり、地域から当時の国名・通貨を選択してください。対象国の国境と収蔵品を地図上に呼び戻します。</p>
+                  <h3 id="atlasTitle">地図から収蔵紙幣を探す</h3>
+                  <p>年代・地域・国を選ぶと、その時期の通貨と収蔵紙幣を確認できます。</p>
                 </div>
                 <div class="atlas-count"><strong id="heroSpecimenCount">00</strong><span>収蔵紙幣</span></div>
               </header>
@@ -115,8 +112,14 @@
                   <h4 class="map-country-heading"><span class="map-country-label"><span class="country-flag" id="mapCountryFlag" hidden></span><span id="mapCountryName">国名・通貨を選択してください</span></span><small id="mapCountryNative" hidden></small></h4>
                   <div class="map-facts" id="mapFacts" hidden>
                     <p><span>当時の通貨</span><strong id="mapCurrency"></strong></p>
-                    <p id="mapControlFact" hidden><span id="mapControlLabel">当時の状態</span><strong id="mapControl"></strong></p>
                   </div>
+                  <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収集済み紙幣を見る <span aria-hidden="true">→</span></button>
+                  <details class="map-history" id="mapHistory" hidden>
+                    <summary>発行当時の背景</summary>
+                    <div class="map-facts" id="mapControlFact" hidden><span id="mapControlLabel">当時の状態</span><strong id="mapControl"></strong></div>
+                    <p id="mapHistorySummary"></p>
+                    <a id="mapMuseumHistory" hidden>国家史の詳細を読む</a>
+                  </details>
                   <p id="mapCountryDetail">地図にはまだ国境がありません。上の年代、地域、国名・通貨を選ぶと、当時の姿が現れます。</p>
                   <section class="currency-chronology" id="currencyChronology" aria-labelledby="currencyChronologyTitle" hidden>
                     <header>
@@ -133,8 +136,6 @@
                   <details class="map-coverage-details" id="mapCoverageDetails" hidden>
                     <summary>この年代の収集状況</summary><div id="mapCoverageContents"></div>
                   </details>
-                  <button class="button button-light map-museum-button" id="mapMuseumHistory" type="button" hidden>国家史を読む</button>
-                  <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収集済み紙幣を見る <span aria-hidden="true">→</span></button>
                 </div>
 
                 <div class="world-map-wrap">
@@ -180,84 +181,93 @@
           </section>
 
           <section class="view museum-view" id="view-history" data-view="history">
+            <button class="museum-link" id="historyReturn" type="button">収蔵台帳へ</button>
             <div class="museum-actions" id="museumTabs" aria-label="国家史の閲覧方法"></div>
             <label class="museum-field" id="museumCountryField" hidden>国家史のテーマ<select id="museumCountry"></select></label>
             <div id="museumHistoryContent"><p>国家史を読み込んでいます…</p></div>
           </section>
 
-          <section class="view" id="view-collection" data-view="collection">
+          <section class="view is-active" id="view-collection" data-view="collection">
             <div class="section-intro collection-intro">
-              <p>公開収蔵品を、発行国・通貨・年代から探せます。</p>
+              <div class="collection-summary" id="collectionSummary" role="status"></div>
               <div class="segmented" role="group" aria-label="表示形式">
                 <button class="is-active" type="button" data-layout="cards">カード</button>
                 <button type="button" data-layout="table">一覧</button>
               </div>
             </div>
-            <details class="museum-panel museum-collection-goals" id="japanBanknoteChecklist" hidden>
-              <summary>日本紙幣の未保有一覧</summary>
-              <p class="museum-muted">公開台帳の本蔵・ダブりを券種単位で照合します。記番号や年銘などの違いは同じ券種にまとめます。公開台帳に保有記録がない券種を「未確認」と表示します。</p>
-              <div class="japan-checklist-filters">
-                <label><span>保有状況</span><select id="japanBanknoteStatus">
-                  <option value="missing">公開台帳で未確認</option>
-                  <option value="owned">公開台帳で確認済み</option>
-                  <option value="all">全券種</option>
-                </select></label>
-                <label><span>分類</span><select id="japanBanknoteGroup"><option value="">すべて</option></select></label>
-              </div>
-              <p id="japanBanknoteSummary" role="status"></p>
-              <div id="japanBanknoteResults"></div>
-              <p class="museum-sources"><a href="https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf" target="_blank" rel="noopener noreferrer">出典 · 日本銀行貨幣博物館「明治以降の紙幣」（PDF）</a></p>
-            </details>
-            <aside class="image-collection-policy" aria-labelledby="imageCollectionPolicyTitle">
-              <div>
-                <p class="eyebrow">IMAGE COLLECTION POLICY</p>
-                <h4 id="imageCollectionPolicyTitle">画像蒐集規則に則って収蔵しています</h4>
-                <p>券種と表裏を照合し、ボカシ、透かしロゴ、著作権表示、販売者名などが重なった画像は採用しません。画像は縦横比を維持し、券面全体が表示領域に収まる縮尺で表示します。</p>
-              </div>
-              <details>
-                <summary>採用・除外基準</summary>
-                <ul>
-                  <li>発行体・額面・年・シリーズ・版および表裏の一致を確認する</li>
-                  <li>券面全体と主要な文字・図柄を判別できる画像だけを採用する</li>
-                  <li>ボカシ、重ね書き、ロゴ、権利表示、販売者名、見本透かし入りは除外する</li>
-                  <li>出典URL、確認日、判定結果を記録し、公開前には利用条件を再確認する</li>
-                </ul>
-              </details>
-            </aside>
-            <div class="source-ribbon" id="sourceRibbon" hidden></div>
-            <div class="collection-summary" id="collectionSummary"></div>
-            <div class="museum-actions museum-collection-actions" id="museumCollectionActions" hidden>
-              <button class="button button-light" type="button" data-view-target="compare">比較鑑賞</button>
-              <button class="button button-light" type="button" data-open-catalogue="collection">現在の一覧を図録にする</button>
-              <details class="museum-exports">
-                <summary>公開データを書き出す</summary>
-                <div class="museum-actions">
-                  <button class="button button-light" id="downloadMuseumCsv" type="button">現在の一覧（CSV）</button>
-                  <a class="button button-light" href="data/collection.json" download="world-banknotes-public.json">全公開台帳（JSON）</a>
-                  <a class="button button-light" href="data/museum.json" download="world-banknotes-museum.json">国家史・展示資料（JSON）</a>
+            <div class="collection-controls">
+              <details class="collection-filter-panel" id="collectionFilterPanel">
+                <summary><span>絞り込み</span><small id="activeFilterCount">条件なし</small></summary>
+                <div class="filter-bar">
+                  <label><span>大地域</span><select id="macroRegionFilter"><option value="">すべて</option></select></label>
+                  <label><span>地域区分</span><select id="regionFilter"><option value="">すべて</option></select></label>
+                  <label><span>発行国・体制</span><select id="countryFilter"><option value="">すべて</option></select></label>
+                  <label><span>通貨</span><select id="currencyFilter"><option value="">すべて</option></select></label>
+                  <label><span>発行年代</span><select id="periodFilter"><option value="">すべて</option><option value="before-1920">1919年以前</option><option value="1920-1949">1920–1949年</option><option value="1950-1979">1950–1979年</option><option value="1980-1999">1980–1999年</option><option value="after-2000">2000年以降</option><option value="unknown">年代不明</option></select></label>
+                  <label><span>国家・体制</span><select id="stateStatusFilter"><option value="">すべて</option><option value="現存">現存</option><option value="消滅国家・体制">消滅国家・体制</option></select></label>
+                  <label><span>希少度</span><select id="rarityFilter"><option value="">すべて</option><option value="50-plus">50以上</option><option value="40-49">40–49</option><option value="under-40">39以下</option></select></label>
+                  <label><span>種別</span><select id="typeFilter"><option value="">すべて</option><option value="banknote">紙幣</option><option value="coin">コイン</option></select></label>
+                  <label class="private-filter"><span>保管状態</span><select id="locationFilter"><option value="">すべて</option><option value="placed">配置済み</option><option value="unplaced">未配置</option></select></label>
+                  <label class="switch-filter"><input id="duplicateFilter" type="checkbox"><span>ダブりあり</span></label>
+                  <button class="button button-secondary" id="clearFilters" type="button">絞り込み解除</button>
                 </div>
               </details>
+              <details class="museum-panel museum-collection-goals" id="japanBanknoteChecklist" hidden>
+                <summary>日本紙幣の未保有一覧</summary>
+                <p class="museum-muted">公開台帳の本蔵・ダブりを券種単位で照合します。記番号や年銘などの違いは同じ券種にまとめます。公開台帳に保有記録がない券種を「未確認」と表示します。</p>
+                <div class="japan-checklist-filters">
+                  <label><span>保有状況</span><select id="japanBanknoteStatus">
+                    <option value="missing">公開台帳で未確認</option>
+                    <option value="owned">公開台帳で確認済み</option>
+                    <option value="all">全券種</option>
+                  </select></label>
+                  <label><span>分類</span><select id="japanBanknoteGroup"><option value="">すべて</option></select></label>
+                </div>
+                <p id="japanBanknoteSummary" role="status"></p>
+                <div id="japanBanknoteResults"></div>
+                <p class="museum-sources"><a href="https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf" target="_blank" rel="noopener noreferrer">出典 · 日本銀行貨幣博物館「明治以降の紙幣」（PDF）</a></p>
+              </details>
+              <details class="ledger-tools">
+                <summary>比較・図録・台帳資料</summary>
+                <div class="museum-actions museum-collection-actions" id="museumCollectionActions" hidden>
+                  <button class="button button-light" type="button" data-view-target="compare">比較鑑賞</button>
+                  <button class="button button-light" type="button" data-open-catalogue="collection">現在の一覧を図録にする</button>
+                  <details class="museum-exports">
+                    <summary>公開データを書き出す</summary>
+                    <div class="museum-actions">
+                      <button class="button button-light" id="downloadMuseumCsv" type="button">現在の一覧（CSV）</button>
+                      <a class="button button-light" href="data/collection.json" download="world-banknotes-public.json">全公開台帳（JSON）</a>
+                      <a class="button button-light" href="data/museum.json" download="world-banknotes-museum.json">国家史・展示資料（JSON）</a>
+                    </div>
+                  </details>
+                </div>
+                <details class="museum-panel museum-collection-goals" id="museumCollectionGoals" hidden>
+                  <summary>公開収集目標・未登録資料</summary>
+                  <div id="museumCollectionGoalsContent"></div>
+                </details>
+                <aside class="image-collection-policy" aria-labelledby="imageCollectionPolicyTitle">
+                  <div>
+                    <p class="eyebrow">IMAGE COLLECTION POLICY</p>
+                    <h4 id="imageCollectionPolicyTitle">画像蒐集規則に則って収蔵しています</h4>
+                    <p>券種と表裏を照合し、ボカシ、透かしロゴ、著作権表示、販売者名などが重なった画像は採用しません。画像は縦横比を維持し、券面全体が表示領域に収まる縮尺で表示します。</p>
+                  </div>
+                  <details>
+                    <summary>採用・除外基準</summary>
+                    <ul>
+                      <li>発行体・額面・年・シリーズ・版および表裏の一致を確認する</li>
+                      <li>券面全体と主要な文字・図柄を判別できる画像だけを採用する</li>
+                      <li>ボカシ、重ね書き、ロゴ、権利表示、販売者名、見本透かし入りは除外する</li>
+                      <li>出典URL、確認日、判定結果を記録し、公開前には利用条件を再確認する</li>
+                    </ul>
+                  </details>
+                </aside>
+                <div class="source-ribbon" id="sourceRibbon" hidden></div>
+              </details>
             </div>
-            <details class="museum-panel museum-collection-goals" id="museumCollectionGoals" hidden>
-              <summary>公開収集目標・未登録資料</summary>
-              <div id="museumCollectionGoalsContent"></div>
-            </details>
-            <details class="collection-filter-panel" id="collectionFilterPanel">
-              <summary><span>絞り込み</span><small id="activeFilterCount">条件なし</small></summary>
-              <div class="filter-bar">
-                <label><span>大地域</span><select id="macroRegionFilter"><option value="">すべて</option></select></label>
-                <label><span>地域区分</span><select id="regionFilter"><option value="">すべて</option></select></label>
-                <label><span>発行国・体制</span><select id="countryFilter"><option value="">すべて</option></select></label>
-                <label><span>通貨</span><select id="currencyFilter"><option value="">すべて</option></select></label>
-                <label><span>発行年代</span><select id="periodFilter"><option value="">すべて</option><option value="before-1920">1919年以前</option><option value="1920-1949">1920–1949年</option><option value="1950-1979">1950–1979年</option><option value="1980-1999">1980–1999年</option><option value="after-2000">2000年以降</option><option value="unknown">年代不明</option></select></label>
-                <label><span>国家・体制</span><select id="stateStatusFilter"><option value="">すべて</option><option value="現存">現存</option><option value="消滅国家・体制">消滅国家・体制</option></select></label>
-                <label><span>希少度</span><select id="rarityFilter"><option value="">すべて</option><option value="50-plus">50以上</option><option value="40-49">40–49</option><option value="under-40">39以下</option></select></label>
-                <label><span>種別</span><select id="typeFilter"><option value="">すべて</option><option value="banknote">紙幣</option><option value="coin">コイン</option></select></label>
-                <label class="private-filter"><span>保管状態</span><select id="locationFilter"><option value="">すべて</option><option value="placed">配置済み</option><option value="unplaced">未配置</option></select></label>
-                <label class="switch-filter"><input id="duplicateFilter" type="checkbox"><span>ダブりあり</span></label>
-                <button class="button button-secondary" id="clearFilters" type="button">絞り込み解除</button>
-              </div>
-            </details>
+            <div class="atlas-scope" id="collectionAtlasScope" hidden>
+              <strong id="collectionAtlasLabel"></strong>
+              <button class="museum-link" type="button" id="clearAtlasScope">地図の条件を解除</button>
+            </div>
             <div class="collection-grid" id="collectionGrid"></div>
           </section>
 
@@ -272,6 +282,7 @@
               <button class="button button-light" type="button" data-museum-directory="techniques">製造技術</button>
             </div>
             <label class="museum-field" id="museumDirectoryField" hidden>事典内を検索<input id="museumDirectorySearch" type="search"></label>
+            <button class="museum-link" type="button" data-view-target="history">参考資料 · 国家史と通貨史</button>
             <div class="museum-comparison" id="museumDirectoryResults"><p>事典を読み込んでいます…</p></div>
           </section>
 
@@ -458,8 +469,11 @@
             <dl class="public-note-facts" id="publicNoteFacts"></dl>
             <section class="public-note-story-section"><p class="eyebrow">HISTORICAL CONTEXT</p><h3>この紙幣の物語</h3><div id="publicNoteStory" class="public-note-story"></div></section>
             <section><p class="eyebrow">DESIGN MOTIFS</p><h3>券面のモチーフ</h3><p id="publicNoteMotifs"></p></section>
-            <section id="museumNoteLinks" hidden></section>
             <div class="museum-actions" id="museumGalleryLinks"></div>
+            <details id="museumNoteLinks" hidden>
+              <summary>関連する国家史・出来事</summary>
+              <div class="museum-actions"></div>
+            </details>
           </div>
         </div>
         <footer class="modal-footer"><span class="footer-spacer"></span><button class="button button-secondary" type="button" data-close-dialog="publicNoteDialog">閉じる</button></footer>
