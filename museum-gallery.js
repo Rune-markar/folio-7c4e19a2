@@ -56,7 +56,7 @@ function exhibitNoteCard(item, guide) {
   const caption = guide?.notes?.[item.id];
   const context = caption ? [caption]
     : [story.get("発行背景"), story.get("この紙幣の特徴") || item.motifs].filter(Boolean);
-  const metadata = [item.country, item.year || "年代未確認", item.catalogNumber].filter(Boolean);
+  const metadata = [item.country, item.year || "年代未確認"];
   return `<article class="museum-panel museum-exhibit-card">
     <h5><button class="museum-link" type="button" data-museum-note="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h5>
     <p class="museum-muted">${escapeHtml(metadata.join(" · "))}</p>
@@ -151,7 +151,7 @@ function renderMuseumDirectory() {
         <h4>関連紙幣</h4>${museumNoteButtons(place.noteIds)}${museumSources(place.sourceIds)}
       </article>`);
   } else {
-    cards = appState.database.items.filter((item) => matches(item.title, item.country, item.series, item.catalogNumber, ...Object.values(techniques[item.id] || {})))
+    cards = appState.database.items.filter((item) => matches(item.title, item.country, ...Object.values(techniques[item.id] || {})))
       .filter((item) => techniques[item.id])
       .map((item) => `<article class="museum-panel" id="directory-${item.id}" tabindex="-1"><h3>${escapeHtml(item.title)}</h3>
         ${museumFacts(museumTechniqueFacts(techniques[item.id]))}
@@ -211,7 +211,7 @@ function renderMuseumCompare() {
           ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["発行主体", tech.issuer],
           ["図柄", item.motifs], ["人物", names(people, item)], ["史跡", names(places, item)],
           ["寸法", tech.widthMm && tech.heightMm ? `${tech.widthMm} × ${tech.heightMm} mm` : ""],
-          ["印刷技術", tech.printing], ["保存状態", item.condition], ["カタログ番号", item.catalogNumber]
+          ["印刷技術", tech.printing]
         ])}
         ${museumNoteButtons([item.id])}${tech.sourceIds ? museumSources(tech.sourceIds) : ""}
       </article>`;
@@ -230,7 +230,7 @@ function renderMuseumCatalogue() {
     return `<article class="museum-catalogue-record"><h3>${escapeHtml(item.title)}</h3>
       ${museumFacts([["資料番号", item.id], ["額面", `${item.denomination} ${item.currency}`],
         ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["国・体制", item.country],
-        ["発行主体", tech?.issuer], ["カタログ番号", item.catalogNumber]])}
+        ["発行主体", tech?.issuer]])}
       ${images.length ? `<div class="museum-catalogue-images">${images.map((side) => `<figure>${museumImage(item, side)}<figcaption>${side === "front" ? "表面" : "裏面"}</figcaption></figure>`).join("")}</div>` : '<p class="museum-muted">図録用の公開画像なし</p>'}
       <p>${escapeHtml(item.story)}</p>
       <p class="museum-muted">資料情報・解説 · World Banknote Archive</p>
@@ -245,8 +245,8 @@ function renderMuseumCatalogue() {
 function downloadMuseumCsv() {
   const columns = [
     ["資料番号", "id"], ["国・体制", "country"], ["地域", "region"], ["通貨", "currency"],
-    ["額面", "denomination"], ["記録上の年代・年銘", "year"], ["系列", "series"],
-    ["資料名", "title"], ["カタログ番号", "catalogNumber"], ["図柄", "motifs"],
+    ["額面", "denomination"], ["記録上の年代・年銘", "year"],
+    ["資料名", "title"], ["図柄", "motifs"],
     ["解説", "story"]
   ];
   const escapeCell = (value) => {

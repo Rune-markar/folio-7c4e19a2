@@ -1121,12 +1121,12 @@ function searchedItems() {
   const catalogue = [];
   const background = [];
   for (const item of items) {
-    if ([item.country, item.title, item.catalogNumber].some(value => normalize(value) === query)) {
+    if ([item.country, item.title].some(value => normalize(value) === query)) {
       exact.push(item);
       continue;
     }
     const fields = normalize([item.country, item.region, item.currency, item.denomination, item.year,
-      item.series, item.issueType, item.title, item.catalogNumber, ...(item.tags || [])].join(" "));
+      item.issueType, item.title, ...(item.tags || [])].join(" "));
     if (terms.every(term => fields.includes(term))) {
       catalogue.push(item);
     } else {
@@ -1171,8 +1171,7 @@ function noteCard(item) {
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
     ${showVisual ? `<div class="note-visual" style="--note-bg:${hashColor(item.country)}">${image}<span class="note-country-code">${escapeHtml(item.country.slice(0, 12))}</span><span class="note-denom">${escapeHtml(item.denomination)}</span></div>` : ""}
     <div class="note-body"><div class="note-meta"><span class="country-label">${escapeHtml(item.country)}</span>${issueBadge}</div>
-      <h4>${escapeHtml(item.title || `${item.denomination} ${item.currency}`)}</h4><p>${escapeHtml(item.year || "年代不明")} · ${escapeHtml(item.series || item.currency)}</p>
-      ${item.catalogNumber ? `<small class="note-catalog-number">${escapeHtml(item.catalogNumber)}</small>` : ""}
+      <h4>${escapeHtml(item.title || `${item.denomination} ${item.currency}`)}</h4><p>${escapeHtml(item.year || "年代不明")} · ${escapeHtml(item.currency)}</p>
       <div class="note-footer"><span>詳細を見る →</span></div>
     </div></article>`;
 }

@@ -59,7 +59,7 @@ GitHub Pages が `main` をビルドすると、フッターにビルド時刻�
 
 ## 必須監査
 
-変更後は依存パッケージ不要の `node scripts/audit.mjs` と `node scripts/check-atlas-interactions.mjs` を実行する。前者はJSON、ID、地域、カタログ番号、画像出典・権利確認状態、歴史地図境界、通貨系譜、国旗、収蔵スコープ、物語構造を一括確認し、後者は地図見出しとパン・ズーム操作の実装を確認する。
+変更後は依存パッケージ不要の `node scripts/audit.mjs` と `node scripts/check-atlas-interactions.mjs` を実行する。前者はJSON、ID、地域、公開項目、画像出典・権利確認状態、歴史地図境界、通貨系譜、国旗、収蔵スコープ、物語構造を一括確認し、後者は地図見出しとパン・ズーム操作の実装を確認する。
 
 実績展のロジックを変更したときは `node --test test/achievement-exhibits.test.mjs` も実行する。
 

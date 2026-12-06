@@ -33,6 +33,7 @@ const timelineEras = vm.runInNewContext(`(${expressionAfter("const atlasTimeline
 const flagSymbols = vm.runInNewContext(`(${expressionAfter("const atlasFlagSymbolByCountry = ", "function atlasFlagMarkup")})`);
 const itemIds = new Set(data.items.map((item) => item.id));
 
+check(data.schemaVersion === 6, "共有台帳のスキーマが不正です");
 check(itemIds.size === data.items.length, "収蔵品IDが重複しています");
 const japanIssueIds = new Set(japanBanknotes.map((issue) => issue.id));
 check(japanIssueIds.size === japanBanknotes.length, "日本紙幣の券種IDが重複しています");
@@ -69,8 +70,6 @@ const canonicalRegions = new Map(data.collectionIndex.map((entry) => [entry.coun
 const centralAsiaCountries = ["アフガニスタン", "カザフスタン", "キルギス", "タジキスタン", "トルクメニスタン", "ウズベキスタン"];
 for (const country of centralAsiaCountries) check(canonicalRegions.get(country) === "中央アジア", `${country}: collectionIndexの地域が中央アジアではありません`);
 for (const item of data.items) {
-  if (Object.hasOwn(item, "catalogNumber")) check(String(item.catalogNumber || "").trim(), `${item.id}: catalogNumberが空です`);
-  check(item.catalogNumber !== "202211130", `${item.id}: 廃止した旧管理値202211130が残っています`);
   if (canonicalRegions.has(item.country)) check(item.region === canonicalRegions.get(item.country), `${item.id}: collectionIndexの地域と不一致です`);
   const story = String(item.story || "");
   const markers = ["肖像・人物：", "発行背景：", "当時の社会情勢：", "特殊な点：", "採用モチーフは"];

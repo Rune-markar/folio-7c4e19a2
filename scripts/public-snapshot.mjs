@@ -3,9 +3,9 @@ import { pathToFileURL } from "node:url";
 
 // Input is an editorially reviewed public record, never the NAS database.
 const itemFields = [
-  "id", "type", "country", "region", "currency", "denomination", "year", "series",
+  "id", "type", "country", "region", "currency", "denomination", "year",
   "issueEndDate", "title", "story", "motifs", "collectionQty", "duplicateQty",
-  "condition", "catalogNumber", "stateStatus", "rarityScore", "issueType", "japanIssueId", "referenceId", "cataloguingStatus"
+  "stateStatus", "rarityScore", "issueType", "japanIssueId", "referenceId", "cataloguingStatus"
 ];
 
 function pick(record, fields) {
