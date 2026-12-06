@@ -1304,11 +1304,25 @@ function openNote(item = null) {
   $("#noteDialog").showModal();
 }
 
+function publicNoteCountryMarkup(item) {
+  const country = escapeHtml(item.country);
+  const atlasEntry = historicalAtlas.find((entry) => atlasCollectionScopes.get(atlasScopeKey(entry))?.includes(item.id));
+  // The atlas uses a regional flag for these occupation notes, whose issuer was the Japanese military.
+  if (!atlasEntry || atlasEntry.currencyKey === "philippines-japanese-occupation-peso") return country;
+  // The 1914 imperial note is grouped with the Papiermark in the atlas by currency.
+  const flagEntry = item.id === "de-2-1914"
+    ? historicalAtlas.find((entry) => entry.currencyKey === "germany-goldmark")
+    : atlasEntry;
+  const caption = [flagEntry.flagAlt || `${atlasCountryName(flagEntry)}の旗`, flagEntry.flagPeriod].filter(Boolean).join(" · ");
+  return `<span class="public-note-flag" aria-hidden="true" title="${escapeHtml(caption)}">${atlasFlagMarkup(flagEntry)}</span> ${country}`;
+}
+
 function openPublicNote(item) {
   if (!item) return;
   const dialog = $("#publicNoteDialog");
   dialog.dataset.itemId = item.id;
-  $("#publicNoteDialogTitle").textContent = `${item.country} · ${item.title}`;
+  const country = publicNoteCountryMarkup(item);
+  $("#publicNoteDialogTitle").innerHTML = `${country} · ${escapeHtml(item.title)}`;
   $("#publicNoteKicker").textContent = item.year || "年代不明";
   const imagePane = $("#publicNoteImages");
   imagePane.hidden = !museumOwns(item);
@@ -1316,7 +1330,6 @@ function openPublicNote(item) {
   const rightsReview = imageRightsReviewIds.has(item.id) ? `<p class="public-note-rights">画像の出典・利用条件は再確認中です。</p>` : "";
   imagePane.innerHTML = imagePane.hidden ? "" : images.length ? images.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("") + rightsReview : `<p class="public-note-empty">公開画像はありません。</p>`;
   const facts = [
-    ["発行国・体制", item.country],
     ...(item.issueType ? [["発行区分", item.issueType]] : []),
     ["通貨", item.currency],
     ["額面", item.denomination],
@@ -1324,8 +1337,9 @@ function openPublicNote(item) {
     ...museumNoteDateFacts(item),
     ["国家・体制", item.stateStatus || "未記録"]
   ];
-  const renderFacts = entries => entries.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
-  $("#publicNoteFacts").innerHTML = renderFacts(facts);
+  const renderFact = (label, content) => `<div><dt>${escapeHtml(label)}</dt><dd>${content}</dd></div>`;
+  $("#publicNoteFacts").innerHTML = renderFact("発行国・体制", country) +
+    facts.map(([label, value]) => renderFact(label, escapeHtml(value))).join("");
   renderPublicNoteStory(item.story);
   const motifs = item.motifs || "";
   $("#publicNoteMotifs").textContent = motifs || "モチーフはまだ登録されていません。";

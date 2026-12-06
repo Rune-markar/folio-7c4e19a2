@@ -469,6 +469,10 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .note-image-empty { margin: 0; padding: 28px 14px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 10px; text-align: center; }
 .modal-footer { flex: 0 0 auto; padding: 15px 26px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; background: var(--paper); }
 .public-note-modal { width: min(1080px, calc(100vw - 30px)); }
+.public-note-modal .modal-header { gap: 10px; }
+.public-note-modal .modal-header .icon-button { flex: 0 0 auto; }
+.public-note-flag { display: inline-block; width: 1.5em; aspect-ratio: 3 / 2; margin-inline-end: .22em; vertical-align: -.08em; }
+.public-note-flag img, .public-note-flag svg { display: block; width: 100%; height: 100%; object-fit: contain; }
 .public-note-body { padding-top: 24px; display: grid; grid-template-columns: minmax(300px,.9fr) minmax(0,1.1fr); gap: 26px; }
 .public-note-body:has(.public-note-images[hidden]) { grid-template-columns: 1fr; }
 .public-note-images { min-width: 0; display: grid; gap: 14px; align-content: start; }
