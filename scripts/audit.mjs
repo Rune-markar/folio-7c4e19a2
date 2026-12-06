@@ -74,9 +74,10 @@ for (const item of data.items) {
   if (canonicalRegions.has(item.country)) check(item.region === canonicalRegions.get(item.country), `${item.id}: collectionIndexの地域と不一致です`);
   const story = String(item.story || "");
   const markers = ["肖像・人物：", "発行背景：", "当時の社会情勢：", "特殊な点：", "採用モチーフは"];
+  const lineMarked = story.startsWith(markers[0]) && markers.slice(1).every(marker => story.includes("\n" + marker));
   let previous = -1;
   for (const marker of (isPendingItem(item) && !story ? [] : markers)) {
-    const index = story.indexOf(marker);
+    const index = lineMarked && marker !== markers[0] ? story.indexOf("\n" + marker) : story.indexOf(marker);
     check(index > previous, `${item.id}: storyの必須区分または順序が不正です (${marker})`);
     previous = index;
   }
