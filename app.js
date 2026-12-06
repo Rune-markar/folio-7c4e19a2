@@ -150,7 +150,7 @@ const historicalAtlas = [
   { era: "1992", label: "1992", period: "独立時デナル", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1992年）", featureNames: ["Macedonia (FYROM/North Macedonia)"], country: "北マケドニア", officialName: "マケドニア共和国", currency: "デナル（1992年券）", currencyFamily: "north-macedonia", currencyKey: "north-macedonia-denar-1992", currencyOrder: 1, regimeLabel: "独立初期のマケドニア共和国", flag: "/flags/macedonia-1992.svg", flagAlt: "1992年から1995年のマケドニア共和国旗", flagPeriod: "1992–1995", short: "マケドニア", detail: "独立初期の10デナル券。当時の国号と後の北マケドニアへの連続を分けて記録する。" },
   { era: "2018", label: "2018", period: "ポリマー・デナル", mapYear: 2018, featureNames: ["Macedonia (FYROM/North Macedonia)"], country: "北マケドニア", officialName: "マケドニア共和国（当時）", currency: "デナル（ポリマー券）", currencyFamily: "north-macedonia", currencyKey: "north-macedonia-denar-2018", currencyOrder: 2, regimeLabel: "国名変更前のマケドニア共和国", flagPeriod: "1995–現在", short: "マケドニア", detail: "2018年の10デナル・ポリマー券。2019年の国名変更前の発行である。" },
   { era: "1993", label: "1993", period: "独立時トゥイン", mapYear: 1993, featureNames: ["Kyrgyz Republic"], country: "キルギス", currency: "トゥイン", flagPeriod: "1992–2023", short: "キルギス", detail: "ソム導入時の1・10トゥイン券。" },
-  { era: "1983", label: "1983", period: "紙券2ドル", mapYear: 1983, featureNames: ["Australia"], country: "オーストラリア", currency: "オーストラリア・ドル", flagPeriod: "1954–現在", short: "豪州", detail: "Johnston–Stone署名の2ドル紙幣2点。" },
+  { era: "1983", label: "1983", period: "紙券2ドル", mapYear: 1983, featureNames: ["Australia"], country: "オーストラリア", currency: "オーストラリア・ドル", flag: "/flags/australia.svg", flagAlt: "1983年当時のオーストラリア国旗", flagPeriod: "1954–現在", short: "豪州", detail: "Johnston–Stone署名の2ドル紙幣2点。" },
   { era: "1923", label: "1923", period: "銀証券", mapYear: 1923, featureNames: ["United States of America"], country: "アメリカ", officialName: "アメリカ合衆国", currency: "米ドル銀証券", currencyFamily: "united-states", currencyKey: "united-states-silver-certificate-1923", currencyOrder: 1, regimeLabel: "銀証券", flagPeriod: "1912–1959", short: "米国", detail: "Series of 1923の1ドル銀証券。" },
   { era: "1976", label: "1976", period: "独立200周年2ドル", mapYear: 1983, mapLegend: "1983年境界資料（収蔵紙幣は1976年）", featureNames: ["United States of America"], country: "アメリカ", officialName: "アメリカ合衆国", currency: "米ドル（Series 1976）", currencyFamily: "united-states", currencyKey: "united-states-federal-reserve-1976", currencyOrder: 2, regimeLabel: "連邦準備券・独立200周年", flagPeriod: "1960–現在", short: "米国", detail: "Series 1976の2ドル券3点。" },
   { era: "2009", label: "2009", period: "連邦準備券", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2009年）", featureNames: ["United States of America"], country: "アメリカ", officialName: "アメリカ合衆国", currency: "米ドル（Series 2009）", currencyFamily: "united-states", currencyKey: "united-states-federal-reserve-2009", currencyOrder: 3, regimeLabel: "現代の連邦準備券", flagPeriod: "1960–現在", short: "米国", detail: "Series 2009の1ドル券。" },
@@ -589,7 +589,7 @@ const atlasFlagSymbolByCountry = new Map([
   ,["メキシコ", "mx"], ["ロシア連邦", "ru"], ["シリア", "sy"], ["レバノン", "lb"], ["バーレーン", "bh"]
   ,["南スーダン", "ss"], ["ギニア", "gn"], ["ガイアナ", "gy"], ["マラウイ", "mw"], ["エジプト", "eg"]
   ,["南アフリカ共和国", "za"], ["カザフスタン", "kz"], ["ウズベキスタン", "uz"], ["クロアチア", "hr"]
-  ,["北マケドニア", "mk"], ["キルギス", "kg"], ["オーストラリア", "au"], ["アメリカ", "us"]
+  ,["北マケドニア", "mk"], ["キルギス", "kg"], ["アメリカ", "us"]
 ]);
 
 function atlasFlagMarkup(entry) {
