@@ -1310,7 +1310,7 @@ function openPublicNote(item) {
   const dialog = $("#publicNoteDialog");
   dialog.dataset.itemId = item.id;
   $("#publicNoteDialogTitle").textContent = `${item.country} · ${item.title}`;
-  $("#publicNoteKicker").textContent = `${item.year || "年代不明"} · ${item.series || item.currency}`;
+  $("#publicNoteKicker").textContent = item.year || "年代不明";
   const imagePane = $("#publicNoteImages");
   imagePane.hidden = !museumOwns(item);
   const images = imagePane.hidden ? [] : [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url);
@@ -1323,10 +1323,7 @@ function openPublicNote(item) {
     ["額面", item.denomination],
     ["記録上の年代・年銘", item.year || "不明"],
     ...museumNoteDateFacts(item),
-    ["シリーズ", item.series || "未記録"],
-    ["国家・体制", item.stateStatus || "未記録"],
-    ["カタログ番号", item.catalogNumber || "未確認"],
-    ["保存状態", item.condition || "未記録"]
+    ["国家・体制", item.stateStatus || "未記録"]
   ];
   const renderFacts = entries => entries.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
   $("#publicNoteFacts").innerHTML = renderFacts(facts);
