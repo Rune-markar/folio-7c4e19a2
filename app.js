@@ -97,7 +97,7 @@ const historicalAtlas = [
   { era: "1943", label: "1938–1945", period: "戦時期の円", eraPeriod: "アジア太平洋戦争", mapYear: 1943, featureNames: ["Japan"], country: "大日本帝国", currency: "円", currencyFamily: "japan", currencyKey: "japan-wartime-yen", currencyOrder: 2, regimeLabel: "大日本帝国・戦時期", flag: "/flags/japan-1870.svg", flagAlt: "1870年布告仕様の日章旗", flagPeriod: "1870–1999", short: "戦時日本", detail: "日中戦争から敗戦前後に発行・流通した日本銀行券と政府紙幣の時期。占領地軍票はこの国内通貨系譜へ混ぜず、使用地域側の系譜で扱います。" },
   { era: "2018", label: "1946–2024年改刷前", period: "戦後・現代の円", mapYear: 2018, featureNames: ["Japan"], country: "日本", officialName: "日本国", currency: "円", currencyFamily: "japan", currencyKey: "japan-modern-yen", currencyOrder: 3, regimeLabel: "戦後日本", flag: "/flags/japan.svg", flagAlt: "日本国旗", flagPeriod: "1999–現在", short: "日本", detail: "戦後の日本で継続する円の通貨期。2024年7月3日のF号券発行を次の改刷期として分け、帝国期との制度的連続と国家体制の断絶も比較します。" },
   { era: "2024", label: "2024–現在", period: "F号券（新日本銀行券）", mapYear: 2018, mapLegend: "2018年境界資料（2024年改刷）", featureNames: ["Japan"], country: "日本", officialName: "日本国", currency: "円（F号券）", currencyFamily: "japan", currencyKey: "japan-f-series", currencyOrder: 4, regimeLabel: "現代日本・2024年改刷", flag: "/flags/japan.svg", flagAlt: "日本国旗", flagPeriod: "1999–現在", short: "日本", detail: "2024年7月3日に一万円・五千円・千円のF号券が発行された改刷期。渋沢栄一、津田梅子、北里柴三郎の肖像と3Dホログラムなど新しい偽造防止技術を採用しています。" },
-  { era: "1936", label: "1935–1948", period: "南京国民政府の法幣", mapYear: 1940, mapLegend: "1940年境界資料（収蔵紙幣は1936年）", featureNames: ["China"], country: "中華民国", officialName: "中華民国（南京国民政府）", currency: "法幣（中華民国元）", currencyFamily: "republic-of-china", currencyKey: "roc-fabi", currencyOrder: 1, regimeLabel: "南京国民政府", flagPeriod: "1928–現在", short: "中華民国", detail: "1935年の幣制改革で主要銀行券を法定通貨へ統合した後の通貨期。収蔵品は中央銀行が1936年に発行した10元法幣です。" },
+  { era: "1936", label: "1935–1948", period: "南京国民政府の法幣", mapYear: 1940, mapLegend: "1940年境界資料（収蔵紙幣は1936年）", mapBoundaryLabel: "中華民国の外郭（実効支配域ではありません）", territoryMode: "outline-only", featureNames: ["China"], country: "中華民国", officialName: "中華民国（南京国民政府）", currency: "法幣（中華民国元）", currencyFamily: "republic-of-china", currencyKey: "roc-fabi", currencyOrder: 1, regimeLabel: "南京国民政府", flagPeriod: "1928–現在", short: "中華民国", detail: "1935年の幣制改革で主要銀行券を法定通貨へ統合した後の通貨期。収蔵品は中央銀行が1936年に発行した10元法幣です。" },
   { era: "1938", label: "1938–1940", period: "中国聯合準備銀行券", eraPeriod: "日中戦争下の中国", mapYear: 1940, mapLegend: "1940年境界資料（収蔵紙幣は1938年）", mapBoundaryLabel: "中華民国の外郭（支配域ではありません）", mapDescription: "1940年の世界境界。中華民国の外郭を表示し、維新政府の実効支配域としては塗っていません。", mapControl: "日本の影響下にあった中華民国維新政府の発券。中国全域を同政権の支配域としては表示しない", territoryMode: "outline-only", featureNames: ["China"], country: "中華民国", officialName: "中華民国維新政府", currency: "元（中国聯合準備銀行券）", currencyFamily: "republic-of-china", currencyKey: "roc-federal-reserve-bank-yuan", currencyOrder: 2, regimeLabel: "中華民国維新政府", short: "維新政府", detail: "日本の影響下で南京に置かれた維新政府の中国聯合準備銀行券。南京国民政府の法幣とは発行主体が異なり、地図の金色線は同政権の実効支配域ではなく中華民国の外郭です。" },
   { era: "1938", label: "1937–1944", period: "日本軍用円", eraPeriod: "日中戦争下の中国", mapYear: 1940, mapLegend: "1940年境界資料（収蔵紙幣は1937～1944年）", mapBoundaryLabel: "中華民国の外郭（占領域ではありません）", mapControl: "日本軍占領地域向け軍票。中国全域を日本の支配域としては表示しない", territoryMode: "outline-only", featureNames: ["China"], country: "中華民国", currency: "日本軍用円", currencyFamily: "republic-of-china", currencyKey: "roc-japanese-military-yen", currencyOrder: 3, regimeLabel: "日中戦争期の中華民国", flagPeriod: "1928–現在", short: "中華民国", detail: "日本軍占領地域向けの軍票。地図は当時の中華民国外郭であり、日本軍の占領・実効支配域を示すものではありません。" },
   { era: "1941", label: "1932–1945", period: "満洲国圓", mapYear: 1940, mapLegend: "1940年境界資料・満洲国概略境界（収蔵紙幣は1941年）", mapBoundaryLabel: "満洲国の概略境界", mapDescription: "1940年の世界境界に、満洲国の概略境界を独立した領域として重ねています。境界線は歴史地図の代替ではなく概略表示です。", mapControl: "日本の強い支配下に置かれた満洲国。概略境界を中華民国とは別の選択領域として表示", mapLabel: "満洲国（概略）", markerCoordinates: [125.3235, 43.8171], boundaryKey: "manchukuo", featureNames: [], country: "満洲国", officialName: "満洲国", currency: "満洲国圓", currencyFamily: "manchukuo", currencyKey: "manchukuo-yuan", currencyOrder: 1, regimeLabel: "満洲国", flag: "/flags/manchukuo-1932.svg", flagAlt: "1932年から1945年の満洲国旗", flagPeriod: "1932–1945", short: "満洲国", detail: "満洲中央銀行が発行した満洲国圓。日本円圏に組み込まれた戦時・植民地的通貨制度です。地図では満洲国の概略境界を中華民国の外郭から独立して選択できます。" },
@@ -977,6 +977,7 @@ function attachMapInteractions() {
 
 async function renderAtlasMap() {
   const entry = selectedAtlasEntry();
+  const outlineOnly = entry?.territoryMode === "outline-only";
   syncMuseumAtlasLink(entry);
   const eraEntry = historicalAtlas.find((item) => item.era === appState.atlasEra);
   const mapYear = entry?.mapYear ?? eraEntry.mapYear;
@@ -984,6 +985,9 @@ async function renderAtlasMap() {
   renderMuseumCoverage(entry);
   const regionBounds = !entry && appState.atlasRegion ? atlasRegionViews.get(appState.atlasRegion) : null;
   const requestId = ++historicalMapRequest;
+  $(".world-map").classList.toggle("is-outline-only", outlineOnly);
+  $("#mapLegend").classList.toggle("is-outline-only", outlineOnly);
+  $("#mapContextLegend").hidden = true;
   $("#historicalLabel").classList.remove("is-visible");
   $("#mapLabel").textContent = "";
   $("#clearAtlasSelection").hidden = !entry;
@@ -1004,7 +1008,6 @@ async function renderAtlasMap() {
     $("#mapFacts").hidden = true;
     $("#mapControlFact").hidden = true;
     $("#mapBoundaryLabel").textContent = isCentralAsia ? "中央アジア9か国" : "選択地域（概略）";
-    $("#mapLegend").classList.remove("is-outline-only");
     $("#mapEraLegend").textContent = `${mapYear}年境界資料`;
     renderCurrencyChronology(null);
   } else if (!entry) {
@@ -1017,7 +1020,6 @@ async function renderAtlasMap() {
     $("#mapFacts").hidden = true;
     $("#mapControlFact").hidden = true;
     $("#mapBoundaryLabel").textContent = "選択国の国境";
-    $("#mapLegend").classList.remove("is-outline-only");
     $("#mapEraLegend").textContent = "海岸線のみ表示";
     renderCurrencyChronology(null);
   } else {
@@ -1036,7 +1038,6 @@ async function renderAtlasMap() {
     $("#viewCountryCollection").innerHTML = collectionCount ? `収蔵資料を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : "収蔵紙幣なし";
     $("#mapEraLegend").textContent = entry.mapLegend || `${entry.mapYear}年境界資料`;
     $("#mapBoundaryLabel").textContent = entry.mapBoundaryLabel || "選択国の国境";
-    $("#mapLegend").classList.toggle("is-outline-only", entry.territoryMode === "outline-only");
     renderCurrencyChronology(entry);
   }
   $("#mapDataStatus").textContent = `${mapYear}年資料を読込中`;
@@ -1072,6 +1073,7 @@ async function renderAtlasMap() {
       const precision = Number(feature.properties?.BORDERPRECISION || 3);
       return mapHighlightPath(feature, `map-selected-border map-highlight-entering precision-${precision}${entry?.territoryMode ? ` ${entry.territoryMode}` : ""}`, index);
     }), ...contextBoundaries.map((feature, index) => mapHighlightPath(feature, "map-context-boundary map-highlight-entering precision-1", selected.length + index)));
+    $("#mapContextLegend").hidden = !contextBoundaries.length;
     museum.coverageMap = { data, mapYear, era: appState.atlasEra };
     renderMuseumCoverage(entry);
     let camera = { x: 0, y: 0, scale: 1 };
@@ -1103,7 +1105,7 @@ async function renderAtlasMap() {
     }
     setMapBaseCamera(camera);
     $("#mapDataStatus").textContent = entry && !selected.length ? (entry.focusCoordinates ? `${mapYear}年 · 位置表示` : "対象境界を特定できません") : `${mapYear}年 · ${data.features.length}地域`;
-    $("#mapDescription").textContent = entry ? (entry.mapDescription || (entry.focusCoordinates && !selected.length ? `${mapYear}年の世界境界。基礎資料に個別境界がないため、${atlasCountryName(entry)}の位置を示しています。` : entry.territoryMode === "outline-only" ? `${mapYear}年の世界境界。${atlasCountryName(entry)}の外郭を表示し、占領軍の実効支配域としては塗っていません。` : `${mapYear}年の世界境界。${atlasCountryName(entry)}を強調表示しています。`)) : regionFeature ? appState.atlasRegion === "中央アジア" ? `${mapYear}年資料の世界地図。中央アジアに分類した9か国を網掛けで強調表示しています。` : `${mapYear}年資料の世界地図。${appState.atlasRegion}の概略範囲を網掛けで強調表示しています。` : `${mapYear}年資料の正確な海岸線。国境は非表示です。`;
+    $("#mapDescription").textContent = entry ? (entry.mapDescription || (entry.focusCoordinates && !selected.length ? `${mapYear}年の世界境界。基礎資料に個別境界がないため、${atlasCountryName(entry)}の位置を示しています。` : outlineOnly ? `${mapYear}年の境界資料。${entry.mapBoundaryLabel || `${atlasCountryName(entry)}の外郭`}を線で表示しています。` : `${mapYear}年の世界境界。${atlasCountryName(entry)}を強調表示しています。`)) : regionFeature ? appState.atlasRegion === "中央アジア" ? `${mapYear}年資料の世界地図。中央アジアに分類した9か国を網掛けで強調表示しています。` : `${mapYear}年資料の世界地図。${appState.atlasRegion}の概略範囲を網掛けで強調表示しています。` : `${mapYear}年資料の正確な海岸線。国境は非表示です。`;
   } catch (error) {
     if (requestId !== historicalMapRequest) return;
     $("#mapDataStatus").textContent = "地図の読込に失敗";

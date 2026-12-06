@@ -41,3 +41,9 @@ currency-period interpretation was checked against the Bangko Sentral ng
 Pilipinas history of Philippine money:
 
 https://www.bsp.gov.ph/Pages/CoinsAndNotes/HistoryOfPhilippineMoney/HistoryOfPhilippineMoney.aspx
+
+The 1940 China feature includes territory shown by the Manchukuo approximation.
+The Chinese currency periods using that extract show China's outer boundary
+as a solid line and the Manchukuo approximation as a separate dashed line.
+Neither outline is filled. The Manchukuo entry highlights the approximation
+when it is itself selected.

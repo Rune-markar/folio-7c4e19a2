@@ -177,7 +177,11 @@ layout: none
                       </g>
                     </g>
                   </svg>
-                  <div class="map-legend" id="mapLegend"><span><i></i><b id="mapBoundaryLabel">選択国の国境</b></span><span id="mapEraLegend">海岸線のみ表示</span><span id="mapDataStatus" role="status">地図データを読込中</span></div>
+                  <div class="map-legend" id="mapLegend">
+                    <span><i aria-hidden="true"></i><b id="mapBoundaryLabel">選択国の国境</b></span>
+                    <span class="map-context-legend" id="mapContextLegend" hidden><i aria-hidden="true"></i>満洲国の概略境界</span>
+                    <span id="mapEraLegend">海岸線のみ表示</span><span id="mapDataStatus" role="status">地図データを読込中</span>
+                  </div>
                 </div>
               </div>
             </section>
