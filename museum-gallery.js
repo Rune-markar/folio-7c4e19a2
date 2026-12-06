@@ -1,10 +1,11 @@
 const gallery = {
   exhibitId: "",
+  kind: "",
+  article: "",
+  catalogueSource: "collection",
   directory: "people",
   compareIds: ["", ""],
-  compareSide: "front",
-  printTitle: "",
-  printItems: []
+  compareSide: "front"
 };
 
 const museumTechniqueFields = [
@@ -27,20 +28,21 @@ function museumExhibitItems(exhibit) {
   return exhibit.noteIds.map(museumItem).filter(Boolean);
 }
 
-function museumVisibleImage(item, side) {
-  if (!item || !museumOwns(item) || imageRightsReviewIds.has(item.id)) return "";
-  return item.images?.[side] || "";
+function museumVisibleImage(item, side, use = "display") {
+  const policy = museum.data?.imageRecords?.[item?.id]?.[side];
+  if (!item || !museumOwns(item) || !policy?.[use] || policy.file !== item.images?.[side]) return "";
+  return policy.file;
 }
 
-function museumImage(item, side) {
+function museumImage(item, side, use = "display") {
   if (!museumOwns(item)) return "";
-  const url = museumVisibleImage(item, side);
+  const url = museumVisibleImage(item, side, use);
   const label = side === "front" ? "表面" : "裏面";
   if (!url) {
     const reason = imageRightsReviewIds.has(item.id) ? "画像の利用条件を再確認中" : "公開画像なし";
     return `<p class="museum-muted">${label} · ${reason}</p>`;
   }
-  return `<img src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}の${label}" loading="lazy" decoding="async">`;
+  return `<img data-print-image="${Boolean(museumVisibleImage(item, side, "print"))}" src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}の${label}" loading="lazy" decoding="async">`;
 }
 
 function galleryExhibits() {
@@ -79,12 +81,14 @@ function exhibitReading(guide, items) {
 function renderMuseumExhibits() {
   const { events } = museum.data;
   const exhibits = galleryExhibits();
-  const chosen = exhibits[gallery.exhibitId];
+  const chosen = Object.hasOwn(exhibits, gallery.exhibitId) ? exhibits[gallery.exhibitId] : null;
   const content = $("#museumExhibitsContent");
+  $("#exhibitKinds").hidden = Boolean(chosen);
+  for (const button of $$("[data-exhibit-kind]")) button.setAttribute("aria-pressed", button.dataset.exhibitKind === gallery.kind);
   if (!chosen) {
     const notice = appState.achievementExhibits === null
       ? "<p role=\"status\">収集実績展を読み込めませんでした。再読み込みしてお試しください。</p>" : "";
-    content.innerHTML = `${notice}<div class="museum-comparison">${Object.entries(exhibits).map(([id, exhibit]) => {
+    content.innerHTML = `${notice}<div class="museum-comparison">${Object.entries(exhibits).filter(([,exhibit]) => !gallery.kind || (exhibit.achievement ? "achievement" : "permanent") === gallery.kind).map(([id, exhibit]) => {
       const imageNote = museumExhibitItems(exhibit).find((item) => museumVisibleImage(item, "front"));
       const summary = exhibit.achievement ? museum.data.exhibitGuides?.[id]?.sections[0]?.heading || exhibit.description : exhibit.description;
       return `<article class="museum-panel museum-exhibit-card">
@@ -104,6 +108,10 @@ function renderMuseumExhibits() {
     ${!chosen.achievement || !guide ? `<p>${escapeHtml(chosen.description)}</p>` : ""}
     ${exhibitReading(guide, items)}
     <h4>代表資料</h4>
+    <div class="museum-actions">
+    ${items.length ? `<button class="button button-light" data-museum-note="${escapeHtml(items[0].id)}">1点目から順に見る</button>` : ""}
+    ${items.length > 1 ? `<button class="button button-light" data-exhibit-pair>「${escapeHtml(items[0].title)}」と「${escapeHtml(items[1].title)}」を比較</button>` : ""}
+    </div>
     ${items.length ? `<div class="museum-comparison">${items.map(item => exhibitNoteCard(item, guide)).join("")}</div>
       <button class="button button-light museum-print-trigger" type="button" data-open-catalogue="exhibit">この展示の図録</button>` : "<p>展示できる所蔵資料はありません。</p>"}
     ${guide?.sourceIds.length ? `<h4>解説の出典</h4>${museumSources(guide.sourceIds)}` : ""}
@@ -176,10 +184,13 @@ function renderMuseumGalleryLinks(item) {
 }
 
 function renderMuseumCompare() {
-  const options = appState.database.items.map((item) =>
-    `<option value="${escapeHtml(item.id)}">${escapeHtml(item.country)} · ${escapeHtml(item.title)} · ${escapeHtml(item.year || "年代未確認")}</option>`).join("");
   for (const [index, field] of $$("#view-compare [data-compare-slot]").entries()) {
-    if (field.options.length <= 1) field.innerHTML = '<option value="">資料を選ぶ</option>' + options;
+    const normalize = v => String(v).normalize("NFKC").toLocaleLowerCase("ja");
+    const query = normalize($(`[data-compare-search="${index}"]`).value).trim();
+    const options = appState.database.items.filter(item => item.id === gallery.compareIds[index] ||
+      query.split(/\s+/).every(term => normalize([item.country, item.title, item.year].join(" ")).includes(term)));
+    field.innerHTML = '<option value="">資料を選ぶ</option>' + options.map(item =>
+      `<option value="${escapeHtml(item.id)}">${escapeHtml(item.country)} · ${escapeHtml(item.title)} · ${escapeHtml(item.year)}</option>`).join("");
     field.value = gallery.compareIds[index];
   }
   const { people, places, techniques } = museum.data;
@@ -196,42 +207,53 @@ function renderMuseumCompare() {
     techniques[item.id]?.widthMm && techniques[item.id]?.heightMm);
   const maxWidth = sameScale ? Math.max(...selected.map((item) => techniques[item.id].widthMm)) : 0;
   const names = (records, item) => Object.values(records).filter((record) => record.noteIds.includes(item.id)).map(({ name }) => name).join("、");
-  content.innerHTML = `<p>${sameScale ? "出典のある寸法に基づき、共通縮尺で表示します。" : "参考表示です。両資料の寸法が確認できる場合に共通縮尺を使用します。"}</p>
-    <div class="museum-compare-grid">${selected.map((item) => {
-      const tech = techniques[item.id] || {};
-      const size = sameScale ? ` style="--museum-image-width:${tech.widthMm / maxWidth * 100}%;--museum-image-ratio:${tech.widthMm}/${tech.heightMm}"` : "";
-      const visual = museumVisibleImage(item, side)
-        ? `<button class="museum-compare-image" type="button" data-zoom-item="${escapeHtml(item.id)}"${size} aria-label="${escapeHtml(item.title)}の選択面を拡大">${museumImage(item, side)}</button>`
-        : `${(sameScale && museumOwns(item)) ? `<div class="museum-size-outline"${size}>寸法枠</div>` : ""}${museumImage(item, side)}`;
-      return `<article class="museum-panel">
-        <h3>${escapeHtml(item.title)}</h3>
-        ${visual}
-        ${museumFacts([
-          ["額面", `${item.denomination} ${item.currency}`], ["国・体制", item.country],
-          ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["発行主体", tech.issuer],
-          ["図柄", item.motifs], ["人物", names(people, item)], ["史跡", names(places, item)],
-          ["寸法", tech.widthMm && tech.heightMm ? `${tech.widthMm} × ${tech.heightMm} mm` : ""],
-          ["印刷技術", tech.printing]
-        ])}
-        ${museumNoteButtons([item.id])}${tech.sourceIds ? museumSources(tech.sourceIds) : ""}
-      </article>`;
-    }).join("")}</div>`;
+  const columns = selected.map(item => {
+    const tech = techniques[item.id] || {};
+    const size = sameScale ? ` style="--museum-image-width:${tech.widthMm / maxWidth * 100}%;--museum-image-ratio:${tech.widthMm}/${tech.heightMm}"` : "";
+    const visual = museumVisibleImage(item, side)
+      ? `<button class="museum-compare-image" data-zoom-item="${escapeHtml(item.id)}"${size} aria-label="${escapeHtml(item.title)}を拡大">${museumImage(item, side)}</button>`
+      : (sameScale ? `<div class="museum-size-outline"${size}>寸法枠</div>` : "") + museumImage(item, side);
+    return { item, visual, facts: new Map([
+      ["額面", item.denomination + " " + item.currency], ["国・体制", item.country], ["記録上の年代・年銘", item.year],
+      ...museumNoteDateFacts(item), ["発行主体", tech.issuer], ["図柄", item.motifs], ["人物", names(people,item)],
+      ["史跡", names(places,item)], ["寸法", tech.widthMm && tech.heightMm ? `${tech.widthMm} × ${tech.heightMm} mm` : ""], ["印刷技術", tech.printing]
+    ]) };
+  });
+  const labels = new Set(columns.flatMap(col => [...col.facts.keys()]));
+  content.innerHTML = `<p>${sameScale ? "出典のある寸法に基づく共通縮尺です。" : "参考表示です。両方の寸法が確認できる組は共通縮尺で表示します。"}</p>
+    <div class="compare-plates">${columns.map(({item,visual}) => `<article><h3>${escapeHtml(item.title)}</h3>${visual}</article>`).join("")}</div>
+    <table class="compare-facts"><thead><tr><th>比較項目</th>${columns.map(({item}) => `<th scope="col">${escapeHtml(item.title)}</th>`).join("")}</tr></thead>
+    <tbody>${[...labels].map(label => `<tr><th scope="row">${label}</th>${columns.map(col => `<td>${escapeHtml(col.facts.get(label) || "未確認")}</td>`).join("")}</tr>`).join("")}
+    <tr><th>資料・出典</th>${columns.map(({item}) => `<td>${museumNoteButtons([item.id])}${museumSources(techniques[item.id]?.sourceIds || [])}</td>`).join("")}</tr></tbody></table>`;
+
 }
 
 function renderMuseumCatalogue() {
-  const items = gallery.printItems;
-  const eligible = new Set(museum.data.cataloguePrintImages);
-  $("#museumCatalogueHeading").textContent = gallery.printTitle;
-  $("#museumCatalogueContent").innerHTML = `<p>${items.length}件の公開資料</p>${items.map((item) => {
+  const exhibits = galleryExhibits();
+  const exhibit = Object.hasOwn(exhibits, gallery.exhibitId) ? exhibits[gallery.exhibitId] : null;
+  const fromExhibit = gallery.catalogueSource === "exhibit";
+  const items = fromExhibit ? (exhibit ? museumExhibitItems(exhibit) : []) : filteredItems();
+  const conditions = [appState.search, appState.collectionAtlasEntry?.period,
+    ...Object.entries(appState.filters).filter(([, value]) => value).map(([key,value]) => {
+      const label = Array.from($(`#${key}Filter`)?.options || []).find(option => option.value === value)?.text;
+      return label || value;
+    })].filter(Boolean);
+  const title = fromExhibit ? (exhibit?.title || "掲載を終了した展示") :
+    ["公開収蔵品図録", ...conditions].join(" · ");
+  const withImages = items.filter(item => ["front","back"].some(side => museumVisibleImage(item,side,"print"))).length;
+  $("#view-catalogue [data-return-origin]").textContent = fromExhibit ? "元の展示へ戻る" : "検索結果へ戻る";
+
+  $("#museumCatalogueHeading").textContent = title;
+  $("#museumCatalogueContent").innerHTML = `<p>${items.length}件の公開資料 · 画像を収録できる券種 ${withImages}件</p>${items.map((item) => {
     const sourceIds = Object.values(museum.data.events).filter((event) => event.noteIds.includes(item.id)).flatMap((event) => event.sourceIds);
     const tech = museum.data.techniques[item.id];
     const sources = [...new Set([...sourceIds, ...(tech?.sourceIds || [])])];
-    const images = eligible.has(item.id) ? ["front", "back"].filter((side) => museumVisibleImage(item, side)) : [];
+    const images = ["front", "back"].filter((side) => museumVisibleImage(item, side, "print"));
     return `<article class="museum-catalogue-record"><h3>${escapeHtml(item.title)}</h3>
       ${museumFacts([["資料番号", item.id], ["額面", `${item.denomination} ${item.currency}`],
         ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["国・体制", item.country],
         ["発行主体", tech?.issuer]])}
-      ${images.length ? `<div class="museum-catalogue-images">${images.map((side) => `<figure>${museumImage(item, side)}<figcaption>${side === "front" ? "表面" : "裏面"}</figcaption></figure>`).join("")}</div>` : '<p class="museum-muted">図録用の公開画像なし</p>'}
+      ${images.length ? `<div class="museum-catalogue-images">${images.map((side) => `<figure>${museumImage(item, side, "print")}<figcaption>${side === "front" ? "表面" : "裏面"} · <a href="${escapeHtml(museum.data.imageRecords[item.id][side].source)}">画像出典</a></figcaption></figure>`).join("")}</div>` : '<p class="museum-muted">図録用の公開画像なし</p>'}
       <p>${escapeHtml(item.story)}</p>
       <p class="museum-muted">資料情報・解説 · World Banknote Archive</p>
       ${sources.length ? museumSources(sources) : ""}
@@ -261,7 +283,11 @@ function downloadMuseumCsv() {
 
 function downloadMuseumJson() {
   const { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items } = appState.database;
-  const records = items.map(({ collectionQty, duplicateQty, ...record }) => record);
+  const records = items.map(item => {
+    const { collectionQty, duplicateQty, ...record } = item;
+    const sides = ["front", "back"].map(side => [side, museumVisibleImage(item, side)]);
+    return { ...record, images: Object.fromEntries(sides.filter(([,url]) => url)) };
+  });
   const archive = { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items: records,
     achievementExhibits: appState.achievementExhibits ?? undefined };
   const json = JSON.stringify(archive, null, 2) + "\n";
@@ -279,13 +305,15 @@ function downloadMuseumFile(blob, filename) {
 
 function attachMuseumGalleryEvents() {
   const search = $("#museumDirectorySearch");
-  search.addEventListener("input", renderMuseumDirectory);
+  search.addEventListener("input", () => { gallery.article = ""; renderMuseumDirectory(); writeArchiveRoute(true); });
+  for (const input of $$("[data-compare-search]")) input.addEventListener("input", renderMuseumCompare);
   $("#downloadMuseumCsv").addEventListener("click", downloadMuseumCsv);
   $("#downloadMuseumJson").addEventListener("click", downloadMuseumJson);
   $("#view-compare").addEventListener("change", (event) => {
     if (!event.target.matches("[data-compare-slot]")) return;
     gallery.compareIds[Number(event.target.dataset.compareSlot)] = event.target.value;
     renderMuseumCompare();
+    writeArchiveRoute(true);
   });
   $("#printMuseumCatalogue").addEventListener("click", async () => {
     const images = $$("#museumCatalogueContent img");
@@ -294,17 +322,66 @@ function attachMuseumGalleryEvents() {
   });
   document.addEventListener("click", (event) => {
     if (!museum.data) return;
-    const target = event.target.closest("[data-open-exhibit], [data-museum-directory], [data-open-directory], [data-compare-item], [data-compare-side], [data-zoom-item], [data-open-catalogue]");
+    const returning = event.target.closest("[data-return-origin]");
+    if (returning) {
+      returnToOrigin(appState.view === "catalogue" && gallery.catalogueSource === "exhibit" ? "exhibits" : "collection");
+      return;
+    }
+    const target = event.target.closest("[data-exhibit-kind], [data-tour-note], [data-exhibit-pair], [data-note-zoom], [data-zoom-side], [data-open-exhibit], [data-museum-directory], [data-open-directory], [data-compare-item], [data-compare-side], [data-zoom-item], [data-open-catalogue]");
     if (!target) return;
     const data = target.dataset;
+    if (data.noteZoom || data.zoomSide || data.zoomItem) {
+      const zoom = $("#museumZoom");
+      const id = data.zoomItem || (data.zoomSide ? zoom.dataset.itemId : $("#publicNoteDialog").dataset.itemId);
+      const side = data.noteZoom || data.zoomSide || gallery.compareSide;
+      const item = museumItem(id);
+      const src = museumVisibleImage(item,side);
+      if (!src) return;
+      zoom.dataset.itemId = id;
+      $("#museumZoomImage").src = src;
+      $("#museumZoomImage").dataset.printImage = Boolean(museumVisibleImage(item, side, "print"));
+      $("#museumZoomImage").alt = item.title + (side === "front" ? " 表面" : " 裏面");
+      $("#zoomSides").hidden = false;
+      for (const button of $$("[data-zoom-side]")) {
+        button.disabled = !museumVisibleImage(item, button.dataset.zoomSide);
+        button.setAttribute("aria-pressed", button.dataset.zoomSide === side);
+      }
+      if (!zoom.open) zoom.showModal();
+      return;
+    }
+    if (data.tourNote) {
+      openPublicNote(museumItem(data.tourNote), {syncUrl:false});
+      writeArchiveRoute(true);
+      return;
+    }
     target.closest("#publicNoteDialog")?.close();
+    if (Object.hasOwn(data,"exhibitKind")) {
+      gallery.kind = data.exhibitKind;
+      renderMuseumExhibits();
+      writeArchiveRoute(true);
+      return;
+    }
+    if (Object.hasOwn(data,"exhibitPair")) {
+      const items = museumExhibitItems(galleryExhibits()[gallery.exhibitId]);
+      gallery.compareIds = items.slice(0,2).map(i => i.id);
+      gallery.compareSide = "front";
+      for (const input of $$("[data-compare-search]")) input.value = "";
+      switchView("compare");
+      return;
+    }
     if (Object.hasOwn(data, "openExhibit")) {
+      const previous = history.state?.previous && new URL(history.state.previous, location.origin).searchParams;
+      if (!data.openExhibit && previous?.get("view") === "exhibits" && !previous.has("exhibit") && !previous.has("note")) {
+        history.back();
+        return;
+      }
       gallery.exhibitId = data.openExhibit;
       switchView("exhibits");
       $("#museumExhibitHeading")?.focus();
     } else if (data.museumDirectory || data.openDirectory) {
       const [category, id] = (data.museumDirectory || data.openDirectory).split(":");
       gallery.directory = category;
+      gallery.article = id || "";
       search.value = "";
       switchView("directory");
       if (id) $(`#directory-${id}`)?.focus();
@@ -317,19 +394,52 @@ function attachMuseumGalleryEvents() {
     } else if (data.compareSide) {
       gallery.compareSide = data.compareSide;
       renderMuseumCompare();
-    } else if (data.zoomItem) {
-      const item = museumItem(data.zoomItem);
-      const url = museumVisibleImage(item, gallery.compareSide);
-      if (!url) return;
-      const image = $("#museumZoomImage");
-      image.src = url;
-      image.alt = `${item.title}の${gallery.compareSide === "front" ? "表面" : "裏面"}`;
-      $("#museumZoom").showModal();
+      writeArchiveRoute(true);
     } else if (data.openCatalogue) {
-      const exhibit = galleryExhibits()[gallery.exhibitId];
-      gallery.printItems = data.openCatalogue === "exhibit" ? museumExhibitItems(exhibit) : filteredItems();
-      gallery.printTitle = data.openCatalogue === "exhibit" ? exhibit.title : "公開収蔵品図録";
+      gallery.catalogueSource = data.openCatalogue;
       switchView("catalogue");
     }
   });
+}
+
+function renderNoteResources(item) {
+  const data = museum.data;
+  const tour = $("#tourPosition");
+  const exhibits = appState.view === "exhibits" && data ? galleryExhibits() : {};
+  const exhibit = Object.hasOwn(exhibits, gallery.exhibitId) ? exhibits[gallery.exhibitId] : null;
+  const items = exhibit ? museumExhibitItems(exhibit) : [];
+  const index = items.findIndex(note => note.id === item.id);
+  tour.hidden = index < 0;
+  tour.innerHTML = index < 0 ? "" : `<span>${escapeHtml(exhibit.title)} · ${index + 1} / ${items.length}点</span>
+    ${[[-1,"前の資料"],[1,"次の資料"]].map(([step,label]) => items[index + step]
+      ? `<button class="button button-light" data-tour-note="${escapeHtml(items[index + step].id)}">${label}</button>` : "").join("")}`;
+  const canonical = new URL(location.pathname, location.origin);
+  canonical.searchParams.set("note",item.id);
+  const records = [...(data?.datedNotes || []).filter(record => record.noteId === item.id),
+    ...Object.values(data?.events || {}).filter(record => record.noteIds.includes(item.id)), data?.techniques[item.id]];
+  const sources = [...new Set(records.flatMap(record => record?.sourceIds || []))];
+
+  $("#noteReferences").innerHTML = `<h3>資料リンク・出典</h3><a href="${escapeHtml(canonical.href)}">この資料の固定リンク</a>
+    ${sources.length ? museumSources(sources) : ""}<details id="noteRevisions"><summary>資料の更新履歴</summary><div role="status"></div></details>`;
+  const panel = $("#noteRevisions");
+  panel.addEventListener("toggle", () => { if (panel.open) showNoteRevisions(panel, item.id); });
+}
+
+let revisionRequest;
+async function showNoteRevisions(panel, id) {
+  const content = panel.querySelector("div");
+  content.textContent = "更新記録を読み込み中…";
+  try {
+    revisionRequest ||= fetch("data/revisions.json").then(response => {
+      if (!response.ok) throw new Error();
+      return response.json();
+    }).catch(error => { revisionRequest = null; throw error; });
+    const changes = (await revisionRequest)[id] || [];
+    content.innerHTML = changes.length ? `<ul>${changes.map(change =>
+      `<li><time>${escapeHtml(change.date)}</time> · ${escapeHtml(change.text)}
+        <a href="https://github.com/Rune-markar/folio-7c4e19a2/commit/${encodeURIComponent(change.commit)}">変更記録</a></li>`).join("")}</ul>`
+      : "個別の更新記録はありません。";
+  } catch {
+    content.textContent = "記録を読み込めませんでした。閉じて開くと再試行します。";
+  }
 }

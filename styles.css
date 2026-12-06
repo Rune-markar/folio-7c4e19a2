@@ -26,10 +26,6 @@ button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 a { color: inherit; }
-.static-snapshot .nav-item[data-view-target="trades"],
-.static-snapshot .nav-item[data-view-target="storage"],
-.static-snapshot .nav-item[data-view-target="settings"],
-.static-snapshot #addNoteButton { display: none; }
 .static-snapshot .note-card { cursor: pointer; }
 img, svg, video, canvas { max-width: 100%; }
 img, video { height: auto; }
@@ -779,3 +775,37 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
   .collection-controls .collection-filter-panel > summary { background: transparent; border: 0; padding-inline: 0; gap: 6px; }
   .collection-controls .collection-filter-panel > summary small { margin: 0; }
 }
+
+/* Reading and comparison controls */
+.collection-order, .compare-plates, .archive-policy { margin-block: 12px; }
+.collection-order { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#moreItems { display:block; margin:20px auto; }
+.compare-plates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.compare-plates article { min-width:0; padding:8px; background:var(--card); border-radius:8px; }
+.compare-plates h3 { font-size:1rem; }
+.compare-facts { width:100%; table-layout:fixed; border-collapse:collapse; }
+.compare-facts th,.compare-facts td { border-bottom:1px solid var(--line); padding:8px; text-align:start; vertical-align:top; overflow-wrap:anywhere; }
+.compare-facts th:first-child { width:24%; }
+.compare-facts ul { padding-inline-start:1em; }
+.note-zoom { display:block; width:100%; border:0; padding:0; background:transparent; cursor:zoom-in; }
+#tourPosition { grid-column:1/-1; }
+#museumZoom { overflow:auto; }
+#museumZoom .museum-actions { justify-content:center; }
+#noteReferences { overflow-wrap:anywhere; }
+.archive-policy { max-width:60ch; }
+#exhibitKinds [aria-pressed=true], #zoomSides [aria-pressed=true] { background:var(--ink); color:white; }
+@media(max-width:680px) {
+  .atlas-hero > #viewCountryCollection { margin:8px 12px; width:calc(100% - 24px); justify-content:center; }
+  .compare-plates { gap:5px; }
+  .compare-facts td,.compare-facts th { padding:5px; font-size:.87rem; }
+  .compare-plates h3 { font-size:.9rem; }
+}
+[hidden] { display:none !important; }
+.period-choices { display:flex; flex-wrap:wrap; gap:6px; margin-block:12px; }
+.period-choices [aria-pressed=true] { border-color:var(--ink); }
+#historyTimeline, #lineageTitle { scroll-margin-block-start:12px; }
+@media print {
+  img[data-print-image="false"] { display:none !important; }
+}
+.app-footer:has(.archive-policy[open]) { flex-wrap:wrap; }
+.archive-policy[open] { flex-basis:100%; }

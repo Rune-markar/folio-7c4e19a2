@@ -272,6 +272,37 @@ for (const id of museum.cataloguePrintImages) {
   `${id}: 公開図録向け CC0 画像の出典がありません`);
 }
 
+const imageConfig = read("_config.yml").split("\ninclude:\n")[1] || "";
+const configuredImages = imageConfig.split("\n").map(line => line.replace(/^  - /,"")).filter(name => name && name !== "SOURCE.md").sort();
+const releasedImages = [];
+for (const [id, sides] of Object.entries(museum.imageRecords)) {
+  const item = data.items.find(item => item.id === id);
+  check(Boolean(item), `${id}: 画像判定に対応する資料がありません`);
+  for (const [side, record] of Object.entries(sides)) {
+    check(["front", "back"].includes(side) && item?.images?.[side] === record.file,
+      `${id}: 現在の券面と公開判定が一致しません`);
+    if (record.display || record.print) {
+      check(!imageRightsReviewIds.has(id) && /^https?:\/\//.test(record.source), `${id}: 画像の公開根拠を確認してください`);
+      releasedImages.push(path.basename(record.file));
+    }
+    check(!record.print || museum.cataloguePrintImages.includes(id), `${id}: 印刷用の確認が必要です`);
+  }
+}
+check(isDeepStrictEqual(configuredImages,releasedImages.sort()), "Pagesに配信する画像と表示・印刷判定が異なります");
+for (const item of data.items) {
+  for (const [side,file] of Object.entries(item.images || {})) {
+    if (file) check(museum.imageRecords[item.id]?.[side]?.file === file, `${item.id}: 券面の公開判定が必要です`);
+  }
+}
+for (const row of museum.contemporaries.filter(record => record.referencePeriod)) {
+  verifyLinks(row.name,[row.referencePeriod.id],new Set(Object.keys(museum.references)));
+  check(isMonth(row.referencePeriod.month) && Number(row.referencePeriod.month.slice(0,4)) === row.year,
+    `${row.name}: 参考資料の確認月が違います`);
+}
+for (const year of Object.keys(museum.periodGuides)) {
+  check(museum.contemporaries.some(row => row.year === Number(year)), `${year}: 実際の比較記録がありません`);
+}
+
 if (failures.length) {
   console.error(`AUDIT FAILED (${failures.length})`);
   failures.forEach((failure) => console.error(`- ${failure}`));

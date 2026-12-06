@@ -14,6 +14,7 @@ layout: none
     <link rel="stylesheet" href="styles.css">
     <script src="museum.js" defer></script>
     <script src="museum-gallery.js" defer></script>
+    <script src="archive-navigation.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body class="static-snapshot">
@@ -40,15 +41,6 @@ layout: none
           <button class="nav-item" type="button" aria-label="紙幣事典" data-view-target="directory">
             <span class="nav-icon" aria-hidden="true">▥</span><span>紙幣事典</span>
           </button>
-          <button class="nav-item" type="button" data-view-target="trades">
-            <span class="nav-icon" aria-hidden="true">↔</span><span>売買</span>
-          </button>
-          <button class="nav-item" type="button" data-view-target="storage">
-            <span class="nav-icon" aria-hidden="true">▥</span><span>保管</span>
-          </button>
-          <button class="nav-item" type="button" data-view-target="settings">
-            <span class="nav-icon" aria-hidden="true">⚙</span><span>設定</span>
-          </button>
         </nav>
 
         <div class="sidebar-foot">
@@ -69,7 +61,6 @@ layout: none
               <span class="sr-only">収蔵品を検索</span>
               <input id="globalSearch" type="search" placeholder="券名・国・年代で検索" autocomplete="off">
             </label>
-            <button class="button button-primary" id="addNoteButton" type="button"><span aria-hidden="true">＋</span> 紙幣を登録</button>
           </div>
         </header>
 
@@ -117,6 +108,7 @@ layout: none
                     <p><span>当時の通貨</span><strong id="mapCurrency"></strong></p>
                   </div>
                   <button class="button button-light map-collection-button" id="viewCountryCollection" type="button" hidden>収蔵資料を見る <span aria-hidden="true">→</span></button>
+                  <div id="nearbyPeriods" hidden></div>
                   <details class="map-history" id="mapHistory" hidden>
                     <summary>発行当時の背景</summary>
                     <div class="map-facts" id="mapControlFact" hidden><span id="mapControlLabel">当時の状態</span><strong id="mapControl"></strong></div>
@@ -230,7 +222,75 @@ layout: none
                     </div>
                   </details>
                 </div>
-                <aside class="image-collection-policy" aria-labelledby="imageCollectionPolicyTitle">
+
+              </details>
+            </div>
+            <div class="atlas-scope" id="collectionAtlasScope" hidden>
+              <strong id="collectionAtlasLabel"></strong>
+              <button class="museum-link" type="button" id="clearAtlasScope">全収蔵資料から検索</button>
+            </div>
+            <div class="collection-order"><label>並べ替え <select id="sortCollection"><option value="">標準順</option><option value="year">年代順</option><option value="country">国・体制順</option></select></label><span id="collectionRange"></span></div>
+            <div class="collection-grid" id="collectionGrid"></div>
+            <button class="button button-light" id="moreItems" hidden></button>
+          </section>
+
+          <section class="view museum-view" id="view-exhibits" data-view="exhibits">
+            <div class="museum-actions" id="exhibitKinds" aria-label="展示の種類">
+              <button class="button button-light" data-exhibit-kind="">すべて</button>
+              <button class="button button-light" data-exhibit-kind="permanent">常設展</button>
+              <button class="button button-light" data-exhibit-kind="achievement">収集実績展</button>
+            </div>
+            <div id="museumExhibitsContent"><p>展示室を読み込んでいます…</p></div>
+          </section>
+
+          <section class="view museum-view" id="view-directory" data-view="directory">
+            <div class="museum-actions" id="museumDirectoryTabs" aria-label="事典の分類" hidden>
+              <button class="button button-light" type="button" data-museum-directory="people">人物</button>
+              <button class="button button-light" type="button" data-museum-directory="places">史跡</button>
+              <button class="button button-light" type="button" data-museum-directory="techniques">製造技術</button>
+            </div>
+            <label class="museum-field" id="museumDirectoryField" hidden>事典内を検索<input id="museumDirectorySearch" type="search"></label>
+            <button class="museum-link" type="button" data-view-target="collection">全収蔵資料から探す</button>
+            <button class="museum-link" type="button" data-view-target="history">参考資料 · 国家史と通貨史</button>
+            <div class="museum-comparison" id="museumDirectoryResults"><p>事典を読み込んでいます…</p></div>
+          </section>
+
+          <section class="view museum-view" id="view-compare" data-view="compare">
+            <button class="button button-light" type="button" data-return-origin>元の画面へ戻る</button>
+            <div class="museum-compare-grid">
+              <div class="museum-field">
+                <label for="compare-search-1">比較する紙幣 1</label>
+                <input type="search" id="compare-search-1" data-compare-search="0" placeholder="券名・国・年代で候補を検索">
+                <label class="sr-only" for="compare-select-1">比較する紙幣 1 の候補</label>
+                <select id="compare-select-1" data-compare-slot="0"><option value="">資料を選ぶ</option></select>
+              </div>
+              <div class="museum-field">
+                <label for="compare-search-2">比較する紙幣 2</label>
+                <input type="search" id="compare-search-2" data-compare-search="1" placeholder="券名・国・年代で候補を検索">
+                <label class="sr-only" for="compare-select-2">比較する紙幣 2 の候補</label>
+                <select id="compare-select-2" data-compare-slot="1"><option value="">資料を選ぶ</option></select>
+              </div>
+            </div>
+            <div class="museum-actions" aria-label="表示する面">
+              <button class="button button-light" type="button" data-compare-side="front" aria-pressed="true">表面</button>
+              <button class="button button-light" type="button" data-compare-side="back" aria-pressed="false">裏面</button>
+            </div>
+            <div id="museumCompareResults"></div>
+          </section>
+
+          <section class="view museum-view museum-print" id="view-catalogue" data-view="catalogue">
+            <div class="museum-actions museum-print-actions">
+              <button class="button button-light" type="button" data-return-origin>元の画面へ戻る</button>
+              <button class="button button-primary" id="printMuseumCatalogue" type="button">印刷・PDFに保存</button>
+            </div>
+            <h3 id="museumCatalogueHeading"></h3>
+            <div id="museumCatalogueContent"></div>
+          </section>
+
+        </div>
+        <footer class="app-footer" aria-label="アプリ情報">
+          <details class="archive-policy"><summary>出典・運営情報</summary>
+            <aside class="image-collection-policy" aria-labelledby="imageCollectionPolicyTitle">
                   <div>
                     <p class="eyebrow">IMAGE COLLECTION POLICY</p>
                     <h4 id="imageCollectionPolicyTitle">画像蒐集規則に則って収蔵しています</h4>
@@ -247,199 +307,12 @@ layout: none
                   </details>
                 </aside>
                 <div class="source-ribbon" id="sourceRibbon" hidden></div>
-              </details>
-            </div>
-            <div class="atlas-scope" id="collectionAtlasScope" hidden>
-              <strong id="collectionAtlasLabel"></strong>
-              <button class="museum-link" type="button" id="clearAtlasScope">地図の条件を解除</button>
-            </div>
-            <div class="collection-grid" id="collectionGrid"></div>
-          </section>
-
-          <section class="view museum-view" id="view-exhibits" data-view="exhibits">
-            <div id="museumExhibitsContent"><p>展示室を読み込んでいます…</p></div>
-          </section>
-
-          <section class="view museum-view" id="view-directory" data-view="directory">
-            <div class="museum-actions" id="museumDirectoryTabs" aria-label="事典の分類" hidden>
-              <button class="button button-light" type="button" data-museum-directory="people">人物</button>
-              <button class="button button-light" type="button" data-museum-directory="places">史跡</button>
-              <button class="button button-light" type="button" data-museum-directory="techniques">製造技術</button>
-            </div>
-            <label class="museum-field" id="museumDirectoryField" hidden>事典内を検索<input id="museumDirectorySearch" type="search"></label>
-            <button class="museum-link" type="button" data-view-target="history">参考資料 · 国家史と通貨史</button>
-            <div class="museum-comparison" id="museumDirectoryResults"><p>事典を読み込んでいます…</p></div>
-          </section>
-
-          <section class="view museum-view" id="view-compare" data-view="compare">
-            <button class="button button-light" type="button" data-view-target="collection">収蔵資料へ</button>
-            <div class="museum-compare-grid">
-              <label class="museum-field">比較する紙幣 1<select data-compare-slot="0"><option value="">資料を選ぶ</option></select></label>
-              <label class="museum-field">比較する紙幣 2<select data-compare-slot="1"><option value="">資料を選ぶ</option></select></label>
-            </div>
-            <div class="museum-actions" aria-label="表示する面">
-              <button class="button button-light" type="button" data-compare-side="front" aria-pressed="true">表面</button>
-              <button class="button button-light" type="button" data-compare-side="back" aria-pressed="false">裏面</button>
-            </div>
-            <div id="museumCompareResults"></div>
-          </section>
-
-          <section class="view museum-view museum-print" id="view-catalogue" data-view="catalogue">
-            <div class="museum-actions museum-print-actions">
-              <button class="button button-light" type="button" data-view-target="collection">収蔵資料へ</button>
-              <button class="button button-primary" id="printMuseumCatalogue" type="button">印刷・PDFに保存</button>
-            </div>
-            <h3 id="museumCatalogueHeading"></h3>
-            <div id="museumCatalogueContent"></div>
-          </section>
-
-          <section class="view" id="view-trades" data-view="trades">
-            <div class="section-intro">
-              <div><p class="eyebrow">TRADE LEDGER</p><h3>仕入れと売却</h3><p>取得原価、ダブり在庫、売却損益を分けて記録します。</p></div>
-              <button class="button button-primary" id="addSaleButton" type="button">売却を記録</button>
-            </div>
-            <div class="trade-metrics" id="tradeMetrics"></div>
-            <div class="dashboard-grid trade-grid">
-              <article class="panel">
-                <div class="panel-heading"><div><p class="eyebrow">ACQUISITIONS</p><h3>購入ロット</h3></div></div>
-                <div class="data-table-wrap"><table class="data-table"><thead><tr><th>日付</th><th>内容</th><th>数量</th><th>原価</th><th>単価</th></tr></thead><tbody id="lotTableBody"></tbody></table></div>
-              </article>
-              <article class="panel">
-                <div class="panel-heading"><div><p class="eyebrow">SALES</p><h3>売却履歴</h3></div></div>
-                <div id="saleHistory"></div>
-              </article>
-            </div>
-          </section>
-
-          <section class="view" id="view-storage" data-view="storage">
-            <div class="section-intro">
-              <div><p class="eyebrow">PHYSICAL STORAGE</p><h3>現物の保管</h3><p>バインダー、ページ、ポケットを記録し、探す時間をなくします。</p></div>
-            </div>
-            <div class="storage-hero panel">
-              <div class="storage-gauge" id="storageGauge"><span>0%</span></div>
-              <div><p class="eyebrow">LOCATION COVERAGE</p><h3 id="storageCoverageTitle">保管位置を集計中</h3><p id="storageCoverageText"></p></div>
-            </div>
-            <div class="storage-grid" id="storageGrid"></div>
-          </section>
-
-          <section class="view" id="view-settings" data-view="settings">
-            <div class="section-intro">
-              <div><p class="eyebrow">ARCHIVE CONTROL</p><h3>保存・移行・NAS</h3><p>台帳と画像を分離して保存し、世代バックアップを維持します。</p></div>
-            </div>
-            <div class="settings-grid">
-              <article class="panel settings-card">
-                <div class="settings-icon">NAS</div><h3>保存先</h3>
-                <dl class="path-list"><div><dt>台帳</dt><dd id="dataPath">collection.json</dd></div><div><dt>画像・PDF</dt><dd id="mediaPath">確認中</dd></div></dl>
-                <p class="muted">DockerではNASの共有フォルダを <code>/app/data</code> と <code>/app/media</code> に割り当てます。</p>
-              </article>
-              <article class="panel settings-card">
-                <div class="settings-icon">JSON</div><h3>完全バックアップ</h3><p>紙幣・仕入れ・売買をひとつのJSONに書き出します。</p>
-                <a class="button button-secondary full" href="/api/export" download>バックアップを書き出す</a>
-                <label class="button button-ghost full file-button">バックアップを統合<input id="jsonImport" type="file" accept="application/json,.json"></label>
-              </article>
-              <article class="panel settings-card">
-                <div class="settings-icon">CSV</div><h3>旧台帳を取り込む</h3><p>GoogleスプレッドシートからCSVを書き出し、同名項目を台帳へ統合します。</p>
-                <label class="button button-secondary full file-button">CSVを選択<input id="csvImport" type="file" accept="text/csv,.csv"></label>
-                <p class="muted">対応列：発行国、通称、製造年、額面、単位、保有識別番号、仕入値、解説、参考文献</p>
-              </article>
-              <article class="panel settings-card source-card">
-                <div class="settings-icon">SRC</div><h3>初期資料</h3><p id="sourceNote"></p>
-                <a class="source-link" id="notionSource" target="_blank" rel="noreferrer">Notion計画を開く ↗</a>
-                <a class="source-link" id="sheetSource" target="_blank" rel="noreferrer">旧スプレッドシートを開く ↗</a>
-              </article>
-            </div>
-            <article class="security-note">
-              <strong>公開しないでください。</strong>
-              <span>本アプリは認証を持たない私設LAN向けです。インターネット越しに使う場合は、NASまたはリバースプロキシ側で必ず認証とHTTPSを設定してください。</span>
-            </article>
-          </section>
-        </div>
-        <footer class="app-footer" aria-label="アプリ情報">
+          </details>
           <span>更新版 <strong>v{{ site.time | date: "%Y.%m.%d.%H%M%S" }}</strong></span>
           <span>Commit <strong>{{ site.github.build_revision | slice: 0, 7 }}</strong></span>
         </footer>
       </main>
     </div>
-
-    <dialog class="modal note-modal" id="noteDialog">
-      <form method="dialog" class="modal-shell" id="noteForm">
-        <header class="modal-header">
-          <div><p class="eyebrow">CATALOG ENTRY</p><h2 id="noteDialogTitle">紙幣を登録</h2></div>
-          <button class="icon-button" type="button" data-close-dialog="noteDialog" aria-label="閉じる">×</button>
-        </header>
-        <div class="modal-body">
-          <input type="hidden" name="id">
-          <div class="note-editor-layout">
-            <div class="note-editor-fields">
-          <div class="form-section">
-            <h3>基本情報</h3>
-            <div class="form-grid">
-              <label><span>種別</span><select name="type"><option value="banknote">紙幣</option><option value="coin">コイン</option></select></label>
-              <label><span>地域</span><input name="region" placeholder="ヨーロッパ"></label>
-              <label class="span-2"><span>国・発行体 *</span><input name="country" required placeholder="ドイツ（ヴァイマル共和国）"></label>
-              <label><span>通貨 *</span><input name="currency" required placeholder="パピエルマルク"></label>
-              <label><span>額面 *</span><input name="denomination" required placeholder="100,000"></label>
-              <label><span>発行年 / 年代</span><input name="year" placeholder="1923"></label>
-              <label><span>シリーズ</span><input name="series" placeholder="ハイパーインフレーション期"></label>
-              <label><span>通称</span><input name="title" placeholder="10万マルク"></label>
-              <label><span>カタログ番号</span><input name="catalogNumber" placeholder="P-83 / Numista番号"></label>
-            </div>
-          </div>
-          <div class="form-section">
-            <h3>所蔵と保管</h3>
-            <div class="form-grid">
-              <label><span>本蔵枚数</span><input name="collectionQty" type="number" min="0" value="1"></label>
-              <label><span>ダブり枚数</span><input name="duplicateQty" type="number" min="0" value="0"></label>
-              <label><span>状態</span><select name="condition"><option>未評価</option><option>UNC</option><option>AU</option><option>XF</option><option>VF</option><option>F</option><option>VG以下</option></select></label>
-              <label><span>国家・体制</span><select name="stateStatus"><option>現存</option><option>消滅国家・体制</option><option>自治・未承認</option><option>不明</option></select></label>
-              <label><span>バインダー</span><input name="binder" placeholder="欧州 01"></label>
-              <label><span>ページ</span><input name="page" placeholder="12"></label>
-              <label><span>ポケット</span><input name="pocket" placeholder="上段"></label>
-              <label><span>入手日</span><input name="acquisitionDate" type="date"></label>
-            </div>
-          </div>
-          <div class="form-section">
-            <h3>価値と希少性</h3>
-            <div class="form-grid">
-              <label><span>取得原価（円）</span><input name="acquisitionCost" type="number" min="0" step="0.01"></label>
-              <label><span>推定相場（円）</span><input name="estimatedValue" type="number" min="0" step="0.01"></label>
-              <label><span>国家存亡</span><select name="rarityState"><option value="1">1 — 現行・一般</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — 消滅・特殊</option></select></label>
-              <label><span>経過年</span><select name="rarityAge"><option value="1">1 — 25年未満</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — 120年以上</option></select></label>
-              <label><span>保存状態</span><select name="rarityCondition"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — 極美</option></select></label>
-              <label><span>相場根拠</span><select name="rarityMarket"><option value="1">1 — 未調査</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — 強い根拠</option></select></label>
-              <label><span>発行枚数</span><select name="rarityVolume"><option value="1">1 — 多い / 不明</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — 極少</option></select></label>
-              <label class="span-2"><span>相場メモ</span><input name="marketNote" placeholder="落札実績、日付、価格など"></label>
-            </div>
-          </div>
-          <div class="form-section">
-            <h3>物語と資料</h3>
-            <div class="form-grid">
-              <label class="span-2"><span>概要・歴史（約300文字）</span><textarea name="story" rows="9" placeholder="肖像画の人物、発行背景、当時の社会情勢、特殊な点を約300文字で記録します。"></textarea></label>
-              <label class="span-2"><span>採用モチーフ（表）</span><textarea name="motifsFront" rows="2" placeholder="人物、紋章、額面、建築など"></textarea></label>
-              <label class="span-2"><span>採用モチーフ（裏）</span><textarea name="motifsBack" rows="2" placeholder="建築、風景、動植物、寓意像など"></textarea></label>
-              <label><span>資料URL</span><input name="referenceUrl" type="url" placeholder="https://"></label>
-              <label><span>出典URL</span><input name="sourceUrl" type="url" placeholder="https://"></label>
-              <label><span>表面画像 / PDF</span><input name="frontFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label>
-              <label><span>裏面画像</span><input name="backFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-            </div>
-          </div>
-            </div>
-            <aside class="note-image-pane" aria-label="紙幣の表面と裏面">
-              <p class="eyebrow">OBVERSE / REVERSE</p>
-              <h3>紙幣画像</h3>
-              <div class="note-image-preview" id="noteImagePreview" hidden></div>
-              <p class="note-image-empty" id="noteImageEmpty">画像を登録すると、ここに表面と裏面を表示します。</p>
-            </aside>
-          </div>
-        </div>
-        <footer class="modal-footer">
-          <button class="button button-danger" id="deleteNoteButton" type="button" hidden>削除</button>
-          <span class="footer-spacer"></span>
-          <button class="button button-ghost" type="button" data-close-dialog="noteDialog">キャンセル</button>
-          <button class="button button-primary" type="submit">保存する</button>
-        </footer>
-      </form>
-    </dialog>
 
     <dialog class="modal public-note-modal" id="publicNoteDialog" aria-labelledby="publicNoteDialogTitle">
       <article class="modal-shell">
@@ -448,11 +321,13 @@ layout: none
           <button class="icon-button" type="button" data-close-dialog="publicNoteDialog" aria-label="閉じる">×</button>
         </header>
         <div class="modal-body public-note-body">
+          <div id="tourPosition" class="museum-actions" hidden></div>
           <div class="public-note-images" id="publicNoteImages"></div>
           <div class="public-note-copy">
             <dl class="public-note-facts" id="publicNoteFacts"></dl>
-            <section class="public-note-story-section"><p class="eyebrow">HISTORICAL CONTEXT</p><h3>この紙幣の物語</h3><div id="publicNoteStory" class="public-note-story"></div></section>
             <section><p class="eyebrow">DESIGN MOTIFS</p><h3>券面のモチーフ</h3><p id="publicNoteMotifs"></p></section>
+            <section class="public-note-story-section"><p class="eyebrow">HISTORICAL CONTEXT</p><h3>この紙幣の物語</h3><div id="publicNoteStory" class="public-note-story"></div></section>
+            <section id="noteReferences"></section>
             <div class="museum-actions" id="museumGalleryLinks"></div>
             <details id="museumNoteLinks" hidden>
               <summary>関連する国家史・出来事</summary>
@@ -478,26 +353,10 @@ layout: none
       </section>
     </dialog>
 
-    <dialog class="modal" id="saleDialog">
-      <form method="dialog" class="modal-shell compact" id="saleForm">
-        <header class="modal-header"><div><p class="eyebrow">SALE ENTRY</p><h2>売却を記録</h2></div><button class="icon-button" type="button" data-close-dialog="saleDialog" aria-label="閉じる">×</button></header>
-        <div class="modal-body">
-          <div class="form-grid single">
-            <label><span>ダブり在庫 *</span><select name="itemId" id="saleItemSelect" required></select></label>
-            <label><span>売却日</span><input name="date" type="date" required></label>
-            <label><span>数量</span><input name="quantity" type="number" min="1" value="1" required></label>
-            <label><span>売却総額（円）</span><input name="amount" type="number" min="0" step="1" required></label>
-            <label><span>手数料・送料（円）</span><input name="fees" type="number" min="0" step="1" value="0"></label>
-            <label><span>メモ</span><textarea name="note" rows="3" placeholder="販売先、取引番号など"></textarea></label>
-          </div>
-        </div>
-        <footer class="modal-footer"><span class="footer-spacer"></span><button class="button button-ghost" type="button" data-close-dialog="saleDialog">キャンセル</button><button class="button button-primary" type="submit">記録する</button></footer>
-      </form>
-    </dialog>
-
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <dialog class="modal museum-zoom" id="museumZoom" aria-label="紙幣画像の拡大">
       <div class="museum-actions"><button class="button button-light" type="button" data-close-dialog="museumZoom">閉じる</button></div>
+      <div class="museum-actions" id="zoomSides" hidden><button class="button button-light" data-zoom-side="front">表面</button><button class="button button-light" data-zoom-side="back">裏面</button></div>
       <img id="museumZoomImage" alt="">
     </dialog>
   </body>

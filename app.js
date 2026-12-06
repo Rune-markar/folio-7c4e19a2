@@ -6,6 +6,8 @@ const appState = {
   view: "dashboard",
   layout: "cards",
   search: "",
+  limit: pageSize,
+  sort: "",
   atlasEra: "2018",
   atlasRegion: "",
   atlasCountry: "",
@@ -17,7 +19,6 @@ const appState = {
 const mobileAtlasLayout = window.matchMedia("(max-width: 680px), (pointer: coarse) and (max-width: 1000px) and (max-height: 500px)");
 const atlasParamKeys = ["era", "region", "country", "currency"];
 const atlasStateStorageKey = "world-banknote-atlas-selection-v1";
-let atlasStateRestored = false;
 let atlasResizeTimer = 0;
 const macroRegionOrder = ["アジア", "ヨーロッパ", "北アメリカ", "南アメリカ", "ロシア", "アフリカ", "オセアニア", "その他"];
 const macroRegionByRegion = new Map([
@@ -40,9 +41,6 @@ const viewMeta = {
   directory: ["ENCYCLOPEDIA", "紙幣事典"],
   compare: ["COMPARE", "紙幣の比較鑑賞"],
   catalogue: ["CATALOGUE", "収蔵品図録"],
-  trades: ["TRADE LEDGER", "仕入れと売却"],
-  storage: ["PHYSICAL STORAGE", "現物の保管"],
-  settings: ["ARCHIVE CONTROL", "保存とNAS"]
 };
 
 const palette = ["#d9c798", "#b9c7b1", "#d6aaa2", "#bfc4cf", "#ccb88f", "#a9c3bd", "#d3bdca"];
@@ -344,16 +342,11 @@ let mapGestureDistance = 0;
 let mapGestureMoved = false;
 let suppressNextMapClick = false;
 let mapClickSuppressionTimer = 0;
-const staticArchive = true;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
-}
-
-function yen(value) {
-  return new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY", maximumFractionDigits: Number(value) % 1 ? 2 : 0 }).format(Number(value) || 0);
 }
 
 function hashColor(value) {
@@ -362,52 +355,42 @@ function hashColor(value) {
   return palette[Math.abs(hash) % palette.length];
 }
 
-function formatDate(value) {
-  if (!value) return "日付未設定";
-  const date = new Date(`${value}T00:00:00`);
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "short", day: "numeric" }).format(date);
-}
-
-async function api(path, options = {}) {
-  if (staticArchive && path !== "/api/database") throw new Error("公開版は閲覧専用です。");
-  const response = await fetch(staticArchive ? "data/collection.json" : path,
-    staticArchive ? { cache: "no-store" } : options);
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || "通信に失敗しました。");
-  return payload;
-}
-
-function showToast(message, error = false) {
-  const toast = $("#toast");
-  toast.textContent = message;
-  toast.classList.toggle("is-error", error);
-  toast.classList.add("is-visible");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
-}
-
 async function refresh() {
-  const database = await api("/api/database");
+  const response = await fetch("data/collection.json", { cache: "no-store" });
+  if (!response.ok) throw new Error("収蔵資料を読み込めませんでした。");
+  const database = await response.json();
   try {
     const { summarizeThemes } = await import("./achievements.mjs");
     appState.achievementExhibits = summarizeThemes(database).exhibits;
   } catch {
     appState.achievementExhibits = null;
   }
-  if (staticArchive) {
-    database.items = database.items.filter(museumOwns);
-  }
+  database.items = database.items.filter(museumOwns);
   appState.database = database;
-  if (!atlasStateRestored) restoreAtlasSelection();
-  renderAll();
-  museumViewReady("exhibits", renderMuseumExhibits);
+  renderArchiveSource();
+
+}
+
+function renderArchiveSource() {
+  const source = appState.database.sourceSnapshot || {};
+  const ribbon = $("#sourceRibbon");
+  if (source.countryCount) {
+    ribbon.hidden = false;
+    const photoRegistration = Number(source.photoRegistrationCount) > 0 ? ` · 写真照合${source.photoRegistrationCount}件` : "";
+    ribbon.innerHTML = `<span><b>Notion同期スナップショット</b> ${escapeHtml(source.importedAt || "")}</span><span>${source.countryCount}か国・地域の索引 · 詳細${source.detailedNotionCount || 0}件 · 一覧表${source.sheetCount || 0}件${photoRegistration}</span>`;
+  } else {
+    ribbon.hidden = true;
+  }
 }
 
 function switchView(view, { syncUrl = true } = {}) {
   if (!appState.database) return;
-  if (view === "history" && appState.view !== "history") museum.returnView = appState.view;
+  if (syncUrl && view === "history" && appState.view !== "history") {
+    museum.returnView = appState.view;
+    museum.returnNoteId = new URLSearchParams(location.search).get("note") || "";
+  }
   appState.view = view;
-  $(".global-search").hidden = view === "dashboard";
+  $(".global-search").hidden = view !== "collection";
   document.body.classList.toggle("printing-catalogue", view === "catalogue");
   $$(".view").forEach((element) => {
     const active = element.dataset.view === view;
@@ -433,9 +416,9 @@ function switchView(view, { syncUrl = true } = {}) {
   museumViewReady("directory", renderMuseumDirectory);
   museumViewReady("compare", renderMuseumCompare);
   museumViewReady("catalogue", renderMuseumCatalogue);
-  if (syncUrl) syncMuseumUrl(view);
+  if (syncUrl) writeArchiveRoute();
   if (view === "dashboard") renderDashboard();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function selectedAtlasEntry() {
@@ -497,7 +480,6 @@ function setAtlasRegion(era, region) {
 }
 
 function restoreAtlasSelection() {
-  atlasStateRestored = true;
   const params = new URLSearchParams(window.location.search);
   const hasUrlSelection = atlasParamKeys.some((key) => params.has(key));
   let saved = null;
@@ -536,15 +518,14 @@ function atlasSelection() {
 }
 
 function atlasSelectionUrl() {
-  const url = new URL(window.location.href);
+  const url = new URL(location.pathname, location.origin);
   Object.entries(atlasSelection()).forEach(([key, value]) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
   return url;
 }
 
 function persistAtlasSelection() {
-  const url = atlasSelectionUrl();
   try { window.localStorage.setItem(atlasStateStorageKey, JSON.stringify(atlasSelection())); } catch { /* Storage may be unavailable. */ }
-  window.history.replaceState(null, "", url);
+  writeArchiveRoute();
 }
 
 function selectAtlasEntry(entry) {
@@ -608,8 +589,14 @@ function atlasRegion(entry) {
 
 function placeAtlasMap() {
   const map = $(".world-map-wrap");
-  if (mobileAtlasLayout.matches) $(".atlas-heading").before(map);
-  else $(".atlas-stage").append(map);
+  const action = $("#viewCountryCollection");
+  if (mobileAtlasLayout.matches) {
+    $(".atlas-heading").before(map);
+    map.after(action);
+  } else {
+    $(".atlas-stage").append(map);
+    $("#mapFacts").after(action);
+  }
 }
 
 function renderCurrencyChronology(entry) {
@@ -798,10 +785,25 @@ function projectedPolygonView(features) {
 
 async function loadHistoricalMap(year) {
   if (!historicalMapCache.has(year)) {
-    historicalMapCache.set(year, fetch(`maps/world_${year}.geojson`).then((response) => {
+    const load = async () => {
+      if ("DecompressionStream" in window) {
+        try {
+          const packed = await fetch(`maps/display/world_${year}.json.gz`);
+          if (packed.ok) {
+            const { decodeMap } = await import("./map-codec.mjs");
+            const bytes = await packed.arrayBuffer();
+            const compressed = new Uint8Array(bytes)[0] === 31;
+            const stream = new Blob([bytes]).stream();
+            const decoded = compressed ? stream.pipeThrough(new DecompressionStream("gzip")) : stream;
+            return decodeMap(await new Response(decoded).json());
+          }
+        } catch { /* The original GeoJSON also serves browsers without gzip streams. */ }
+      }
+      const response = await fetch(`maps/world_${year}.geojson`);
       if (!response.ok) throw new Error(`地図データ ${year} を読み込めません。`);
       return response.json();
-    }));
+    };
+    historicalMapCache.set(year, load().catch(error => { historicalMapCache.delete(year); throw error; }));
   }
   return historicalMapCache.get(year);
 }
@@ -977,6 +979,14 @@ function attachMapInteractions() {
 
 async function renderAtlasMap() {
   const entry = selectedAtlasEntry();
+  const others = entry?.currencyFamily && !atlasCollectionCount(entry) ? historicalAtlas
+    .filter(other => other.currencyFamily === entry.currencyFamily && atlasCollectionCount(other))
+    .sort((a,b) => a.currencyOrder - b.currencyOrder) : [];
+  const adjacent = [others.filter(other => other.currencyOrder < entry.currencyOrder).at(-1),
+    others.find(other => other.currencyOrder > entry.currencyOrder)].filter(Boolean);
+  $("#nearbyPeriods").hidden = !adjacent.length;
+  $("#nearbyPeriods").innerHTML = adjacent.length ? `<p>この期の所蔵は0件です。資料のある前後期</p>${adjacent.map(other =>
+    `<button class="button button-light" data-atlas-currency="${escapeHtml(other.currencyKey)}">${escapeHtml(other.period)} · ${atlasCollectionCount(other)}件</button>`).join("")}` : "";
   const outlineOnly = entry?.territoryMode === "outline-only";
   syncMuseumAtlasLink(entry);
   const eraEntry = historicalAtlas.find((item) => item.era === appState.atlasEra);
@@ -1035,7 +1045,7 @@ async function renderAtlasMap() {
     const collectionCount = atlasCollectionCount(entry);
     $("#viewCountryCollection").hidden = false;
     $("#viewCountryCollection").disabled = collectionCount === 0;
-    $("#viewCountryCollection").innerHTML = collectionCount ? `収蔵資料を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : "収蔵紙幣なし";
+    $("#viewCountryCollection").innerHTML = mobileAtlasLayout.matches && collectionCount ? `${escapeHtml(atlasPickerCountryName(entry))} · ${escapeHtml(entry.label)}　収蔵${collectionCount}件を見る →` : collectionCount ? `収蔵資料を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : "収蔵紙幣なし";
     $("#mapEraLegend").textContent = entry.mapLegend || `${entry.mapYear}年境界資料`;
     $("#mapBoundaryLabel").textContent = entry.mapBoundaryLabel || "選択国の国境";
     renderCurrencyChronology(entry);
@@ -1109,7 +1119,7 @@ async function renderAtlasMap() {
   } catch (error) {
     if (requestId !== historicalMapRequest) return;
     $("#mapDataStatus").textContent = "地図の読込に失敗";
-    showToast(error.message, true);
+    $("#mapDataStatus").textContent = error.message;
   }
 }
 
@@ -1161,14 +1171,15 @@ function itemMatchesFilters(item, excludedKeys) {
 }
 
 function filteredItems(excludedKeys = new Set(), candidates = searchedItems()) {
-  return candidates.filter((item) => itemMatchesFilters(item, excludedKeys));
+  const items = candidates.filter((item) => itemMatchesFilters(item, excludedKeys));
+  return appState.sort ? items.sort((a, b) => String(a[appState.sort] || "").localeCompare(String(b[appState.sort] || ""), "ja", { numeric: true })) : items;
 }
 
 function noteCard(item) {
-  const showVisual = !staticArchive || museumOwns(item);
-  const image = showVisual && item.images?.front ? `<img src="${escapeHtml(item.images.front)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の表面" loading="lazy" decoding="async">` : "";
+  const showVisual = museumOwns(item);
+  const image = museumVisibleImage(item, "front") ? `<img data-print-image="${Boolean(museumVisibleImage(item, "front", "print"))}" src="${escapeHtml(item.images.front)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の表面" loading="lazy" decoding="async">` : "";
   const issueBadge = item.issueType ? `<span class="commemorative-label">${escapeHtml(item.issueType)}</span>` : "";
-  const interactionLabel = staticArchive ? "の詳細を見る" : "を編集";
+  const interactionLabel = "の詳細を見る";
   const interaction = ` role="button" tabindex="0" aria-label="${escapeHtml(item.country)} ${escapeHtml(item.title)} ${escapeHtml(item.year || "")}${interactionLabel}"`;
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
     ${showVisual ? `<div class="note-visual" style="--note-bg:${hashColor(item.country)}">${image}<span class="note-country-code">${escapeHtml(item.country.slice(0, 12))}</span><span class="note-denom">${escapeHtml(item.denomination)}</span></div>` : ""}
@@ -1178,20 +1189,24 @@ function noteCard(item) {
     </div></article>`;
 }
 
+function updateCollection(resetRange = true) {
+  if (resetRange) appState.limit = pageSize;
+  renderCollection();
+  writeArchiveRoute(true);
+}
+
 function renderCollection() {
+  $("#sortCollection").value = appState.sort;
+  for (const button of $$("[data-layout]")) {
+    button.setAttribute("aria-pressed", button.dataset.layout === appState.layout);
+    button.classList.toggle("is-active", button.dataset.layout === appState.layout);
+  }
+  $("#typeFilter").closest("label").hidden = new Set(appState.database.items.map(item => item.type)).size < 2;
+  $("#globalSearch").placeholder = appState.collectionAtlasEntry ? "この通貨期の資料を検索" : "全収蔵資料を検索";
   $("#view-collection").classList.toggle("has-active-search", Boolean(appState.search.trim()));
   const scope = appState.collectionAtlasEntry;
   $("#collectionAtlasScope").hidden = !scope;
   $("#collectionAtlasLabel").textContent = scope ? `歴史地図 · ${atlasPickerCountryName(scope)} · ${scope.label} · ${scope.currency}` : "";
-  const source = appState.database.sourceSnapshot || {};
-  const ribbon = $("#sourceRibbon");
-  if (source.countryCount) {
-    ribbon.hidden = false;
-    const photoRegistration = Number(source.photoRegistrationCount) > 0 ? ` · 写真照合${source.photoRegistrationCount}件` : "";
-    ribbon.innerHTML = `<span><b>Notion同期スナップショット</b> ${escapeHtml(source.importedAt || "")}</span><span>${source.countryCount}か国・地域の索引 · 詳細${source.detailedNotionCount || 0}件 · 一覧表${source.sheetCount || 0}件${photoRegistration}</span>`;
-  } else {
-    ribbon.hidden = true;
-  }
   const fillFilter = (selector, values, selected) => {
     const select = $(selector);
     select.innerHTML = `<option value="">すべて</option>${values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("")}`;
@@ -1216,94 +1231,12 @@ function renderCollection() {
   $("#activeFilterCount").textContent = activeFilterCount ? `${activeFilterCount}条件を適用中` : "条件なし";
   const grid = $("#collectionGrid");
   grid.classList.toggle("is-table", appState.layout === "table");
-  grid.innerHTML = items.length ? items.map(noteCard).join("") : `<div class="empty-state"><strong>条件に合う紙幣がありません</strong><button type="button" class="button button-light" data-reset-collection>検索・絞り込みを解除</button></div>`;
-}
-
-function renderTrades() {
-  const lots = appState.database.lots;
-  const acquisition = lots.filter((lot) => lot.kind === "banknotes").reduce((sum, lot) => sum + Number(lot.cost || 0), 0);
-  const supplies = lots.filter((lot) => lot.kind === "supply").reduce((sum, lot) => sum + Number(lot.cost || 0), 0);
-  const saleNet = appState.database.trades.filter((trade) => trade.type === "sale").reduce((sum, trade) => sum + trade.amount - trade.fees, 0);
-  const duplicateValue = appState.database.items.reduce((sum, item) => sum + Number(item.estimatedValue || 0) * Number(item.duplicateQty || 0), 0);
-  const metrics = [["紙幣の仕入れ", yen(acquisition)], ["保存用品", yen(supplies)], ["売却入金（手数料控除）", yen(saleNet)], ["ダブり推定額", yen(duplicateValue)]];
-  $("#tradeMetrics").innerHTML = metrics.map(([label, value]) => `<div class="trade-stat"><span>${label}</span><strong>${value}</strong></div>`).join("");
-  $("#lotTableBody").innerHTML = [...lots].sort((a, b) => String(b.date).localeCompare(String(a.date))).map((lot) => `<tr><td>${formatDate(lot.date)}</td><td>${escapeHtml(lot.name)}</td><td>${lot.quantity} ${escapeHtml(lot.unit)}</td><td>${yen(lot.cost)}</td><td>${lot.unitCost ? yen(lot.unitCost) : "—"}</td></tr>`).join("");
-  const sales = appState.database.trades.filter((trade) => trade.type === "sale");
-  $("#saleHistory").innerHTML = sales.length ? `<div class="sale-list">${sales.map((sale) => `<div class="sale-row"><div><strong>${escapeHtml(sale.itemTitle)}</strong><span>${formatDate(sale.date)} · ${sale.quantity}枚${sale.note ? ` · ${escapeHtml(sale.note)}` : ""}</span></div><b>${yen(sale.amount - sale.fees)}</b></div>`).join("")}</div>` : `<div class="empty-mini">売却履歴はまだありません。<br>ダブり枚数を登録すると売却台帳を使えます。</div>`;
-}
-
-function renderStorage() {
-  const items = appState.database.items;
-  const placed = items.filter((item) => item.location?.binder && item.location.binder !== "未配置");
-  const percentage = items.length ? Math.round((placed.length / items.length) * 100) : 0;
-  const gauge = $("#storageGauge");
-  gauge.style.setProperty("--coverage", `${percentage * 3.6}deg`);
-  $("#storageGauge span").textContent = `${percentage}%`;
-  $("#storageCoverageTitle").textContent = `${placed.length} / ${items.length}件の位置を登録済み`;
-  $("#storageCoverageText").textContent = items.length === placed.length ? "すべての収蔵品を現物から探せます。" : `あと${items.length - placed.length}件にバインダー、ページ、ポケットを設定してください。`;
-  const groups = new Map();
-  for (const item of items) {
-    const binder = item.location?.binder || "未配置";
-    if (!groups.has(binder)) groups.set(binder, []);
-    groups.get(binder).push(item);
-  }
-  $("#storageGrid").innerHTML = Array.from(groups.entries()).sort((a, b) => (a[0] === "未配置" ? 1 : b[0] === "未配置" ? -1 : a[0].localeCompare(b[0], "ja"))).map(([binder, entries]) => {
-    const countries = Array.from(new Set(entries.map((item) => item.country)));
-    return `<article class="binder-card"><div class="binder-head"><span class="binder-icon"></span><span class="binder-count">${entries.length}</span></div><h4>${escapeHtml(binder)}</h4><p>${countries.slice(0, 4).map(escapeHtml).join("、")}${countries.length > 4 ? `ほか${countries.length - 4}発行体` : ""}</p><div class="binder-samples">${countries.slice(0, 5).map((country) => `<span title="${escapeHtml(country)}">${escapeHtml(country.slice(0, 1))}</span>`).join("")}</div></article>`;
-  }).join("");
-}
-
-function renderSettings() {
-  const source = appState.database.sourceSnapshot || {};
-  $("#mediaPath").textContent = appState.database.runtime?.mediaDirectory || "BANKNOTE_MEDIA_DIR";
-  $("#sourceNote").textContent = source.note || "初期資料の情報はありません。";
-  $("#notionSource").href = source.notionRoot || "#";
-  $("#sheetSource").href = source.googleSheet || "#";
-}
-
-function renderAll() {
-  if (appState.view === "dashboard") renderDashboard();
-  renderCollection();
-  renderTrades();
-  renderStorage();
-  renderSettings();
-}
-
-function formElement(name) {
-  return $("#noteForm").elements.namedItem(name);
-}
-
-function openNote(item = null) {
-  const form = $("#noteForm");
-  const imagePreview = $("#noteImagePreview");
-  const imageEmpty = $("#noteImageEmpty");
-  form.reset();
-  formElement("collectionQty").value = 1;
-  formElement("duplicateQty").value = 0;
-  formElement("rarityState").value = 1;
-  formElement("rarityAge").value = 1;
-  formElement("rarityCondition").value = 1;
-  formElement("rarityMarket").value = 1;
-  formElement("rarityVolume").value = 1;
-  $("#deleteNoteButton").hidden = !item;
-  $("#noteDialogTitle").textContent = item ? `${item.country} · ${item.title}` : "紙幣を登録";
-  const previews = item ? [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url) : [];
-  imagePreview.hidden = previews.length === 0;
-  imageEmpty.hidden = previews.length > 0;
-  imagePreview.innerHTML = previews.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("");
-  if (item) {
-    const simple = ["id", "type", "region", "country", "currency", "denomination", "year", "series", "title", "catalogNumber", "collectionQty", "duplicateQty", "condition", "stateStatus", "acquisitionDate", "acquisitionCost", "estimatedValue", "marketNote", "story", "motifsFront", "motifsBack", "referenceUrl", "sourceUrl"];
-    for (const name of simple) if (formElement(name)) formElement(name).value = item[name] ?? "";
-    formElement("binder").value = item.location?.binder === "未配置" ? "" : item.location?.binder || "";
-    formElement("page").value = item.location?.page || "";
-    formElement("pocket").value = item.location?.pocket || "";
-    formElement("rarityState").value = item.rarityFactors?.state || 1;
-    formElement("rarityAge").value = item.rarityFactors?.age || 1;
-    formElement("rarityCondition").value = item.rarityFactors?.condition || 1;
-    formElement("rarityMarket").value = item.rarityFactors?.marketEvidence || 1;
-    formElement("rarityVolume").value = item.rarityFactors?.issueVolume || 1;
-  }
-  $("#noteDialog").showModal();
+  $("#moreItems").hidden = appState.limit >= items.length;
+  $("#moreItems").textContent = `次の${Math.min(pageSize, Math.max(0,items.length-appState.limit))}件を表示`;
+  $("#collectionRange").textContent = items.length ? `1–${Math.min(appState.limit,items.length)}件目` : "";
+  $("#downloadMuseumCsv").textContent = `検索結果 ${items.length}件（CSV）`;
+  $("#downloadMuseumJson").textContent = `全収蔵資料 ${total}件（JSON）`;
+  grid.innerHTML = items.length ? items.slice(0, appState.limit).map(noteCard).join("") : `<div class="empty-state"><strong>条件に合う紙幣がありません</strong><button type="button" class="button button-light" data-reset-collection>検索・絞り込みを解除</button></div>`;
 }
 
 function publicNoteCountryMarkup(item) {
@@ -1319,7 +1252,7 @@ function publicNoteCountryMarkup(item) {
   return `<span class="public-note-flag" aria-hidden="true" title="${escapeHtml(caption)}">${atlasFlagMarkup(flagEntry)}</span> ${country}`;
 }
 
-function openPublicNote(item) {
+function openPublicNote(item, { syncUrl = true } = {}) {
   if (!item) return;
   const dialog = $("#publicNoteDialog");
   dialog.dataset.itemId = item.id;
@@ -1328,10 +1261,15 @@ function openPublicNote(item) {
   $("#publicNoteKicker").textContent = item.year || "年代不明";
   const imagePane = $("#publicNoteImages");
   imagePane.hidden = !museumOwns(item);
-  const images = imagePane.hidden ? [] : [["表面", item.images?.front], ["裏面", item.images?.back]].filter(([, url]) => url);
-  const rightsReview = imageRightsReviewIds.has(item.id) ? `<p class="public-note-rights">画像の出典・利用条件は再確認中です。</p>` : "";
-  imagePane.innerHTML = imagePane.hidden ? "" : images.length ? images.map(([label, url]) => `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の${label}" decoding="async"><figcaption>${label}</figcaption></figure>`).join("") + rightsReview : `<p class="public-note-empty">公開画像はありません。</p>`;
+  const sides = ["front","back"].filter(side => museumVisibleImage(item, side));
+  imagePane.innerHTML = sides.length ? sides.map(side => {
+    const label = side === "front" ? "表面" : "裏面";
+    return `<figure><button class="note-zoom" data-note-zoom="${side}" aria-label="${label}を拡大">${museumImage(item, side)}</button><figcaption>${label} · <a href="${escapeHtml(museum.data.imageRecords[item.id][side].source)}" target="_blank" rel="noopener">画像出典</a></figcaption></figure>`;
+  }).join("") : `<p class="public-note-empty">${item.images?.front || imageRightsReviewIds.has(item.id) ? "画像の出典・利用条件を再確認中です。" : "公開画像はありません。"}</p>`;
+  const credits = [...new Set(sides.map(side => museum.data.imageRecords[item.id][side].credit).filter(Boolean))];
+  if (credits.length) imagePane.insertAdjacentHTML("beforeend", `<details id="imageCredits"><summary>画像の帰属・利用条件</summary>${credits.map(text => `<p>${escapeHtml(text)}</p>`).join("")}</details>`);
   const facts = [
+    ["資料番号", item.id],
     ...(item.issueType ? [["発行区分", item.issueType]] : []),
     ["通貨", item.currency],
     ["額面", item.denomination],
@@ -1347,8 +1285,10 @@ function openPublicNote(item) {
   $("#publicNoteMotifs").textContent = motifs || "モチーフはまだ登録されていません。";
   renderMuseumNoteLinks(item);
   renderMuseumGalleryLinks(item);
+  renderNoteResources(item);
   $("#publicNoteClose").textContent = appState.view === "collection" ? "収蔵資料へ戻る" : "閉じる";
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
+  if (syncUrl) writeArchiveRoute();
   $(".public-note-body", dialog).scrollTop = 0;
 }
 
@@ -1414,156 +1354,6 @@ function renderPublicNoteStory(story) {
   }
 }
 
-function openCardNote(item) {
-  if (staticArchive) openPublicNote(item);
-  else openNote(item);
-}
-
-async function uploadAsset(itemId, file, side) {
-  if (!file) return;
-  const params = new URLSearchParams({ filename: file.name, itemId, side });
-  await api(`/api/assets?${params}`, { method: "POST", headers: { "content-type": file.type || "application/octet-stream" }, body: file });
-}
-
-async function saveNote(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const values = Object.fromEntries(new FormData(form).entries());
-  const id = values.id;
-  const payload = {
-    type: values.type,
-    region: values.region || "その他",
-    country: values.country,
-    currency: values.currency,
-    denomination: values.denomination,
-    year: values.year,
-    series: values.series,
-    title: values.title || `${values.denomination} ${values.currency}`,
-    catalogNumber: values.catalogNumber,
-    collectionQty: Number(values.collectionQty) || 0,
-    duplicateQty: Number(values.duplicateQty) || 0,
-    condition: values.condition,
-    stateStatus: values.stateStatus,
-    acquisitionDate: values.acquisitionDate,
-    acquisitionCost: Number(values.acquisitionCost) || 0,
-    estimatedValue: Number(values.estimatedValue) || 0,
-    marketNote: values.marketNote,
-    story: values.story,
-    motifs: `表：${values.motifsFront || "未記録"}／裏：${values.motifsBack || "未記録"}`,
-    motifsFront: values.motifsFront,
-    motifsBack: values.motifsBack,
-    referenceUrl: values.referenceUrl,
-    sourceUrl: values.sourceUrl,
-    location: { binder: values.binder || "未配置", page: values.page, pocket: values.pocket },
-    rarityFactors: { state: Number(values.rarityState), age: Number(values.rarityAge), condition: Number(values.rarityCondition), marketEvidence: Number(values.rarityMarket), issueVolume: Number(values.rarityVolume) }
-  };
-  try {
-    const saved = await api(id ? `/api/items/${encodeURIComponent(id)}` : "/api/items", { method: id ? "PUT" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-    await uploadAsset(saved.id, formElement("frontFile").files[0], "front");
-    await uploadAsset(saved.id, formElement("backFile").files[0], "back");
-    $("#noteDialog").close();
-    await refresh();
-    switchView("collection");
-    showToast(id ? "紙幣情報を更新しました。" : "紙幣を収蔵台帳へ登録しました。");
-  } catch (error) {
-    showToast(error.message, true);
-  }
-}
-
-function openSale() {
-  const duplicates = appState.database.items.filter((item) => item.duplicateQty > 0);
-  if (!duplicates.length) return showToast("先に紙幣の編集画面でダブり枚数を登録してください。", true);
-  $("#saleItemSelect").innerHTML = duplicates.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.country)} ${escapeHtml(item.title)}（${item.duplicateQty}枚）</option>`).join("");
-  $("#saleForm").reset();
-  $("#saleForm").elements.date.value = new Date().toISOString().slice(0, 10);
-  $("#saleForm").elements.quantity.value = 1;
-  $("#saleForm").elements.fees.value = 0;
-  $("#saleDialog").showModal();
-}
-
-async function saveSale(event) {
-  event.preventDefault();
-  const values = Object.fromEntries(new FormData(event.currentTarget).entries());
-  try {
-    await api("/api/trades", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...values, type: "sale" }) });
-    $("#saleDialog").close();
-    await refresh();
-    showToast("売却を記録し、ダブり在庫を減らしました。");
-  } catch (error) {
-    showToast(error.message, true);
-  }
-}
-
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let index = 0; index < text.length; index += 1) {
-    const character = text[index];
-    if (quoted) {
-      if (character === '"' && text[index + 1] === '"') { field += '"'; index += 1; }
-      else if (character === '"') quoted = false;
-      else field += character;
-    } else if (character === '"') quoted = true;
-    else if (character === ",") { row.push(field); field = ""; }
-    else if (character === "\n") { row.push(field.replace(/\r$/, "")); rows.push(row); row = []; field = ""; }
-    else field += character;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
-
-function csvToItems(text) {
-  const rows = parseCsv(text);
-  const headerIndex = rows.findIndex((row) => row.some((cell) => ["発行国", "国", "Country"].includes(cell.trim())));
-  if (headerIndex < 0) throw new Error("見出し行（発行国）が見つかりません。");
-  const headers = rows[headerIndex].map((cell) => cell.trim());
-  const column = (...names) => names.map((name) => headers.indexOf(name)).find((index) => index >= 0) ?? -1;
-  const at = (row, index) => index >= 0 ? String(row[index] || "").trim() : "";
-  const indices = {
-    date: column("入手日", "取得日"), country: column("発行国", "国", "Country"), title: column("通称", "名称"), year: column("製造年", "発行年"), denomination: column("額面"), currency: column("単位", "通貨"), code: column("保有識別番号", "識別番号"), cost: column("仕入値", "取得原価"), story: column("解説", "概要"), reference: column("参考文献", "資料URL")
-  };
-  return rows.slice(headerIndex + 1).map((row, offset) => {
-    const country = at(row, indices.country);
-    if (!country) return null;
-    const currency = at(row, indices.currency);
-    const denomination = at(row, indices.denomination);
-    const code = at(row, indices.code);
-    return {
-      id: code ? `csv-${code}-${offset}` : `csv-${Date.now()}-${offset}`,
-      type: "banknote",
-      country,
-      region: "その他",
-      currency,
-      denomination,
-      year: at(row, indices.year),
-      title: at(row, indices.title) || `${denomination || "額面不明"} ${currency}`,
-      story: at(row, indices.story),
-      acquisitionDate: at(row, indices.date).replaceAll("/", "-"),
-      acquisitionCost: Number(at(row, indices.cost).replace(/[^0-9.-]/g, "")) || 0,
-      catalogNumber: code,
-      referenceUrl: at(row, indices.reference),
-      collectionQty: 1,
-      duplicateQty: 0,
-      condition: "未評価",
-      location: { binder: "未配置", page: "", pocket: "" },
-      tags: ["CSV移行"]
-    };
-  }).filter(Boolean);
-}
-
-async function importFile(file, kind) {
-  if (!file) return;
-  try {
-    const text = await file.text();
-    const payload = kind === "json" ? JSON.parse(text) : { items: csvToItems(text) };
-    const result = await api("/api/import", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-    await refresh();
-    showToast(`${result.counts.items}件の紙幣を統合しました。`);
-  } catch (error) {
-    showToast(`取り込み失敗: ${error.message}`, true);
-  }
-}
-
 function attachEvents() {
   attachMapInteractions();
   document.addEventListener("click", (event) => {
@@ -1574,7 +1364,10 @@ function attachEvents() {
       else zoomMapCameraAt({ x: mapViewport.width / 2, y: mapViewport.height / 2 }, action === "zoom-in" ? 1.4 : 1 / 1.4);
     }
     const viewTarget = event.target.closest("[data-view-target]");
-    if (viewTarget) switchView(viewTarget.dataset.viewTarget);
+    if (viewTarget) {
+      if (viewTarget.matches(".nav-item") && viewTarget.dataset.viewTarget === "exhibits") gallery.exhibitId = "";
+      switchView(viewTarget.dataset.viewTarget);
+    }
     const eraTarget = event.target.closest("[data-atlas-era]");
     if (eraTarget) {
       eraTarget.closest("dialog")?.close();
@@ -1614,9 +1407,10 @@ function attachEvents() {
       if (target) target.scrollBy({ left: Number(scrollTarget.dataset.scrollDirection) * target.clientWidth * .8, behavior: "smooth" });
     }
     const noteTarget = event.target.closest("[data-note-id]");
-    if (noteTarget) openCardNote(appState.database.items.find((item) => item.id === noteTarget.dataset.noteId));
+    if (noteTarget) openPublicNote(appState.database.items.find((item) => item.id === noteTarget.dataset.noteId));
     const close = event.target.closest("[data-close-dialog]");
-    if (close) $(`#${close.dataset.closeDialog}`).close();
+    if (close?.dataset.closeDialog === "publicNoteDialog") closePublicNote();
+    else if (close) $(`#${close.dataset.closeDialog}`).close();
     const atlasPickerTrigger = event.target.closest("[data-open-atlas-picker]");
     if (atlasPickerTrigger) {
       const dialog = $(`#${atlasPickerTrigger.dataset.openAtlasPicker}`);
@@ -1626,7 +1420,7 @@ function attachEvents() {
   });
   document.addEventListener("keydown", (event) => {
     const noteTarget = event.target.closest?.("[data-note-id]");
-    if (noteTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); openCardNote(appState.database.items.find((item) => item.id === noteTarget.dataset.noteId)); }
+    if (noteTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); openPublicNote(appState.database.items.find((item) => item.id === noteTarget.dataset.noteId)); }
     const mapTarget = event.target.closest?.("[data-map-feature-name]");
     if (mapTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); selectAtlasEntry(latestAtlasEntryForFeatureName(mapTarget.dataset.mapFeatureName)); }
     if (event.target.matches?.(".world-map")) {
@@ -1648,13 +1442,13 @@ function attachEvents() {
       syncHorizontalPickers();
     }, 120);
   });
-  $("#addNoteButton").addEventListener("click", () => openNote());
   $("#viewCountryCollection").addEventListener("click", () => {
     const entry = selectedAtlasEntry();
     if (!entry) return;
     const items = atlasCollectionItems(entry);
     if (!items.length) return;
     appState.search = "";
+    appState.limit = pageSize;
     appState.collectionAtlasEntry = entry;
     appState.filters = emptyCollectionFilters();
     $("#globalSearch").value = "";
@@ -1662,7 +1456,7 @@ function attachEvents() {
   });
   $("#clearAtlasScope").addEventListener("click", () => {
     appState.collectionAtlasEntry = null;
-    renderCollection();
+    updateCollection();
     $("#globalSearch").focus();
   });
   $("#clearAtlasSelection").addEventListener("click", () => {
@@ -1670,33 +1464,29 @@ function attachEvents() {
     if (!entry) return;
     selectAtlasRegion(appState.atlasEra, atlasRegion(entry));
   });
-  $("#addSaleButton").addEventListener("click", openSale);
-  $("#noteForm").addEventListener("submit", saveNote);
-  $("#saleForm").addEventListener("submit", saveSale);
-  $("#deleteNoteButton").addEventListener("click", async () => {
-    const id = formElement("id").value;
-    if (!id || !window.confirm("この紙幣を台帳から削除します。自動バックアップには直前の状態が残ります。")) return;
-    try { await api(`/api/items/${encodeURIComponent(id)}`, { method: "DELETE" }); $("#noteDialog").close(); await refresh(); showToast("紙幣を削除しました。"); } catch (error) { showToast(error.message, true); }
+  $("#moreItems").addEventListener("click", () => {
+    const previous = appState.limit;
+    appState.limit += pageSize;
+    updateCollection(false);
+    $("#collectionGrid").children[previous]?.focus();
   });
+  $("#sortCollection").addEventListener("change", e => { appState.sort = e.target.value; updateCollection(); });
   $("#globalSearch").addEventListener("input", (event) => {
-    appState.collectionAtlasEntry = null;
     appState.search = event.target.value;
-    if (appState.search && appState.view !== "collection") switchView("collection");
-    else renderCollection();
+    updateCollection();
   });
-  $("#macroRegionFilter").addEventListener("change", (event) => { appState.filters.macroRegion = event.target.value; appState.filters.region = ""; appState.filters.country = ""; appState.filters.currency = ""; renderCollection(); });
-  $("#regionFilter").addEventListener("change", (event) => { appState.filters.region = event.target.value; appState.filters.country = ""; appState.filters.currency = ""; renderCollection(); });
-  $("#countryFilter").addEventListener("change", (event) => { appState.filters.country = event.target.value; appState.filters.currency = ""; renderCollection(); });
-  $("#currencyFilter").addEventListener("change", (event) => { appState.filters.currency = event.target.value; renderCollection(); });
-  $("#periodFilter").addEventListener("change", (event) => { appState.filters.period = event.target.value; renderCollection(); });
-  $("#stateStatusFilter").addEventListener("change", (event) => { appState.filters.stateStatus = event.target.value; renderCollection(); });
-  $("#typeFilter").addEventListener("change", (event) => { appState.filters.type = event.target.value; renderCollection(); });
+  $("#macroRegionFilter").addEventListener("change", (event) => { appState.filters.macroRegion = event.target.value; appState.filters.region = ""; appState.filters.country = ""; appState.filters.currency = ""; updateCollection(); });
+  $("#regionFilter").addEventListener("change", (event) => { appState.filters.region = event.target.value; appState.filters.country = ""; appState.filters.currency = ""; updateCollection(); });
+  $("#countryFilter").addEventListener("change", (event) => { appState.filters.country = event.target.value; appState.filters.currency = ""; updateCollection(); });
+  $("#currencyFilter").addEventListener("change", (event) => { appState.filters.currency = event.target.value; updateCollection(); });
+  $("#periodFilter").addEventListener("change", (event) => { appState.filters.period = event.target.value; updateCollection(); });
+  $("#stateStatusFilter").addEventListener("change", (event) => { appState.filters.stateStatus = event.target.value; updateCollection(); });
+  $("#typeFilter").addEventListener("change", (event) => { appState.filters.type = event.target.value; updateCollection(); });
   const resetCollection = () => {
     appState.search = "";
-    appState.collectionAtlasEntry = null;
     appState.filters = emptyCollectionFilters();
     $("#globalSearch").value = "";
-    renderCollection();
+    updateCollection();
   };
   $("#clearFilters").addEventListener("click", resetCollection);
   $("#collectionGrid").addEventListener("click", event => {
@@ -1707,43 +1497,26 @@ function attachEvents() {
   const layoutButtons = $$("[data-layout]");
   layoutButtons.forEach(button => button.addEventListener("click", () => {
     appState.layout = button.dataset.layout;
-    for (const option of layoutButtons) {
-      option.classList.toggle("is-active", option === button);
-      option.setAttribute("aria-pressed", String(option === button));
-    }
-    renderCollection();
+    updateCollection(false);
   }));
-  $("#jsonImport").addEventListener("change", (event) => importFile(event.target.files[0], "json"));
-  $("#csvImport").addEventListener("change", (event) => importFile(event.target.files[0], "csv"));
+
 }
 
 async function init() {
+  $("#publicNoteDialog").addEventListener("cancel", event => { event.preventDefault(); closePublicNote(); });
   if (mobileAtlasLayout.matches) placeAtlasMap();
-  mobileAtlasLayout.addEventListener("change", placeAtlasMap);
+  mobileAtlasLayout.addEventListener("change", () => { placeAtlasMap(); if (appState.database && appState.view === "dashboard") renderDashboard(); });
   attachEvents();
   attachMuseumEvents();
   attachMuseumGalleryEvents();
   try {
     await refresh();
-    const params = new URLSearchParams(location.search);
-    const hasAtlas = atlasParamKeys.some(key => params.has(key));
-    let initialView = "dashboard";
-    if (!hasAtlas) {
-      if (params.get("view") === "exhibits") {
-        initialView = "exhibits";
-        gallery.exhibitId = params.get("exhibit") || "";
-      } else if (params.get("view") === "collection" || ["note", "history", "world"].some(key => params.has(key))) {
-        initialView = "collection";
-      }
-    }
-    switchView(initialView, { syncUrl: false });
-    const museumReady = initMuseum();
-    if (params.has("history") || params.has("world") || params.has("note")) await museumReady;
-    if (params.has("note")) openPublicNote(appState.database.items.find(item => item.id === params.get("note")));
+    await initMuseum();
+    restoreArchiveRoute();
     $("#loadingState").hidden = true;
     $("#appViews").hidden = false;
     $("#statusDot").classList.add("is-online");
-    $("#statusText").textContent = staticArchive ? "公開スナップショット" : "NAS台帳に接続";
+    $("#statusText").textContent = "公開スナップショット";
   } catch (error) {
     $("#loadingState").innerHTML = `<div class="loading-seal">!</div><p>${escapeHtml(error.message)}</p>`;
     $("#statusDot").classList.add("is-offline");

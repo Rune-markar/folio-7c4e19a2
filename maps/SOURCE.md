@@ -47,3 +47,10 @@ The Chinese currency periods using that extract show China's outer boundary
 as a solid line and the Manchukuo approximation as a separate dashed line.
 Neither outline is filled. The Manchukuo entry highlights the approximation
 when it is itself selected.
+
+The atlas normally reads the matching file under `display/`. It stores the same
+coordinates as integer deltas in encoded-polyline format (six decimal places),
+compressed with gzip. All feature properties, rings and polygon parts survive
+the round trip. Regenerate these files with `node scripts/pack-atlas.mjs`; the
+generator compares each decoded feature collection with the original. The
+original GeoJSON is also the fallback for browsers without gzip stream support.

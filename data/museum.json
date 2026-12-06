@@ -208,6 +208,22 @@
     "de-100000-note": [
       "Numista「10万マルク券（P#83）」",
       "https://en.numista.com/205189"
+    ],
+    "boe-withdrawn": [
+      "イングランド銀行「回収された紙幣」£1 Series D",
+      "https://www.bankofengland.co.uk/banknotes/withdrawn-banknotes"
+    ],
+    "newton-mint": [
+      "王立造幣局博物館「アイザック・ニュートン」",
+      "https://www.royalmintmuseum.org.uk/journal/people/isaac-newton"
+    ],
+    "ecb-cash-2002": [
+      "欧州中央銀行「ユーロ現金の導入」",
+      "https://www.ecb.europa.eu/euro/changeover/2002/html/index.en.html"
+    ],
+    "ecb-atm-2002": [
+      "欧州中央銀行 2002年1月2日の現金切替報告",
+      "https://www.ecb.europa.eu/press/pr/date/2002/html/pr020102.de.html"
     ]
   },
   "countries": {
@@ -1684,6 +1700,34 @@
       "sourceIds": [
         "boj-f"
       ]
+    },
+    {
+      "name": "ドイツ連邦共和国",
+      "year": 2002,
+      "regimeId": "de-unified",
+      "sourceIds": [
+        "ecb-cash-2002",
+        "ecb-atm-2002"
+      ],
+      "referencePeriod": {
+        "id": "euro-first-five",
+        "month": "2002-01",
+        "text": "2002年1月1日、ドイツマルクからユーロ現金への切替が始まりました。欧州中央銀行の翌日の報告によると、同国では初日の終わりまでにATMのすべてがユーロ紙幣を供給しました。"
+      }
+    },
+    {
+      "name": "オーストリア共和国",
+      "year": 2002,
+      "regimeId": "at-second",
+      "sourceIds": [
+        "ecb-cash-2002",
+        "ecb-atm-2002"
+      ],
+      "referencePeriod": {
+        "id": "euro-first-five",
+        "month": "2002-01",
+        "text": "2002年1月1日、シリングからユーロ現金への切替が始まりました。欧州中央銀行の翌日の報告によると、同国では初日の終わりまでにATMのすべてがユーロ紙幣を供給しました。"
+      }
     }
   ],
   "datedNotes": [
@@ -1952,6 +1996,22 @@
         "npb-notes",
         "portrait-selection"
       ]
+    },
+    "isaac-newton": {
+      "name": "アイザック・ニュートン",
+      "years": "1642–1727（生年は当時の英国暦）",
+      "country": "イギリス",
+      "role": "自然哲学者、王立造幣局長官",
+      "life": "1696年に王立造幣局監事、1699年に長官となりました。",
+      "achievements": "銀貨改鋳に携わり、貨幣の重量と品位の精度を重視しました。",
+      "selection": "シリーズDの1ポンド券は裏面にニュートンを描いています。肖像の採用理由は未確認です。",
+      "noteIds": [
+        "gb-boe-1-1981"
+      ],
+      "sourceIds": [
+        "newton-mint",
+        "boe-withdrawn"
+      ]
     }
   },
   "places": {
@@ -1968,6 +2028,20 @@
       "sourceIds": [
         "tokyo-station",
         "npb-notes"
+      ]
+    },
+    "krasnoyarsk-dam": {
+      "name": "クラスノヤルスク水力発電所のダム",
+      "kind": "水力発電施設",
+      "location": "ロシア・エニセイ川流域",
+      "status": "券面掲載を確認",
+      "description": "1997年様式10ルーブル券は表面に橋と礼拝堂、裏面にダムを描きます。同じ券の両面に描かれた地域の建造物を比較できます。",
+      "mapQuery": "Krasnoyarsk Hydroelectric Power Station Russia",
+      "noteIds": [
+        "ru-10-1997"
+      ],
+      "sourceIds": [
+        "cbr-10-1997"
       ]
     }
   },
@@ -2029,6 +2103,26 @@
       "security": "繊維と縦方向のセキュリティスレッド",
       "sourceIds": [
         "cbr-10-1997"
+      ]
+    },
+    "gb-boe-1-1981": {
+      "issuer": "イングランド銀行",
+      "widthMm": 135,
+      "heightMm": 67,
+      "designer": "ハリー・エクルストン",
+      "serial": "記番号は1か所",
+      "sourceIds": [
+        "boe-withdrawn"
+      ]
+    },
+    "by-100-1992": {
+      "issuer": "ベラルーシ共和国国立銀行",
+      "widthMm": 105,
+      "heightMm": 54,
+      "material": "紙",
+      "watermark": "連なったS字",
+      "sourceIds": [
+        "belarus-bison"
       ]
     }
   },
@@ -2374,6 +2468,2290 @@
       "sourceIds": [
         "belarus-bison"
       ]
+    }
+  },
+  "imageRecords": {
+    "ve-2-2018": {
+      "front": {
+        "file": "media/ve-2-2018-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ve-2-2018-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ve-5-2018": {
+      "front": {
+        "file": "media/ve-5-2018-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ve-5-2018-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ve-20-2014": {
+      "front": {
+        "file": "media/ve-20-2014-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ve-20-2014-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ve-2000-2016": {
+      "front": {
+        "file": "media/ve-2000-2016-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ve-2000-2016-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ar-1-1985": {
+      "front": {
+        "file": "media/ar-1-1985-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ar-1-1985-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ar-5-1985": {
+      "front": {
+        "file": "media/ar-5-1985-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ar-5-1985-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ar-10-1985": {
+      "front": {
+        "file": "media/ar-10-1985-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ar-10-1985-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ar-5-1974": {
+      "front": {
+        "file": "media/ar-5-1974-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207836",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#294、DECRETO-LEY表記型、表裏意匠を照合し、誤っていた旧画像を交換。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/ar-5-1974-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207836",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#294、DECRETO-LEY表記型、表裏意匠を照合し、誤っていた旧画像を交換。非営利公開に限定する。"
+      }
+    },
+    "ar-10-1992": {
+      "front": {
+        "file": "media/ar-10-1992-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ar-10-1992-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "cl-1000-1994": {
+      "front": {
+        "file": "media/cl-1000-1994-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/cl-1000-1994-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "pe-500-1987": {
+      "front": {
+        "file": "media/pe-500-1987-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/pe-500-1987-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "br-5-1964": {
+      "front": {
+        "file": "media/br-5-1964-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/202089"
+      },
+      "back": {
+        "file": "media/br-5-1964-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/202089"
+      }
+    },
+    "de-50-1906": {
+      "front": {
+        "file": "media/de-50-1906-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-50-1906-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-10000-1922": {
+      "front": {
+        "file": "media/de-10000-1922-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-10000-1922-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-100000-1923": {
+      "front": {
+        "file": "media/de-100000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-100000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-2000000-1923": {
+      "front": {
+        "file": "media/de-2000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-2000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-10000000-1923": {
+      "front": {
+        "file": "media/de-10000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-10000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-100000000-1923": {
+      "front": {
+        "file": "media/de-100000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-100000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-500000000-1923": {
+      "front": {
+        "file": "media/de-500000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-500000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-1000000000-1923": {
+      "front": {
+        "file": "media/de-1000000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-1000000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-1-1940": {
+      "front": {
+        "file": "media/de-1-1940-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-1-1940-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "at-1000-1922": {
+      "front": {
+        "file": "media/at-1000-1922-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/at-1000-1922-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "at-50-1986": {
+      "front": {
+        "file": "media/at-50-1986-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/at-50-1986-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-tr-100-1983": {
+      "front": {
+        "file": "media/sheet-tr-100-1983-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-tr-100-1983-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-tr-500": {
+      "front": {
+        "file": "media/sheet-tr-500-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-tr-500-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-hu-1946": {
+      "front": {
+        "file": "media/sheet-hu-1946-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-hu-1946-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-fi-10-1986": {
+      "front": {
+        "file": "media/sheet-fi-10-1986-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-fi-10-1986-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-fr-10-1966": {
+      "front": {
+        "file": "media/sheet-fr-10-1966-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-fr-10-1966-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-fr-5-1965": {
+      "front": {
+        "file": "media/sheet-fr-5-1965-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-fr-5-1965-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-yu-1993": {
+      "front": {
+        "file": "media/sheet-yu-1993-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-yu-1993-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-fr-5-1966": {
+      "front": {
+        "file": "media/sheet-fr-5-1966-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-fr-5-1966-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-fr-5-1943": {
+      "front": {
+        "file": "media/sheet-fr-5-1943-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-fr-5-1943-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-saar-5-1947": {
+      "front": {
+        "file": "media/sheet-saar-5-1947-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-saar-5-1947-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "pe-10-1985": {
+      "front": {
+        "file": "media/pe-10-1985-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/pe-10-1985-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "pe-50-1986": {
+      "front": {
+        "file": "media/pe-50-1986-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/pe-50-1986-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "ar-10-1983-peso-argentino": {
+      "front": {
+        "file": "media/ar-10-1983-peso-argentino-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/ar-10-1983-peso-argentino-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "hu-10000b-1946": {
+      "front": {
+        "file": "media/hu-10000b-1946-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/hu-10000b-1946-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-2-1914": {
+      "front": {
+        "file": "media/de-2-1914-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-2-1914-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-50-1920": {
+      "front": {
+        "file": "media/de-50-1920-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-50-1920-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-1000-1922": {
+      "front": {
+        "file": "media/de-1000-1922-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-1000-1922-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-20000-1923": {
+      "front": {
+        "file": "media/de-20000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-20000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-20000000-1923": {
+      "front": {
+        "file": "media/de-20000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-20000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "de-50000000-1923": {
+      "front": {
+        "file": "media/de-50000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/de-50000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-dk-20-1972": {
+      "front": {
+        "file": "media/sheet-dk-20-1972-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-dk-20-1972-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "sheet-dk-10-1936": {
+      "front": {
+        "file": "media/sheet-dk-10-1936-front.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      },
+      "back": {
+        "file": "media/sheet-dk-10-1936-back.jpg",
+        "display": false,
+        "print": false,
+        "source": ""
+      }
+    },
+    "br-10-1974": {
+      "front": {
+        "file": "media/br-10-1974-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/205668"
+      },
+      "back": {
+        "file": "media/br-10-1974-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/205668"
+      }
+    },
+    "br-100-1989": {
+      "front": {
+        "file": "media/br-100-1989-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=Cec%C3%ADliaMeirelesCr100_00"
+      },
+      "back": {
+        "file": "media/br-100-1989-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=Cec%C3%ADliaMeirelesCr100_00"
+      }
+    },
+    "ke-50-2010": {
+      "front": {
+        "file": "media/ke-50-2010-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/201705",
+        "credit": "ページ上に CC BY-NC / CC BY-NC-SA 表示。P#47e、券面日付2010-07-16、肖像・裏面意匠を照合。非営利公開と表示条件を維持する。"
+      },
+      "back": {
+        "file": "media/ke-50-2010-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/201705",
+        "credit": "ページ上に CC BY-NC / CC BY-NC-SA 表示。P#47e、券面日付2010-07-16、肖像・裏面意匠を照合。非営利公開と表示条件を維持する。"
+      }
+    },
+    "ar-5000-1977": {
+      "front": {
+        "file": "media/ar-5000-1977-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203700",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#305、1977–1983年、LEY表記なし型、表裏意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/ar-5000-1977-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203700",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#305、1977–1983年、LEY表記なし型、表裏意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "de-5000000-1923": {
+      "front": {
+        "file": "media/de-5000000-1923-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/GER/GER0095.htm"
+      },
+      "back": {
+        "file": "media/de-5000000-1923-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/GER/GER0095.htm"
+      }
+    },
+    "de-buer-1000000000-1923": {
+      "front": {
+        "file": "media/de-buer-1000000000-1923-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/228988",
+        "credit": "DeNG 7/8#659e・N#228988、1923-10-16付と照合。ページ上の画像表示は CC BY-SA。表示条件と継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/de-buer-1000000000-1923-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/228988",
+        "credit": "DeNG 7/8#659e・N#228988、1923-10-16付と照合。ページ上の画像表示は CC BY-SA。表示条件と継承条件を維持する。"
+      }
+    },
+    "at-50-1919": {
+      "front": {
+        "file": "media/at-50-1919-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/AUT/AUT0054.htm"
+      },
+      "back": {
+        "file": "media/at-50-1919-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/AUT/AUT0054.htm"
+      }
+    },
+    "by-50-2000": {
+      "front": {
+        "file": "media/by-50-2000-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/BLR/BLR0025.htm"
+      },
+      "back": {
+        "file": "media/by-50-2000-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/BLR/BLR0025.htm"
+      }
+    },
+    "by-100-2000": {
+      "front": {
+        "file": "media/by-100-2000-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/BLR/BLR0026.htm"
+      },
+      "back": {
+        "file": "media/by-100-2000-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/BLR/BLR0026.htm"
+      }
+    },
+    "by-500-2000": {
+      "front": {
+        "file": "media/by-500-2000-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/BLR/BLR0027.htm"
+      },
+      "back": {
+        "file": "media/by-500-2000-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/BLR/BLR0027.htm"
+      }
+    },
+    "yu-10-1981": {
+      "front": {
+        "file": "media/yu-10-1981-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0087.htm"
+      },
+      "back": {
+        "file": "media/yu-10-1981-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0087.htm"
+      }
+    },
+    "yu-20-1981": {
+      "front": {
+        "file": "media/yu-20-1981-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0088.htm"
+      },
+      "back": {
+        "file": "media/yu-20-1981-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0088.htm"
+      }
+    },
+    "yu-50-1981": {
+      "front": {
+        "file": "media/yu-50-1981-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0089.htm"
+      },
+      "back": {
+        "file": "media/yu-50-1981-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0089.htm"
+      }
+    },
+    "mn-10-1981": {
+      "front": {
+        "file": "media/mn-10-1981-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0045.htm"
+      },
+      "back": {
+        "file": "media/mn-10-1981-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0045.htm"
+      }
+    },
+    "mn-20-1981": {
+      "front": {
+        "file": "media/mn-20-1981-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0046.htm"
+      },
+      "back": {
+        "file": "media/mn-20-1981-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0046.htm"
+      }
+    },
+    "mn-50-1981": {
+      "front": {
+        "file": "media/mn-50-1981-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0047.htm"
+      },
+      "back": {
+        "file": "media/mn-50-1981-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0047.htm"
+      }
+    },
+    "bg-25-1951": {
+      "front": {
+        "file": "media/bg-25-1951-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203383",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#84、1951年25レヴァ券の額面・年・意匠を照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/bg-25-1951-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203383",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#84、1951年25レヴァ券の額面・年・意匠を照合。非営利公開に限定する。"
+      }
+    },
+    "bg-200-1951": {
+      "front": {
+        "file": "media/bg-200-1951-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203410",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#87、1951年200レヴァ券の額面・年・意匠を照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/bg-200-1951-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203410",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#87、1951年200レヴァ券の額面・年・意匠を照合。非営利公開に限定する。"
+      }
+    },
+    "ro-500-1991": {
+      "front": {
+        "file": "media/ro-500-1991-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/205411",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#98b、1991年4月版とコンスタンティン・ブランクーシ肖像を照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/ro-500-1991-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/205411",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#98b、1991年4月版とコンスタンティン・ブランクーシ肖像を照合。非営利公開に限定する。"
+      }
+    },
+    "ro-1-2005": {
+      "front": {
+        "file": "media/ro-1-2005-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/201653",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#117、2005年ポリマー券の額面・意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/ro-1-2005-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/201653",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#117、2005年ポリマー券の額面・意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "pl-50-1988": {
+      "front": {
+        "file": "media/pl-50-1988-front.jpg",
+        "display": true,
+        "print": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Polish_50_Zlotych,_1988(obverse).webp",
+        "credit": "NumistaでP#142cと1988年型を照合し、Commonsの1988年券画像を使用。画像は表裏ともCC0 1.0。"
+      },
+      "back": {
+        "file": "media/pl-50-1988-back.jpg",
+        "display": true,
+        "print": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Polish_50_Zlotych,_1988(reverse).webp",
+        "credit": "NumistaでP#142cと1988年型を照合し、Commonsの1988年券画像を使用。画像は表裏ともCC0 1.0。"
+      }
+    },
+    "by-1000-2000": {
+      "front": {
+        "file": "media/by-1000-2000-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/205190",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#28、2000年1000ルーブル券の額面・意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/by-1000-2000-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/205190",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#28、2000年1000ルーブル券の額面・意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "ua-1-1992": {
+      "front": {
+        "file": "media/ua-1-1992-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202869",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#103、1992年初期シリーズの1フリヴニャ券を照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/ua-1-1992-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202869",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#103、1992年初期シリーズの1フリヴニャ券を照合。非営利公開に限定する。"
+      }
+    },
+    "ua-2-1992": {
+      "front": {
+        "file": "media/ua-2-1992-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202867",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#104、1992年初期シリーズの2フリヴニ券を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/ua-2-1992-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202867",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#104、1992年初期シリーズの2フリヴニ券を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "ph-1-1943": {
+      "front": {
+        "file": "media/ph-1-1943-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/201639",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#109、日本軍政下フィリピン1ペソ券の発行体・額面・意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/ph-1-1943-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/201639",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#109、日本軍政下フィリピン1ペソ券の発行体・額面・意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "ph-5-1943": {
+      "front": {
+        "file": "media/ph-5-1943-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203952",
+        "credit": "ページ上の画像表示は CC BY 4.0。P#110、日本軍政下フィリピン5ペソ券の発行体・額面・意匠を照合。表示条件を維持する。"
+      },
+      "back": {
+        "file": "media/ph-5-1943-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203952",
+        "credit": "ページ上の画像表示は CC BY 4.0。P#110、日本軍政下フィリピン5ペソ券の発行体・額面・意匠を照合。表示条件を維持する。"
+      }
+    },
+    "ph-10-1943": {
+      "front": {
+        "file": "media/ph-10-1943-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/206401",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#111、日本軍政下フィリピン10ペソ券を照合。写真上の同型2点を所蔵数2として登録。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/ph-10-1943-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/206401",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#111、日本軍政下フィリピン10ペソ券を照合。写真上の同型2点を所蔵数2として登録。非営利公開に限定する。"
+      }
+    },
+    "ph-100-1944": {
+      "front": {
+        "file": "media/ph-100-1944-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203954",
+        "credit": "1944年、日本軍政下フィリピン100ペソ、P#112、リサール記念碑と褐色・緑色の額面彩紋を照合。Smithsonian National Numismatic Collection所蔵画像を表裏に分割・縮小。原券はPD-Japan、デジタル画像はVRT確認済みで、同館へのクレジットを要する。"
+      },
+      "back": {
+        "file": "media/ph-100-1944-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203954",
+        "credit": "1944年、日本軍政下フィリピン100ペソ、P#112、リサール記念碑と褐色・緑色の額面彩紋を照合。Smithsonian National Numismatic Collection所蔵画像を表裏に分割・縮小。原券はPD-Japan、デジタル画像はVRT確認済みで、同館へのクレジットを要する。"
+      }
+    },
+    "mm-1-1942": {
+      "front": {
+        "file": "media/mm-1-1942-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207646",
+        "credit": "1942年、日本軍政下ビルマ1ルピー、P#14。パンノキ、アーナンダ寺院、BDブロックを照合したが、紙色・透かし・ブロック間隔を写真から測れないためa2／bの細分類は保留。Smithsonian National Numismatic Collection所蔵画像を表裏に分割・縮小。原券はPD-Japan、デジタル画像はCC BY-SA 4.0（同館クレジット）。"
+      },
+      "back": {
+        "file": "media/mm-1-1942-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207646",
+        "credit": "1942年、日本軍政下ビルマ1ルピー、P#14。パンノキ、アーナンダ寺院、BDブロックを照合したが、紙色・透かし・ブロック間隔を写真から測れないためa2／bの細分類は保留。Smithsonian National Numismatic Collection所蔵画像を表裏に分割・縮小。原券はPD-Japan、デジタル画像はCC BY-SA 4.0（同館クレジット）。"
+      }
+    },
+    "mm-10-occupation": {
+      "front": {
+        "file": "media/mm-10-occupation-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203976",
+        "credit": "Numista画像は CC BY-NC 4.0。P#16、日本軍政下ビルマ10ルピー券の額面・発行背景を一次資料と併せて照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/mm-10-occupation-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203976",
+        "credit": "Numista画像は CC BY-NC 4.0。P#16、日本軍政下ビルマ10ルピー券の額面・発行背景を一次資料と併せて照合。非営利公開に限定する。"
+      }
+    },
+    "mm-100-1944": {
+      "front": {
+        "file": "media/mm-100-1944-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207647",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#17、日本軍政下ビルマ100ルピー券の額面・意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mm-100-1944-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207647",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#17、日本軍政下ビルマ100ルピー券の額面・意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "my-1-occupation": {
+      "front": {
+        "file": "media/my-1-occupation-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204451",
+        "credit": "Numista画像は CC BY-NC 4.0。P#M5、日本軍政下マラヤ1ドル券の額面・発行背景を公的収蔵資料と併せて照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/my-1-occupation-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204451",
+        "credit": "Numista画像は CC BY-NC 4.0。P#M5、日本軍政下マラヤ1ドル券の額面・発行背景を公的収蔵資料と併せて照合。非営利公開に限定する。"
+      }
+    },
+    "my-5-occupation": {
+      "front": {
+        "file": "media/my-5-occupation-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/204452"
+      },
+      "back": {
+        "file": "media/my-5-occupation-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/204452"
+      }
+    },
+    "my-10-occupation": {
+      "front": {
+        "file": "media/my-10-occupation-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203104",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#M7、日本軍政下マラヤ10ドル券の額面・意匠を照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/my-10-occupation-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203104",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#M7、日本軍政下マラヤ10ドル券の額面・意匠を照合。非営利公開に限定する。"
+      }
+    },
+    "jp-1-1885": {
+      "front": {
+        "file": "media/jp-1-1885-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/437172"
+      },
+      "back": {
+        "file": "media/jp-1-1885-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/437172"
+      }
+    },
+    "jp-1-1943": {
+      "front": {
+        "file": "media/jp-1-1943-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/210318",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#49、1943年い号券1円の年・意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/jp-1-1943-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/210318",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#49、1943年い号券1円の年・意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "jp-5sen-1944": {
+      "front": {
+        "file": "media/jp-5sen-1944-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/205534"
+      },
+      "back": {
+        "file": "media/jp-5sen-1944-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/205534"
+      }
+    },
+    "jp-10sen-1944": {
+      "front": {
+        "file": "media/jp-10sen-1944-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/208598"
+      },
+      "back": {
+        "file": "media/jp-10sen-1944-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/208598"
+      }
+    },
+    "jp-50sen-1938": {
+      "front": {
+        "file": "media/jp-50sen-1938-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/210259"
+      },
+      "back": {
+        "file": "media/jp-50sen-1938-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/210259"
+      }
+    },
+    "jp-50sen-1945": {
+      "front": {
+        "file": "media/jp-50sen-1945-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/210311",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#60、昭和20年銘50銭券（1946年発行）の年・意匠を照合。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/jp-50sen-1945-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/210311",
+        "credit": "ページ上の画像表示は CC BY-NC 4.0。P#60、昭和20年銘50銭券（1946年発行）の年・意匠を照合。非営利公開に限定する。"
+      }
+    },
+    "jp-50sen-1943": {
+      "front": {
+        "file": "media/jp-50sen-1943-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/208853",
+        "credit": "昭和18年銘、組番号91～849、P#59b、靖国神社・金鵄と高千穂峰の表裏を照合。Numista実例画像はCC BY-NC-SA表示。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/jp-50sen-1943-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/208853",
+        "credit": "昭和18年銘、組番号91～849、P#59b、靖国神社・金鵄と高千穂峰の表裏を照合。Numista実例画像はCC BY-NC-SA表示。非営利・継承条件を維持する。"
+      }
+    },
+    "jp-50sen-1944": {
+      "front": {
+        "file": "media/jp-50sen-1944-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/208853"
+      },
+      "back": {
+        "file": "media/jp-50sen-1944-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/208853"
+      }
+    },
+    "jp-50sen-1948": {
+      "front": {
+        "file": "media/jp-50sen-1948-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207290",
+        "credit": "1948年B号政府紙幣、P#61a、板垣退助と国会議事堂の表裏を照合。Numistaの採用画像はCC BY-NC 4.0表示。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/jp-50sen-1948-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/207290",
+        "credit": "1948年B号政府紙幣、P#61a、板垣退助と国会議事堂の表裏を照合。Numistaの採用画像はCC BY-NC 4.0表示。非営利公開に限定する。"
+      }
+    },
+    "cn-50sen-1937": {
+      "front": {
+        "file": "media/cn-50sen-1937-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/456973",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#M2、中華民国臨時政府地域向け50銭券の鶏・龍意匠を照合。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/cn-50sen-1937-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/456973",
+        "credit": "ページ上の画像表示は CC BY-NC-SA 4.0。P#M2、中華民国臨時政府地域向け50銭券の鶏・龍意匠を照合。非営利・継承条件を維持する。"
+      }
+    },
+    "cn-50sen-1939": {
+      "front": {
+        "file": "media/cn-50sen-1939-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/214740"
+      },
+      "back": {
+        "file": "media/cn-50sen-1939-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/214740"
+      }
+    },
+    "hk-5-1975": {
+      "front": {
+        "file": "media/hk-5-1975-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/211309"
+      },
+      "back": {
+        "file": "media/hk-5-1975-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/211309"
+      }
+    },
+    "hk-10-1992": {
+      "front": {
+        "file": "media/hk-10-1992-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203841",
+        "credit": "1992-01-01付、P#191c、香港紋章とHSBC本店・獅子像の表裏を照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/hk-10-1992-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203841",
+        "credit": "1992-01-01付、P#191c、香港紋章とHSBC本店・獅子像の表裏を照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "mn-010-1993": {
+      "front": {
+        "file": "media/mn-010-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202906",
+        "credit": "1993年、P#49、弓術を描く10ムング券の表裏を照合。ページ上の画像表示はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mn-010-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202906",
+        "credit": "1993年、P#49、弓術を描く10ムング券の表裏を照合。ページ上の画像表示はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "mn-020-1993": {
+      "front": {
+        "file": "media/mn-020-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203098",
+        "credit": "1993年、P#50、モンゴル相撲を描く20ムング券の表裏を照合。ページ上の画像表示はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mn-020-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203098",
+        "credit": "1993年、P#50、モンゴル相撲を描く20ムング券の表裏を照合。ページ上の画像表示はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "mn-1-1993": {
+      "front": {
+        "file": "media/mn-1-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203101",
+        "credit": "1993年、P#52、獅子とソヨンボの表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mn-1-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203101",
+        "credit": "1993年、P#52、獅子とソヨンボの表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "mn-5-1993": {
+      "front": {
+        "file": "media/mn-5-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203102",
+        "credit": "1993年、P#53、スフバートルと馬群の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mn-5-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203102",
+        "credit": "1993年、P#53、スフバートルと馬群の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "mn-10-1993": {
+      "front": {
+        "file": "media/mn-10-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203103",
+        "credit": "1993年、P#54、スフバートルと馬群の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mn-10-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203103",
+        "credit": "1993年、P#54、スフバートルと馬群の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "mn-20-1993": {
+      "front": {
+        "file": "media/mn-20-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203105",
+        "credit": "1993年、P#55、スフバートルと馬群の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/mn-20-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203105",
+        "credit": "1993年、P#55、スフバートルと馬群の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "by-100-1992": {
+      "front": {
+        "file": "media/by-100-1992-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203049",
+        "credit": "1992年、P#8、ヨーロッパバイソンとパホニアの表裏を照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/by-100-1992-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203049",
+        "credit": "1992年、P#8、ヨーロッパバイソンとパホニアの表裏を照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "kp-50-2018-commemorative": {
+      "front": {
+        "file": "media/kp-50-2018-commemorative-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/225250"
+      },
+      "back": {
+        "file": "media/kp-50-2018-commemorative-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/225250"
+      }
+    },
+    "kp-200-2018-commemorative": {
+      "front": {
+        "file": "media/kp-200-2018-commemorative-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/220519",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣、基券P#62と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/kp-200-2018-commemorative-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/220519",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣、基券P#62と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "kp-500-2018-commemorative": {
+      "front": {
+        "file": "media/kp-500-2018-commemorative-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204566",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS22、基券P#63と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/kp-500-2018-commemorative-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204566",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS22、基券P#63と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "kp-1000-2018-commemorative": {
+      "front": {
+        "file": "media/kp-1000-2018-commemorative-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204571",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS21、基券P#64と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/kp-1000-2018-commemorative-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204571",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS21、基券P#64と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "kp-2000-2018-commemorative": {
+      "front": {
+        "file": "media/kp-2000-2018-commemorative-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204589",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS24、基券P#65と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/kp-2000-2018-commemorative-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204589",
+        "credit": "建国70周年（1948–2018）の記念加刷を持つ流通記念紙幣P#CS24、基券P#65と照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "kp-5000-2019-china-relations": {
+      "front": {
+        "file": "media/kp-5000-2019-china-relations-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/225251"
+      },
+      "back": {
+        "file": "media/kp-5000-2019-china-relations-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/225251"
+      }
+    },
+    "cn-10-1936": {
+      "front": {
+        "file": "media/cn-10-1936-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/211540",
+        "credit": "民国25年（1936年）、P#214、トーマス・デ・ラ・ルー印刷、孫文と孔林の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/cn-10-1936-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/211540",
+        "credit": "民国25年（1936年）、P#214、トーマス・デ・ラ・ルー印刷、孫文と孔林の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。"
+      }
+    },
+    "cn-10-military-1938": {
+      "front": {
+        "file": "media/cn-10-military-1938-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203957",
+        "credit": "1938年、P#M27a、日本P#40への加刷、和気清麻呂と護王神社の表裏を照合。追加手押印のない発行券。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      },
+      "back": {
+        "file": "media/cn-10-military-1938-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203957",
+        "credit": "1938年、P#M27a、日本P#40への加刷、和気清麻呂と護王神社の表裏を照合。追加手押印のない発行券。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。"
+      }
+    },
+    "cn-frbc-1fen-1938": {
+      "front": {
+        "file": "media/cn-frbc-1fen-1938-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/214295",
+        "credit": "民国27年（1938年）、中国聯合準備銀行1分、P#J46a、十七孔橋と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/cn-frbc-1fen-1938-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/214295",
+        "credit": "民国27年（1938年）、中国聯合準備銀行1分、P#J46a、十七孔橋と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
+      }
+    },
+    "cn-frbc-5fen-1938": {
+      "front": {
+        "file": "media/cn-frbc-5fen-1938-front.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/224631"
+      },
+      "back": {
+        "file": "media/cn-frbc-5fen-1938-back.jpg",
+        "display": false,
+        "print": false,
+        "source": "https://en.numista.com/224631"
+      }
+    },
+    "cn-frbc-10fen-1938": {
+      "front": {
+        "file": "media/cn-frbc-10fen-1938-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/224638",
+        "credit": "民国27年（1938年）、中国聯合準備銀行1角、P#J48a、維新政府章・頤和園と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/cn-frbc-10fen-1938-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/224638",
+        "credit": "民国27年（1938年）、中国聯合準備銀行1角、P#J48a、維新政府章・頤和園と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
+      }
+    },
+    "manchukuo-50fen-1941": {
+      "front": {
+        "file": "media/manchukuo-50fen-1941-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/245455",
+        "credit": "1941年無年号、満洲中央銀行50分、P#J141。緑色の乾隆帝像・双龍と青色の建築景観を照合し、褐色主体のP#J129とは区別した。Numista画像はCC BY-NC-SA。非営利・継承条件を維持する。"
+      },
+      "back": {
+        "file": "media/manchukuo-50fen-1941-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/245455",
+        "credit": "1941年無年号、満洲中央銀行50分、P#J141。緑色の乾隆帝像・双龍と青色の建築景観を照合し、褐色主体のP#J129とは区別した。Numista画像はCC BY-NC-SA。非営利・継承条件を維持する。"
+      }
+    },
+    "jp-10000-2024": {
+      "front": {
+        "file": "media/jp-10000-2024-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_F_10000_yen_front.jpg",
+        "credit": "RegoParkRen。CC BY 4.0。2024年F号券。渋沢栄一と東京駅丸の内駅舎。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/jp-10000-2024-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_F_10000_yen_back.jpg",
+        "credit": "RegoParkRen。CC BY 4.0。2024年F号券。渋沢栄一と東京駅丸の内駅舎。表示用に縮小・JPEG化。"
+      }
+    },
+    "jp-5000-2024": {
+      "front": {
+        "file": "media/jp-5000-2024-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_F_5K_Yen_Bank_of_Japan_note_-_obverse.jpg",
+        "credit": "Heavy Frisker。CC BY-SA 4.0。2024年F号券。津田梅子と藤の花。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/jp-5000-2024-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_F_5K_Yen_Bank_of_Japan_note_-_reverse.jpg",
+        "credit": "Heavy Frisker。CC BY-SA 4.0。2024年F号券。津田梅子と藤の花。表示用に縮小・JPEG化。"
+      }
+    },
+    "jp-1000-2024": {
+      "front": {
+        "file": "media/jp-1000-2024-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_F_1K_Yen_Bank_of_Japan_note_-_obverse.jpg",
+        "credit": "Heavy Frisker。CC BY-SA 4.0。2024年F号券。北里柴三郎と「神奈川沖浪裏」。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/jp-1000-2024-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_F_1K_Yen_Bank_of_Japan_note_-_reverse.jpg",
+        "credit": "Heavy Frisker。CC BY-SA 4.0。2024年F号券。北里柴三郎と「神奈川沖浪裏」。表示用に縮小・JPEG化。"
+      }
+    },
+    "su-1-1961": {
+      "front": {
+        "file": "media/su-1-1961-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Rouble-1961-Paper-1-Obverse.jpg",
+        "credit": "1961年ソ連1ルーブル券。Commonsでパブリックドメイン表示の表裏画像を縮小して収録。"
+      },
+      "back": {
+        "file": "media/su-1-1961-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Rouble-1961-Paper-1-Reverse.jpg",
+        "credit": "1961年ソ連1ルーブル券。Commonsでパブリックドメイン表示の表裏画像を縮小して収録。"
+      }
+    },
+    "su-3-1961": {
+      "front": {
+        "file": "media/su-3-1961-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1961-Bill-3-Obverse.jpg",
+        "credit": "1961年ソ連3ルーブル券。Commonsでパブリックドメイン表示の表裏画像を縮小して収録。"
+      },
+      "back": {
+        "file": "media/su-3-1961-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1961-Bill-3-Reverse.jpg",
+        "credit": "1961年ソ連3ルーブル券。Commonsでパブリックドメイン表示の表裏画像を縮小して収録。"
+      }
+    },
+    "su-5-1961": {
+      "front": {
+        "file": "media/su-5-1961-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1961-Bill-5-Obverse.jpg",
+        "credit": "1961年ソ連5ルーブル券。Commonsでパブリックドメイン表示の表裏画像を縮小して収録。"
+      },
+      "back": {
+        "file": "media/su-5-1961-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1961-Bill-5-Reverse.jpg",
+        "credit": "1961年ソ連5ルーブル券。Commonsでパブリックドメイン表示の表裏画像を縮小して収録。"
+      }
+    },
+    "pmr-1-1994": {
+      "front": {
+        "file": "media/pmr-1-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:1_Kupon_ruble_obverse.jpg",
+        "credit": "沿ドニエストル1994年1クーポン・ルーブル券。Commonsでパブリックドメイン表示の自己スキャン表裏画像を収録。通貨複製に関する一般的注意が付されている。"
+      },
+      "back": {
+        "file": "media/pmr-1-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:1_Kupon_ruble_reverse.jpg",
+        "credit": "沿ドニエストル1994年1クーポン・ルーブル券。Commonsでパブリックドメイン表示の自己スキャン表裏画像を収録。通貨複製に関する一般的注意が付されている。"
+      }
+    },
+    "so-50-1991": {
+      "front": {
+        "file": "media/so-50-1991-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Somali_50_shillings_1991_1.png",
+        "credit": "TagMorgan。CC BY-SA 4.0。1991年に引き渡されたN50券の型式（P#R2）。機織りと、ロバに乗る親子およびバナナの木。所蔵券の記番号区分は未特定。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/so-50-1991-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Somali_50_shillings_1991_2.png",
+        "credit": "TagMorgan。CC BY-SA 4.0。1991年に引き渡されたN50券の型式（P#R2）。機織りと、ロバに乗る親子およびバナナの木。所蔵券の記番号区分は未特定。表示用に縮小・JPEG化。"
+      }
+    },
+    "er-10-1997": {
+      "front": {
+        "file": "media/er-10-1997-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:10_nakfa.jpg",
+        "credit": "Yaransk。CC BY-SA 3.0。1997年5月24日銘と、3人の女性およびエリトリア鉄道を照合。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/er-10-1997-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:10_nakfa_2.jpg",
+        "credit": "Yaransk。CC BY-SA 3.0。1997年5月24日銘と、3人の女性およびエリトリア鉄道を照合。表示用に縮小・JPEG化。"
+      }
+    },
+    "tj-1-1994": {
+      "front": {
+        "file": "media/tj-1-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Tajikistan-1994-Bill-1-Obverse.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1994年銘 P#1。国章と、国旗を掲げた議会議事堂。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/tj-1-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Tajikistan-1994-Bill-1-Reverse.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1994年銘 P#1。国章と、国旗を掲げた議会議事堂。表示用に縮小・JPEG化。"
+      }
+    },
+    "tj-10-1994": {
+      "front": {
+        "file": "media/tj-10-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Tajikistan-1994-Bill-10-Obverse.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1994年銘 P#3。国章と、国旗を掲げた議会議事堂。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/tj-10-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Tajikistan-1994-Bill-10-Reverse.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1994年銘 P#3。国章と、国旗を掲げた議会議事堂。表示用に縮小・JPEG化。"
+      }
+    },
+    "tj-100-1994": {
+      "front": {
+        "file": "media/tj-100-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:TajikistanP6-100Rubl-1994_f-donated.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1994年銘 P#6。国章と、国旗を掲げた議会議事堂。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/tj-100-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:TajikistanP6-100Rubl-1994_b-donated.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1994年銘 P#6。国章と、国旗を掲げた議会議事堂。表示用に縮小・JPEG化。"
+      }
+    },
+    "tj-5diram-1999": {
+      "front": {
+        "file": "media/tj-5diram-1999-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:TajikistanPNew-5Dirams-1999_f.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1999年銘 P#11。アルボブ文化宮殿と、シャフリトゥスのチルチョル・チャシュマにある霊廟。表示用に縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/tj-5diram-1999-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:TajikistanPNew-5Dirams-1999_b.jpg",
+        "credit": "National Bank of Tajikistan。Public domain（PD-TJ-exempt）。1999年銘 P#11。アルボブ文化宮殿と、シャフリトゥスのチルチョル・チャシュマにある霊廟。表示用に縮小・JPEG化。"
+      }
+    },
+    "tm-1-2017": {
+      "front": {
+        "file": "media/tm-1-2017-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "http://www.banknote.ws/COLLECTION/countries/ASI/TKM/TKM0036o.jpg",
+        "credit": "トルクメニスタン中央銀行。PD-TK-exempt（通貨）。P#36、2017年アシガバート大会記念型。表面の大会記章と裏面の新国際空港・通信衛星を照合。"
+      },
+      "back": {
+        "file": "media/tm-1-2017-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "http://www.banknote.ws/COLLECTION/countries/ASI/TKM/TKM0036r.jpg",
+        "credit": "トルクメニスタン中央銀行。PD-TK-exempt（通貨）。P#36、2017年アシガバート大会記念型。表面の大会記章と裏面の新国際空港・通信衛星を照合。"
+      }
+    },
+    "ru-10-1997": {
+      "front": {
+        "file": "media/ru-10-1997-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Banknote_10_rubles_(1997)_front.jpg",
+        "credit": "ロシア銀行。PD-RU-exempt（通貨）。1997年型の初版。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/ru-10-1997-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Banknote_10_rubles_(1997)_back.jpg",
+        "credit": "ロシア銀行。PD-RU-exempt（通貨）。1997年型の初版。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "pmr-1-2007": {
+      "front": {
+        "file": "media/pmr-1-2007-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "http://www.banknote.ws/COLLECTION/countries/EUR/TDN/TDN0042o.jpg",
+        "credit": "沿ドニエストル共和国銀行。PD-MD-exempt・PD-PMR-exempt（通貨）。P#42a、2007年銘通常券。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/pmr-1-2007-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "http://www.banknote.ws/COLLECTION/countries/EUR/TDN/TDN0042r.jpg",
+        "credit": "沿ドニエストル共和国銀行。PD-MD-exempt・PD-PMR-exempt（通貨）。P#42a、2007年銘通常券。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "eg-50pt-2017": {
+      "front": {
+        "file": "media/eg-50pt-2017-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:0.50_EGP_obverse_2017-1-8.jpg",
+        "credit": "エジプト中央銀行。公式文書としてパブリックドメインと表示。2017年1月8日銘。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/eg-50pt-2017-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:0.50_EGP_reverse_2017-1-8.jpg",
+        "credit": "エジプト中央銀行。公式文書としてパブリックドメインと表示。2017年1月8日銘。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "kz-200-2006": {
+      "front": {
+        "file": "media/kz-200-2006-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:200_tenge_(2006).jpg",
+        "credit": "カザフスタン国立銀行。PD-KZ-exempt（通貨）。裏面写真はOmer Yalcinkaya。2006年のバイテレク系列。表面は発行元資料の向きに回転。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/kz-200-2006-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:200_tenge_(2006)_r.jpg",
+        "credit": "カザフスタン国立銀行。PD-KZ-exempt（通貨）。裏面写真はOmer Yalcinkaya。2006年のバイテレク系列。表面は発行元資料の向きに回転。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "uz-5-1994": {
+      "front": {
+        "file": "media/uz-5-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:UZS5_1994_front.jpg",
+        "credit": "ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1994年銘。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/uz-5-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:UZS5_1994_back.jpg",
+        "credit": "ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1994年銘。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "uz-100-1994": {
+      "front": {
+        "file": "media/uz-100-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:UZS100_1994_front.jpg",
+        "credit": "ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1994年銘。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/uz-100-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:UZS100_1994_back.jpg",
+        "credit": "ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1994年銘。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "uz-500-1999": {
+      "front": {
+        "file": "media/uz-500-1999-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:UZS500_1999_front.jpg",
+        "credit": "ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1999年銘。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/uz-500-1999-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:UzbekistanP81-500sum-1999-donatedoy_b.jpg",
+        "credit": "ウズベキスタン中央銀行。PD-UZ-exempt（通貨）と画像のパブリックドメイン表示。1999年銘。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "kg-1tyiyn-1993": {
+      "front": {
+        "file": "media/kg-1tyiyn-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:KyrgyzstanP1-1Tyiyn-(1993)-doy_f.jpg",
+        "credit": "キルギス共和国国立銀行。PD-KG-exempt（通貨）と画像のパブリックドメイン表示。1993年導入の初回発行券。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/kg-1tyiyn-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:KyrgyzstanP1-1Tyiyn-(1993)-doy_b.jpg",
+        "credit": "キルギス共和国国立銀行。PD-KG-exempt（通貨）と画像のパブリックドメイン表示。1993年導入の初回発行券。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "kg-10tyiyn-1993": {
+      "front": {
+        "file": "media/kg-10tyiyn-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:KyrgyzstanP2-10Tyiyn-(1993)-doy_f.jpg",
+        "credit": "キルギス共和国国立銀行。PD-KG-exempt（通貨）と画像のパブリックドメイン表示。1993年導入の初回発行券。表示用に等比縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/kg-10tyiyn-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:KyrgyzstanP2-10Tyiyn-(1993)-doy_b.jpg",
+        "credit": "キルギス共和国国立銀行。PD-KG-exempt（通貨）と画像のパブリックドメイン表示。1993年導入の初回発行券。表示用に等比縮小・JPEG化。"
+      }
+    },
+    "us-1-1923-silver": {
+      "front": {
+        "file": "media/us-1-1923-silver-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:US-$1-SC-1923-Fr.237.jpg",
+        "credit": "スミソニアン国立アメリカ歴史博物館資料。画像提供 Godot13。米国通貨としてパブリックドメインの表示。Series of 1923銀証券。券面外の台紙を除いて片面ずつに分離。片面ごとに320px幅・72dpiで掲載。"
+      },
+      "back": {
+        "file": "media/us-1-1923-silver-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:US-$1-SC-1923-Fr.237.jpg",
+        "credit": "スミソニアン国立アメリカ歴史博物館資料。画像提供 Godot13。米国通貨としてパブリックドメインの表示。Series of 1923銀証券。券面外の台紙を除いて片面ずつに分離。片面ごとに320px幅・72dpiで掲載。"
+      }
+    },
+    "us-2-1976": {
+      "front": {
+        "file": "media/us-2-1976-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Two_dollars_(Obverse).jpg",
+        "credit": "AKS.9955。CC BY-SA 4.0。1976年シリーズP#461。片面ごとの別画像とし、320px幅・72dpi（原寸の4分の3未満）へ縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/us-2-1976-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Two_dollars_(Reverse).jpg",
+        "credit": "AKS.9955。CC BY-SA 4.0。1976年シリーズP#461。片面ごとの別画像とし、320px幅・72dpi（原寸の4分の3未満）へ縮小・JPEG化。"
+      }
+    },
+    "us-1-2009": {
+      "front": {
+        "file": "media/us-1-2009-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_obverse,_series_2009.jpg",
+        "credit": "米国通貨としてパブリックドメインの表示。表面スキャン ESEMES。Series 2009の連邦準備券。片面ごとに320px幅・72dpiで掲載。"
+      },
+      "back": {
+        "file": "media/us-1-2009-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_reverse,_series_2009.jpg",
+        "credit": "米国通貨としてパブリックドメインの表示。表面スキャン ESEMES。Series 2009の連邦準備券。片面ごとに320px幅・72dpiで掲載。"
+      }
+    },
+    "it-500-1966": {
+      "front": {
+        "file": "media/it-500-1966-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_500_(Aretusa).JPG",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#93。アレトゥーサと鷲・蛇・イルカ、裏面の額面意匠。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-500-1966-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_500_(Aretusa).JPG",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#93。アレトゥーサと鷲・蛇・イルカ、裏面の額面意匠。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "it-1000-verdi-1969": {
+      "front": {
+        "file": "media/it-1000-verdi-1969-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_1000_(Giuseppe_Verdi).JPG",
+        "credit": "scan by OneArmedMan。CC BY-SA 3.0。P#101の第2型。ヴェルディとエステ家のハープ、ミラノ・スカラ座。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-1000-verdi-1969-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_1000_(Giuseppe_Verdi).JPG",
+        "credit": "scan by OneArmedMan。CC BY-SA 3.0。P#101の第2型。ヴェルディとエステ家のハープ、ミラノ・スカラ座。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "it-2000-1973": {
+      "front": {
+        "file": "media/it-2000-1973-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_2000_Galileo_Galilei.JPG",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#103。ガリレオとピサの建築群、天球図・観測所。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-2000-1973-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_2000_Galileo_Galilei.JPG",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#103。ガリレオとピサの建築群、天球図・観測所。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "it-1000-marco-polo-1982": {
+      "front": {
+        "file": "media/it-1000-marco-polo-1982-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_1000_(Marco_Polo).jpg",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#109。マルコ・ポーロとヴェネツィアのドゥカーレ宮殿。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-1000-marco-polo-1982-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_1000_(Marco_Polo).jpg",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#109。マルコ・ポーロとヴェネツィアのドゥカーレ宮殿。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "it-5000-1985": {
+      "front": {
+        "file": "media/it-5000-1985-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_5000_(Vincenzo_Bellini).JPG",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#111。ベッリーニと劇場の客席、オペラ「ノルマ」の一場面。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-5000-1985-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_5000_(Vincenzo_Bellini).JPG",
+        "credit": "OneArmedMan。CC BY-SA 3.0。P#111。ベッリーニと劇場の客席、オペラ「ノルマ」の一場面。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "it-10000-1984": {
+      "front": {
+        "file": "media/it-10000-1984-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Billete_de_diez_mil_liras_italianas_de_1984.jpg",
+        "credit": "Amfeli。CC BY 4.0。P#112。ボルタとボルタの電堆、コモのヴォルタ記念館。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-10000-1984-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Billete_de_diez_mil_liras_italianas_de_1984.jpg",
+        "credit": "Amfeli。CC BY 4.0。P#112。ボルタとボルタの電堆、コモのヴォルタ記念館。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "it-1000-montessori-1990": {
+      "front": {
+        "file": "media/it-1000-montessori-1990-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_1000_(Maria_Montessori).jpg",
+        "credit": "scan by F l a n k e r。CC BY-SA 3.0。P#114。マリア・モンテッソーリと学習する二人の子ども。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/it-1000-montessori-1990-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Lire_1000_(Maria_Montessori).jpg",
+        "credit": "scan by F l a n k e r。CC BY-SA 3.0。P#114。マリア・モンテッソーリと学習する二人の子ども。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "es-100-1970": {
+      "front": {
+        "file": "media/es-100-1970-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Billete_100_pesetas_1970,_anverso_y_reverso.jpg",
+        "credit": "Luis Fernández García。CC BY-SA 4.0。1970年11月17日銘 P#152。マヌエル・デ・ファリャとグラナダのヘネラリフェ。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      },
+      "back": {
+        "file": "media/es-100-1970-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Billete_100_pesetas_1970,_anverso_y_reverso.jpg",
+        "credit": "Luis Fernández García。CC BY-SA 4.0。1970年11月17日銘 P#152。マヌエル・デ・ファリャとグラナダのヘネラリフェ。券面外の余白を除いて表裏を分離し、縮小・JPEG化。"
+      }
+    },
+    "dk-50-2009": {
+      "front": {
+        "file": "media/dk-50-2009-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.nationalbanken.dk/en/legal-information/copyright-and-use-of-logo",
+        "credit": "出典 Danmarks Nationalbank。2009年の初期型P#65a、サリングスン橋とスカルプサリングの壺。発行案内に収録された表裏の個別画像を高さ200px以下に等比縮小。"
+      },
+      "back": {
+        "file": "media/dk-50-2009-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.nationalbanken.dk/media/yrlldct1/new-danish-banknotes2009-e.pdf#page=2",
+        "credit": "出典 Danmarks Nationalbank。2009年の初期型P#65a、サリングスン橋とスカルプサリングの壺。発行案内に収録された表裏の個別画像を高さ200px以下に等比縮小。"
+      }
+    },
+    "jp-100-1953": {
+      "front": {
+        "file": "media/jp-100-1953-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:SeriesB100Yen_Bank_of_Japan_note.jpg",
+        "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。表はNesnad更新版、裏はEclipse2009撮影。表裏の額面、板垣退助と国会議事堂を照合。"
+      },
+      "back": {
+        "file": "media/jp-100-1953-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:SeriesB100Yen_Bank_of_Japan_note_-_back.jpg",
+        "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。表はNesnad更新版、裏はEclipse2009撮影。表裏の額面、板垣退助と国会議事堂を照合。"
+      }
+    },
+    "mm-5-1942": {
+      "front": {
+        "file": "media/mm-5-1942-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:BUR-15b-Burma-Japanese_Occupation-Five_Rupees_ND_(1942-44).jpg",
+        "credit": "National Numismatic Collection, National Museum of American History（撮影 Godot13）。CC BY-SA 4.0。BBブロックの表裏を分割し、券面全体を残して縮小した。"
+      },
+      "back": {
+        "file": "media/mm-5-1942-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:BUR-15b-Burma-Japanese_Occupation-Five_Rupees_ND_(1942-44).jpg",
+        "credit": "National Numismatic Collection, National Museum of American History（撮影 Godot13）。CC BY-SA 4.0。BBブロックの表裏を分割し、券面全体を残して縮小した。"
+      }
+    },
+    "jp-500-1969": {
+      "front": {
+        "file": "media/jp-500-1969-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_C_500_Yen_Bank_of_Japan_note_-_front.jpg",
+        "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009撮影。英字2文字で始まる記番号、岩倉具視と富士山を照合。縦横比を維持して縮小した。"
+      },
+      "back": {
+        "file": "media/jp-500-1969-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_C_500_Yen_Bank_of_Japan_note_-_back.jpg",
+        "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009撮影。英字2文字で始まる記番号、岩倉具視と富士山を照合。縦横比を維持して縮小した。"
+      }
+    },
+    "jp-100-1946": {
+      "front": {
+        "file": "media/jp-100-1946-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_A_100_Yen_Bank_of_Japan_note_-_front.jpg",
+        "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009登録。表の赤い新円標識と青系の裏面を照合。表は縦横比を維持して縮小し、裏は500pxの配信画像を使用した。"
+      },
+      "back": {
+        "file": "media/jp-100-1946-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Series_A_100_Yen_Bank_of_Japan_note_-_Back.jpg",
+        "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009登録。表の赤い新円標識と青系の裏面を照合。表は縦横比を維持して縮小し、裏は500pxの配信画像を使用した。"
+      }
+    }
+  },
+  "periodGuides": {
+    "1943": {
+      "title": "戦時の円券",
+      "text": "日本の1円券と、同じ年に並存した各国・体制をたどります。"
+    },
+    "1998": {
+      "title": "ロシアの10ルーブル券",
+      "text": "1997年銘の10ルーブル券が1998年から流通した記録を確認できます。"
+    },
+    "2002": {
+      "title": "ドイツとオーストリアのユーロ現金導入",
+      "text": "同じ紙幣が二つの国で使われ始めた記録を、各国の旧通貨と結び付けて読みます。"
+    },
+    "2024": {
+      "title": "日本銀行券の改刷",
+      "text": "7月3日に発行が始まった一万円、五千円、千円のF号券を比較できます。"
     }
   }
 }
