@@ -2474,29 +2474,33 @@
     "ve-2-2018": {
       "front": {
         "file": "media/ve-2-2018-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:2_Bolivares_Sovereign.png",
+        "credit": "Grombrindal2（Wikimedia Commons）、CC0 1.0。表裏を分割し、傾きと向きを整えてJPEGに変換。"
       },
       "back": {
         "file": "media/ve-2-2018-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:2_Bolivares_Sovereign.png",
+        "credit": "Grombrindal2（Wikimedia Commons）、CC0 1.0。表裏を分割し、傾きと向きを整えてJPEGに変換。"
       }
     },
     "ve-5-2018": {
       "front": {
         "file": "media/ve-5-2018-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:5_Bolivares_Sovereign.png",
+        "credit": "Grombrindal2（Wikimedia Commons）、CC0 1.0。表裏を分割し、傾きと向きを整えてJPEGに変換。"
       },
       "back": {
         "file": "media/ve-5-2018-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:5_Bolivares_Sovereign.png",
+        "credit": "Grombrindal2（Wikimedia Commons）、CC0 1.0。表裏を分割し、傾きと向きを整えてJPEGに変換。"
       }
     },
     "ve-20-2014": {

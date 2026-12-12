@@ -99,8 +99,8 @@
 
 | item id | 監査対象ファイル | 出典・権利状態 |
 | --- | --- | --- |
-| `ve-2-2018` | `ve-2-2018-front.jpg`, `ve-2-2018-back.jpg` | 来歴未確定・公開停止 |
-| `ve-5-2018` | `ve-5-2018-front.jpg`, `ve-5-2018-back.jpg` | 来歴未確定・公開停止 |
+| `ve-2-2018` | `ve-2-2018-front.jpg`, `ve-2-2018-back.jpg` | 2026-12-12 差し替え。[画像出典](https://commons.wikimedia.org/wiki/File:2_Bolivares_Sovereign.png)・[原画像](https://upload.wikimedia.org/wikipedia/commons/b/b8/2_Bolivares_Sovereign.png)。Grombrindal2（Wikimedia Commons）、CC0 1.0。表裏を分割し、傾きと向きを整えてJPEGに変換。 [利用条件](https://creativecommons.org/publicdomain/zero/1.0/)。 |
+| `ve-5-2018` | `ve-5-2018-front.jpg`, `ve-5-2018-back.jpg` | 2026-12-12 差し替え。[画像出典](https://commons.wikimedia.org/wiki/File:5_Bolivares_Sovereign.png)・[原画像](https://upload.wikimedia.org/wikipedia/commons/f/f8/5_Bolivares_Sovereign.png)。Grombrindal2（Wikimedia Commons）、CC0 1.0。表裏を分割し、傾きと向きを整えてJPEGに変換。 [利用条件](https://creativecommons.org/publicdomain/zero/1.0/)。 |
 | `ve-20-2014` | `ve-20-2014-front.jpg`, `ve-20-2014-back.jpg` | 来歴未確定・公開停止 |
 | `ve-50-2018` | （公開画像なし） | [Numista 205351](https://en.numista.com/205351)。台帳の年記録は2018年。掲載画像は2015年銘の旧50ボリバル券で、P#92の発行年は2007～2015年。現物の年銘を確定できるまで画像を除外。 |
 | `ve-2000-2016` | `ve-2000-2016-front.jpg`, `ve-2000-2016-back.jpg` | 来歴未確定・公開停止 |
