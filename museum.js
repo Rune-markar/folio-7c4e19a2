@@ -273,13 +273,9 @@ async function initMuseum() {
     const regime = museum.data.regimes[0];
     museum.countryId = regime.countryId;
     museum.regimeId = regime.id;
-    syncMuseumAtlasLink(selectedAtlasEntry());
-    renderMuseumCoverage(selectedAtlasEntry());
     $("#museumCollectionActions").hidden = false;
     $("#museumDirectoryField").hidden = false;
     $("#museumDirectoryTabs").hidden = false;
-    museumViewReady("exhibits", renderMuseumExhibits);
-    museumViewReady("directory", renderMuseumDirectory);
   } catch {
     museum.data = null;
     for (const id of ["museumHistoryContent", "museumExhibitsContent", "museumDirectoryResults"]) {

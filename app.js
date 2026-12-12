@@ -356,17 +356,19 @@ function hashColor(value) {
 }
 
 async function refresh() {
+  const rules = import("./achievements.mjs").catch(() => null);
   const response = await fetch("data/collection.json", { cache: "no-store" });
   if (!response.ok) throw new Error("収蔵資料を読み込めませんでした。");
   const database = await response.json();
   try {
-    const { summarizeThemes } = await import("./achievements.mjs");
-    appState.achievementExhibits = summarizeThemes(database).exhibits;
+    const module = await rules;
+    appState.achievementExhibits = module ? module.summarizeThemes(database).exhibits : null;
   } catch {
     appState.achievementExhibits = null;
   }
   database.items = database.items.filter(museumOwns);
   appState.database = database;
+  atlasItemsByScope.clear();
   renderArchiveSource();
 
 }
@@ -442,19 +444,30 @@ function atlasScopeKey(entry) {
   return entry.currencyKey || `${entry.country}\u0000${entry.era}\u0000${entry.currency}`;
 }
 
+const atlasItemsByScope = new Map();
 function atlasCollectionItems(entry) {
-  const ids = new Set(atlasCollectionScopes.get(atlasScopeKey(entry)) || []);
-  return appState.database.items.filter((item) => ids.has(item.id));
+  const key = atlasScopeKey(entry);
+  if (!atlasItemsByScope.has(key)) {
+    const ids = new Set(atlasCollectionScopes.get(key));
+    atlasItemsByScope.set(key, appState.database.items.filter(item => ids.has(item.id)));
+  }
+  return atlasItemsByScope.get(key);
 }
 
 function atlasCollectionCount(entry) {
   return atlasCollectionItems(entry).length;
 }
 
+const latestByFeature = new Map();
+for (const entry of [...historicalAtlas].sort((left, right) =>
+  Number(right.era) - Number(left.era) || Number(right.currencyOrder || 0) - Number(left.currencyOrder || 0))) {
+  for (const name of entry.featureNames || []) {
+    if (!latestByFeature.has(name)) latestByFeature.set(name, entry);
+  }
+}
+
 function latestAtlasEntryForFeatureName(featureName) {
-  return historicalAtlas
-    .filter((entry) => entry.featureNames?.includes(featureName))
-    .sort((left, right) => Number(right.era) - Number(left.era) || Number(right.currencyOrder || 0) - Number(left.currencyOrder || 0))[0] || null;
+  return latestByFeature.get(featureName) || null;
 }
 
 function atlasEntryFromSelection(era, country, currency) {
@@ -740,7 +753,16 @@ function regionGeometry(bounds) {
   return { type: "Polygon", coordinates: [ring] };
 }
 
+// A region selection tests the same map features on every visit.
+const projectedViews = new WeakMap();
 function projectedPolygonView(features) {
+  if (features.length !== 1) return computePolygonView(features);
+  const feature = features[0];
+  if (!projectedViews.has(feature)) projectedViews.set(feature, computePolygonView(features));
+  return projectedViews.get(feature);
+}
+
+function computePolygonView(features) {
   let largest = null;
   const polygons = [];
   const collect = (geometry) => {
@@ -1123,56 +1145,71 @@ async function renderAtlasMap() {
   }
 }
 
-function searchedItems() {
-  const items = appState.database.items;
-  const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase("ja");
-  const query = normalize(appState.search).trim();
+const normalizeSearch = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase("ja");
+const searchIndex = new WeakMap();
+function searchRecord(item) {
+  if (!searchIndex.has(item)) {
+    searchIndex.set(item, {
+      country: normalizeSearch(item.country),
+      title: normalizeSearch(item.title),
+      fields: normalizeSearch([item.country, item.region, item.currency, item.denomination, item.year,
+        item.issueType, item.title, ...(item.tags || [])].join(" ")),
+      story: normalizeSearch(item.story)
+    });
+  }
+  return searchIndex.get(item);
+}
+
+function searchedItems(items) {
+  const query = normalizeSearch(appState.search).trim();
   if (!query) return items;
   const terms = query.split(/\s+/);
   const exact = [];
   const catalogue = [];
   const background = [];
   for (const item of items) {
-    if ([item.country, item.title].some(value => normalize(value) === query)) {
-      exact.push(item);
-      continue;
-    }
-    const fields = normalize([item.country, item.region, item.currency, item.denomination, item.year,
-      item.issueType, item.title, ...(item.tags || [])].join(" "));
-    if (terms.every(term => fields.includes(term))) {
-      catalogue.push(item);
-    } else {
-      const story = normalize(item.story);
-      if (terms.every(term => fields.includes(term) || story.includes(term))) background.push(item);
-    }
+    const { country, title, fields, story } = searchRecord(item);
+    if (country === query || title === query) exact.push(item);
+    else if (terms.every(term => fields.includes(term))) catalogue.push(item);
+    else if (terms.every(term => fields.includes(term) || story.includes(term))) background.push(item);
   }
   return [...exact, ...catalogue, ...background];
 }
 
-function itemMatchesFilters(item, excludedKeys) {
-  if (appState.collectionAtlasEntry && !atlasCollectionScopes.get(atlasScopeKey(appState.collectionAtlasEntry))?.includes(item.id)) return false;
-  if (!excludedKeys.has("macroRegion") && appState.filters.macroRegion && macroRegionForItem(item) !== appState.filters.macroRegion) return false;
-  if (!excludedKeys.has("region") && appState.filters.region && item.region !== appState.filters.region) return false;
-  if (!excludedKeys.has("country") && appState.filters.country && item.country !== appState.filters.country) return false;
-  if (!excludedKeys.has("currency") && appState.filters.currency && item.currency !== appState.filters.currency) return false;
-  if (!excludedKeys.has("stateStatus") && appState.filters.stateStatus && item.stateStatus !== appState.filters.stateStatus) return false;
-  const issueYears = Array.from(String(item.year || "").matchAll(/\d{4}/g), (match) => Number(match[0]));
-  const issueStart = issueYears.length ? Math.min(...issueYears) : null;
-  const issueEnd = issueYears.length ? Math.max(...issueYears) : null;
-  const overlaps = (start, end) => issueStart !== null && issueStart <= end && issueEnd >= start;
-  if (!excludedKeys.has("period") && appState.filters.period === "before-1920" && !overlaps(0, 1919)) return false;
-  if (!excludedKeys.has("period") && appState.filters.period === "1920-1949" && !overlaps(1920, 1949)) return false;
-  if (!excludedKeys.has("period") && appState.filters.period === "1950-1979" && !overlaps(1950, 1979)) return false;
-  if (!excludedKeys.has("period") && appState.filters.period === "1980-1999" && !overlaps(1980, 1999)) return false;
-  if (!excludedKeys.has("period") && appState.filters.period === "after-2000" && !overlaps(2000, 9999)) return false;
-  if (!excludedKeys.has("period") && appState.filters.period === "unknown" && issueStart !== null) return false;
-  if (!excludedKeys.has("type") && appState.filters.type && item.type !== appState.filters.type) return false;
-  return true;
+const periodBounds = new Map([
+  ["before-1920", [0, 1919]], ["1920-1949", [1920, 1949]], ["1950-1979", [1950, 1979]],
+  ["1980-1999", [1980, 1999]], ["after-2000", [2000, 9999]]
+]);
+function matchesPeriod(year, period) {
+  const years = String(year || "").match(/\d{4}/g);
+  if (period === "unknown") return !years;
+  const bounds = periodBounds.get(period);
+  return !bounds || (years && Math.min(...years) <= bounds[1] && Math.max(...years) >= bounds[0]);
 }
 
-function filteredItems(excludedKeys = new Set(), candidates = searchedItems()) {
-  const items = candidates.filter((item) => itemMatchesFilters(item, excludedKeys));
-  return appState.sort ? items.sort((a, b) => String(a[appState.sort] || "").localeCompare(String(b[appState.sort] || ""), "ja", { numeric: true })) : items;
+const collectionOrder = new Intl.Collator("ja", { numeric: true });
+function filteredItems(labels) {
+  const { filters, sort, collectionAtlasEntry } = appState;
+  const source = collectionAtlasEntry ? atlasCollectionItems(collectionAtlasEntry) : appState.database.items;
+  const items = [];
+  for (const item of searchedItems(source)) {
+    if (filters.stateStatus && item.stateStatus !== filters.stateStatus) continue;
+    if (filters.type && item.type !== filters.type) continue;
+    if (filters.period && !matchesPeriod(item.year, filters.period)) continue;
+    // Each picker includes all options allowed by the preceding pickers.
+    const macroRegion = macroRegionForItem(item);
+    labels?.macroRegion.add(macroRegion);
+    if (filters.macroRegion && macroRegion !== filters.macroRegion) continue;
+    if (item.region) labels?.region.add(item.region);
+    if (filters.region && item.region !== filters.region) continue;
+    if (item.country) labels?.country.add(item.country);
+    if (filters.country && item.country !== filters.country) continue;
+    if (item.currency) labels?.currency.add(item.currency);
+    if (filters.currency && item.currency !== filters.currency) continue;
+    items.push(item);
+  }
+  if (sort) items.sort((a, b) => collectionOrder.compare(a[sort] || "", b[sort] || ""));
+  return items;
 }
 
 function noteCard(item) {
@@ -1195,6 +1232,7 @@ function updateCollection(resetRange = true) {
   writeArchiveRoute(true);
 }
 
+let collectionResults = [];
 function renderCollection() {
   $("#sortCollection").value = appState.sort;
   for (const button of $$("[data-layout]")) {
@@ -1213,17 +1251,17 @@ function renderCollection() {
     if (selected && !values.includes(selected)) select.add(new Option(selected, selected));
     select.value = selected;
   };
-  const candidates = searchedItems();
-  const itemsByLabel = (key, excludedKeys) => Array.from(new Set(filteredItems(excludedKeys, candidates).map((item) => key === "macroRegion" ? macroRegionForItem(item) : item[key]).filter(Boolean))).sort((a, b) => a.localeCompare(b, "ja"));
-  const macroRegions = itemsByLabel("macroRegion", new Set(["macroRegion", "region", "country", "currency"])).sort((a, b) => macroRegionOrder.indexOf(a) - macroRegionOrder.indexOf(b));
+  const labels = { macroRegion: new Set(), region: new Set(), country: new Set(), currency: new Set() };
+  const items = filteredItems(labels);
+  const macroRegions = macroRegionOrder.filter(region => labels.macroRegion.has(region));
   fillFilter("#macroRegionFilter", macroRegions, appState.filters.macroRegion);
-  fillFilter("#regionFilter", itemsByLabel("region", new Set(["region", "country", "currency"])), appState.filters.region);
-  fillFilter("#countryFilter", itemsByLabel("country", new Set(["country", "currency"])), appState.filters.country);
-  fillFilter("#currencyFilter", itemsByLabel("currency", new Set(["currency"])), appState.filters.currency);
+  for (const key of ["region", "country", "currency"]) {
+    const values = [...labels[key]].sort((a, b) => a.localeCompare(b, "ja"));
+    fillFilter("#" + key + "Filter", values, appState.filters[key]);
+  }
   $("#periodFilter").value = appState.filters.period;
   $("#stateStatusFilter").value = appState.filters.stateStatus;
   $("#typeFilter").value = appState.filters.type;
-  const items = filteredItems(new Set(), candidates);
   const total = appState.database.items.length;
   const totalLabel = items.length === total ? "" : ` <small>／ 全${total}件</small>`;
   $("#collectionSummary").innerHTML = `<span><strong>${items.length}</strong> 件を表示${totalLabel}</span>`;
@@ -1231,12 +1269,21 @@ function renderCollection() {
   $("#activeFilterCount").textContent = activeFilterCount ? `${activeFilterCount}条件を適用中` : "条件なし";
   const grid = $("#collectionGrid");
   grid.classList.toggle("is-table", appState.layout === "table");
+  $("#downloadMuseumCsv").textContent = `検索結果 ${items.length}件（CSV）`;
+  $("#downloadMuseumJson").textContent = `全収蔵資料 ${total}件（JSON）`;
+  collectionResults = items;
+  renderCollectionPage();
+}
+
+function renderCollectionPage(start = 0) {
+  const items = collectionResults;
+  const grid = $("#collectionGrid");
   $("#moreItems").hidden = appState.limit >= items.length;
   $("#moreItems").textContent = `次の${Math.min(pageSize, Math.max(0,items.length-appState.limit))}件を表示`;
   $("#collectionRange").textContent = items.length ? `1–${Math.min(appState.limit,items.length)}件目` : "";
-  $("#downloadMuseumCsv").textContent = `検索結果 ${items.length}件（CSV）`;
-  $("#downloadMuseumJson").textContent = `全収蔵資料 ${total}件（JSON）`;
-  grid.innerHTML = items.length ? items.slice(0, appState.limit).map(noteCard).join("") : `<div class="empty-state"><strong>条件に合う紙幣がありません</strong><button type="button" class="button button-light" data-reset-collection>検索・絞り込みを解除</button></div>`;
+  const cards = items.slice(start, appState.limit).map(noteCard).join("");
+  if (start) grid.insertAdjacentHTML("beforeend", cards);
+  else grid.innerHTML = cards || `<div class="empty-state"><strong>条件に合う紙幣がありません</strong><button type="button" class="button button-light" data-reset-collection>検索・絞り込みを解除</button></div>`;
 }
 
 function publicNoteCountryMarkup(item) {
@@ -1467,7 +1514,8 @@ function attachEvents() {
   $("#moreItems").addEventListener("click", () => {
     const previous = appState.limit;
     appState.limit += pageSize;
-    updateCollection(false);
+    renderCollectionPage(previous);
+    writeArchiveRoute(true);
     $("#collectionGrid").children[previous]?.focus();
   });
   $("#sortCollection").addEventListener("change", e => { appState.sort = e.target.value; updateCollection(); });
@@ -1510,8 +1558,7 @@ async function init() {
   attachMuseumEvents();
   attachMuseumGalleryEvents();
   try {
-    await refresh();
-    await initMuseum();
+    await Promise.all([refresh(), initMuseum()]);
     restoreArchiveRoute();
     $("#loadingState").hidden = true;
     $("#appViews").hidden = false;
