@@ -1300,7 +1300,7 @@ function publicNoteStoryPoints(story) {
     ["採用モチーフは、", null],
     ["通貨制度と、", "収蔵資料として"]
   ];
-  // FOLIO puts the section markers at the start of a line and indents paragraph continuations.
+  // BLL puts the section markers at the start of a line and indents paragraph continuations.
   const lines = story.split("\n");
   const lineStarts = sections.map(([marker]) => lines.findIndex(line => line.startsWith(marker)));
   if (lineStarts[0] === 0 && lineStarts.slice(1).every((start, index) => start > lineStarts[index])) {
