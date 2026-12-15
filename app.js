@@ -45,12 +45,15 @@ const viewMeta = {
 
 const palette = ["#d9c798", "#b9c7b1", "#d6aaa2", "#bfc4cf", "#ccb88f", "#a9c3bd", "#d3bdca"];
 const imageRightsReviewIds = new Set([
-  "ve-20-2014", "ve-50-2018", "ve-2000-2016",
-  "ar-1-1985", "ar-5-1985", "ar-10-1985", "ar-10-1992", "cl-1000-1994", "pe-500-1987",
-  "de-50-1906", "de-10000-1922", "de-100000-1923", "de-2000000-1923", "de-10000000-1923", "de-100000000-1923", "de-500000000-1923", "de-1000000000-1923", "de-1-1940",
-  "at-1000-1922", "at-50-1986", "sheet-tr-100-1983", "sheet-tr-500", "sheet-hu-1946", "sheet-fi-10-1986", "sheet-fr-10-1966", "sheet-fr-5-1965", "sheet-yu-1993", "sheet-fr-5-1966", "sheet-fr-5-1943", "sheet-saar-5-1947",
-  "pe-10-1985", "pe-50-1986", "ar-10-1983-peso-argentino", "hu-10000b-1946", "de-2-1914", "de-50-1920", "de-1000-1922", "de-20000-1923", "de-20000000-1923", "de-50000000-1923", "sheet-dk-20-1972", "sheet-dk-10-1936",
-  "br-5-1964", "br-10-1974", "br-100-1989", "my-5-occupation", "jp-1-1885", "jp-5sen-1944", "jp-10sen-1944", "jp-50sen-1938", "cn-50sen-1939", "de-5000000-1923", "at-50-1919", "by-50-2000", "by-100-2000", "by-500-2000", "yu-10-1981", "yu-20-1981", "yu-50-1981", "mn-10-1981", "mn-20-1981", "mn-50-1981", "hk-5-1975", "kp-50-2018-commemorative", "kp-5000-2017-kim-jong-suk", "kp-5000-2019-china-relations", "cn-5-military-1938", "jp-50sen-1944", "cn-frbc-5fen-1938"
+  "ve-20-2014", "ve-50-2018", "ar-1-1985", "ar-5-1985",
+  "ar-10-1985", "ar-10-1992", "cl-1000-1994", "pe-500-1987",
+  "de-1-1940", "at-50-1986", "sheet-tr-100-1983", "sheet-tr-500",
+  "sheet-fr-10-1966", "sheet-fr-5-1965", "sheet-yu-1993", "sheet-fr-5-1966",
+  "pe-10-1985", "pe-50-1986", "ar-10-1983-peso-argentino", "hu-10000b-1946",
+  "sheet-dk-20-1972", "sheet-dk-10-1936", "br-5-1964", "br-10-1974",
+  "br-100-1989", "yu-20-1981", "yu-50-1981", "mn-10-1981",
+  "mn-20-1981", "mn-50-1981", "hk-5-1975", "kp-50-2018-commemorative",
+  "kp-5000-2017-kim-jong-suk", "kp-5000-2019-china-relations", "cn-5-military-1938"
 ]);
 const historicalAtlas = [
   { era: "2018", label: "2018–2021", period: "ボリバル・ソベラノ", mapYear: 2018, featureNames: ["Venezuela"], country: "ベネズエラ", officialName: "ベネズエラ・ボリバル共和国", currency: "ボリバル・ソベラノ（2018年8月導入）", currencyFamily: "venezuela", currencyKey: "venezuela-sovereign-bolivar", currencyOrder: 2, flag: "/flags/venezuela-2006.svg", flagAlt: "2006年以降のベネズエラ国旗", flagPeriod: "2006–現在", short: "ベネズエラ", detail: "通貨改革が行われ、ボリバル・ソベラノが登場した時代。" },
@@ -1314,7 +1317,14 @@ function openPublicNote(item, { syncUrl = true } = {}) {
     return `<figure><button class="note-zoom" data-note-zoom="${side}" aria-label="${label}を拡大">${museumImage(item, side)}</button><figcaption>${label} · <a href="${escapeHtml(museum.data.imageRecords[item.id][side].source)}" target="_blank" rel="noopener">画像出典</a></figcaption></figure>`;
   }).join("") : `<p class="public-note-empty">${item.images?.front || imageRightsReviewIds.has(item.id) ? "画像の出典・利用条件を再確認中です。" : "公開画像はありません。"}</p>`;
   const credits = [...new Set(sides.map(side => museum.data.imageRecords[item.id][side].credit).filter(Boolean))];
-  if (credits.length) imagePane.insertAdjacentHTML("beforeend", `<details id="imageCredits"><summary>画像の帰属・利用条件</summary>${credits.map(text => `<p>${escapeHtml(text)}</p>`).join("")}</details>`);
+  if (credits.length) {
+    const entries = credits.map(text => {
+      const license = text.match(/https:\/\/creativecommons\.org\/(?:licenses|publicdomain)\/[a-z-]+\/[0-9.]+\/$/)?.[0];
+      if (!license) return `<p>${escapeHtml(text)}</p>`;
+      return `<p>${escapeHtml(text.slice(0, -license.length))} <a href="${license}" target="_blank" rel="noopener">ライセンス</a></p>`;
+    });
+    imagePane.insertAdjacentHTML("beforeend", `<details id="imageCredits"><summary>画像の帰属・利用条件</summary>${entries.join("")}</details>`);
+  }
   const facts = [
     ["資料番号", item.id],
     ...(item.issueType ? [["発行区分", item.issueType]] : []),

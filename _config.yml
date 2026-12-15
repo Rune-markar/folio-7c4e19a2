@@ -11,24 +11,68 @@ include:
   - ar-5-1974-front.jpg
   - ar-5000-1977-back.jpg
   - ar-5000-1977-front.jpg
+  - at-1000-1922-back.jpg
+  - at-1000-1922-front.jpg
+  - at-50-1919-back.jpg
+  - at-50-1919-front.jpg
   - bg-200-1951-back.jpg
   - bg-200-1951-front.jpg
   - bg-25-1951-back.jpg
   - bg-25-1951-front.jpg
   - by-100-1992-back.jpg
   - by-100-1992-front.jpg
+  - by-100-2000-back.jpg
+  - by-100-2000-front.jpg
   - by-1000-2000-back.jpg
   - by-1000-2000-front.jpg
+  - by-50-2000-back.jpg
+  - by-50-2000-front.jpg
+  - by-500-2000-back.jpg
+  - by-500-2000-front.jpg
   - cn-10-1936-back.jpg
   - cn-10-1936-front.jpg
   - cn-10-military-1938-back.jpg
   - cn-10-military-1938-front.jpg
   - cn-50sen-1937-back.jpg
   - cn-50sen-1937-front.jpg
+  - cn-50sen-1939-back.jpg
+  - cn-50sen-1939-front.jpg
   - cn-frbc-10fen-1938-back.jpg
   - cn-frbc-10fen-1938-front.jpg
   - cn-frbc-1fen-1938-back.jpg
   - cn-frbc-1fen-1938-front.jpg
+  - cn-frbc-5fen-1938-back.jpg
+  - cn-frbc-5fen-1938-front.jpg
+  - de-1000-1922-back.jpg
+  - de-1000-1922-front.jpg
+  - de-10000-1922-back.jpg
+  - de-10000-1922-front.jpg
+  - de-100000-1923-back.jpg
+  - de-100000-1923-front.jpg
+  - de-10000000-1923-back.jpg
+  - de-10000000-1923-front.jpg
+  - de-100000000-1923-back.jpg
+  - de-100000000-1923-front.jpg
+  - de-1000000000-1923-back.jpg
+  - de-1000000000-1923-front.jpg
+  - de-2-1914-back.jpg
+  - de-2-1914-front.jpg
+  - de-20000-1923-back.jpg
+  - de-20000-1923-front.jpg
+  - de-2000000-1923-back.jpg
+  - de-2000000-1923-front.jpg
+  - de-20000000-1923-back.jpg
+  - de-20000000-1923-front.jpg
+  - de-50-1906-back.jpg
+  - de-50-1906-front.jpg
+  - de-50-1920-back.jpg
+  - de-50-1920-front.jpg
+  - de-5000000-1923-back.jpg
+  - de-5000000-1923-front.jpg
+  - de-50000000-1923-back.jpg
+  - de-50000000-1923-front.jpg
+  - de-500000000-1923-back.jpg
+  - de-500000000-1923-front.jpg
   - de-buer-1000000000-1923-back.jpg
   - de-buer-1000000000-1923-front.jpg
   - dk-50-2009-back.jpg
@@ -55,6 +99,8 @@ include:
   - it-500-1966-front.jpg
   - it-5000-1985-back.jpg
   - it-5000-1985-front.jpg
+  - jp-1-1885-back.jpg
+  - jp-1-1885-front.jpg
   - jp-1-1943-back.jpg
   - jp-1-1943-front.jpg
   - jp-100-1946-back.jpg
@@ -65,16 +111,24 @@ include:
   - jp-1000-2024-front.jpg
   - jp-10000-2024-back.jpg
   - jp-10000-2024-front.jpg
+  - jp-10sen-1944-back.jpg
+  - jp-10sen-1944-front.jpg
   - jp-500-1969-back.jpg
   - jp-500-1969-front.jpg
   - jp-5000-2024-back.jpg
   - jp-5000-2024-front.jpg
+  - jp-50sen-1938-back.jpg
+  - jp-50sen-1938-front.jpg
   - jp-50sen-1943-back.jpg
   - jp-50sen-1943-front.jpg
+  - jp-50sen-1944-back.jpg
+  - jp-50sen-1944-front.jpg
   - jp-50sen-1945-back.jpg
   - jp-50sen-1945-front.jpg
   - jp-50sen-1948-back.jpg
   - jp-50sen-1948-front.jpg
+  - jp-5sen-1944-back.jpg
+  - jp-5sen-1944-front.jpg
   - ke-50-2010-back.jpg
   - ke-50-2010-front.jpg
   - kg-10tyiyn-1993-back.jpg
@@ -117,6 +171,8 @@ include:
   - my-1-occupation-front.jpg
   - my-10-occupation-back.jpg
   - my-10-occupation-front.jpg
+  - my-5-occupation-back.jpg
+  - my-5-occupation-front.jpg
   - ph-1-1943-back.jpg
   - ph-1-1943-front.jpg
   - ph-10-1943-back.jpg
@@ -137,6 +193,14 @@ include:
   - ro-500-1991-front.jpg
   - ru-10-1997-back.jpg
   - ru-10-1997-front.jpg
+  - sheet-fi-10-1986-back.jpg
+  - sheet-fi-10-1986-front.jpg
+  - sheet-fr-5-1943-back.jpg
+  - sheet-fr-5-1943-front.jpg
+  - sheet-hu-1946-back.jpg
+  - sheet-hu-1946-front.jpg
+  - sheet-saar-5-1947-back.jpg
+  - sheet-saar-5-1947-front.jpg
   - so-50-1991-back.jpg
   - so-50-1991-front.jpg
   - su-1-1961-back.jpg
@@ -173,5 +237,9 @@ include:
   - uz-500-1999-front.jpg
   - ve-2-2018-back.jpg
   - ve-2-2018-front.jpg
+  - ve-2000-2016-back.jpg
+  - ve-2000-2016-front.jpg
   - ve-5-2018-back.jpg
   - ve-5-2018-front.jpg
+  - yu-10-1981-back.jpg
+  - yu-10-1981-front.jpg

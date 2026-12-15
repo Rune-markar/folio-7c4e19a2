@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -283,6 +284,13 @@ for (const [id, sides] of Object.entries(museum.imageRecords)) {
       `${id}: 現在の券面と公開判定が一致しません`);
     if (record.display || record.print) {
       check(!imageRightsReviewIds.has(id) && /^https?:\/\//.test(record.source), `${id}: 画像の公開根拠を確認してください`);
+      if (Object.hasOwn(record, "sha256")) {
+        const file = path.join(root, record.file);
+        const hash = fs.existsSync(file) && createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+        check(record.sha256 === hash, `${id}: ${side} が利用条件を確認した画像と異なります`);
+        const sourceRow = mediaSource.split("\n").find(line => line.startsWith("| `" + id + "` |"));
+        check(record.credit && sourceRow?.includes(record.source) && sourceRow.includes(record.credit), `${id}: ${side} の帰属または出典台帳が不足しています`);
+      }
       releasedImages.push(path.basename(record.file));
     }
     check(!record.print || museum.cataloguePrintImages.includes(id), `${id}: 印刷用の確認が必要です`);
