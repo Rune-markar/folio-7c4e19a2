@@ -53,7 +53,7 @@ const imageRightsReviewIds = new Set([
   "sheet-dk-20-1972", "sheet-dk-10-1936", "br-5-1964", "br-10-1974",
   "br-100-1989", "yu-20-1981", "yu-50-1981", "mn-10-1981",
   "mn-20-1981", "mn-50-1981", "hk-5-1975", "kp-50-2018-commemorative",
-  "kp-5000-2017-kim-jong-suk", "kp-5000-2019-china-relations", "cn-5-military-1938"
+  "kp-5000-2017-kim-jong-suk", "kp-5000-2019-china-relations"
 ]);
 const historicalAtlas = [
   { era: "2018", label: "2018–2021", period: "ボリバル・ソベラノ", mapYear: 2018, featureNames: ["Venezuela"], country: "ベネズエラ", officialName: "ベネズエラ・ボリバル共和国", currency: "ボリバル・ソベラノ（2018年8月導入）", currencyFamily: "venezuela", currencyKey: "venezuela-sovereign-bolivar", currencyOrder: 2, flag: "/flags/venezuela-2006.svg", flagAlt: "2006年以降のベネズエラ国旗", flagPeriod: "2006–現在", short: "ベネズエラ", detail: "通貨改革が行われ、ボリバル・ソベラノが登場した時代。" },

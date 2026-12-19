@@ -72,7 +72,7 @@
 | `kp-5000-2017-kim-jong-suk` | （公開画像なし） | [Numista 203645](https://en.numista.com/203645)、[CGB P#CS20s](https://www.cgbfr.com/5000-won-specimen-coree-du-nord-2017-p-cs20s-neuf,543968,a.html) | 台帳は流通記念券P#CS20。掲載画像は記番号が全桁ゼロの見本券P#CS20sだったため除外。 |
 | kp-5000-2019-china-relations | kp-5000-2019-china-relations-front.jpg, kp-5000-2019-china-relations-back.jpg | [Numista 225251](https://en.numista.com/225251) | 中朝国交樹立70周年（1949–2019）の記念加刷を持つ流通記念紙幣P#CS27a、基券P#67と照合。選択画像の個別ライセンス表示を確認できなかったため、外部再配布・営利利用前に権利条件を再確認する。 |
 | cn-10-1936 | cn-10-1936-front.jpg, cn-10-1936-back.jpg | [Numista 211540](https://en.numista.com/211540), [スミソニアン国立アメリカ歴史博物館](https://americanhistory.si.edu/collections/object/nmah_1894043) | 民国25年（1936年）、P#214、トーマス・デ・ラ・ルー印刷、孫文と孔林の表裏を照合。Numista画像はCC BY-NC-SA 4.0。非営利・継承条件を維持する。 |
-| `cn-5-military-1938` | （公開画像なし） | [Numista 206104](https://en.numista.com/206104) | 現物は5円軍票P#M25として登録され、M25a／M25bの別は未確定。掲載画像には追加印があるため、現物と同じ変種と確認できるまで除外。 |
+| `cn-5-military-1938` | `cn-5-military-1938-front.jpg`、`cn-5-military-1938-back.jpg` | 2026-12-20 追加。 [表](https://commons.wikimedia.org/wiki/File:%D0%AF%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D0%BD%D0%BA%D0%BD%D0%BE%D1%82%D0%B0_5_%D0%B8%D0%B5%D0%BD,_%D1%82%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA._%D0%9B%D0%B8%D1%86%D0%B5%D0%B2%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.webp) [原画像](https://upload.wikimedia.org/wikipedia/commons/f/fb/%D0%AF%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D0%BD%D0%BA%D0%BD%D0%BE%D1%82%D0%B0_5_%D0%B8%D0%B5%D0%BD%2C_%D1%82%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA._%D0%9B%D0%B8%D1%86%D0%B5%D0%B2%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.webp) [裏](https://commons.wikimedia.org/wiki/File:%D0%AF%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D0%BD%D0%BA%D0%BD%D0%BE%D1%82%D0%B0_5_%D0%B8%D0%B5%D0%BD,_%D1%82%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA._%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.webp) [原画像](https://upload.wikimedia.org/wikipedia/commons/4/40/%D0%AF%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D0%BD%D0%BA%D0%BD%D0%BE%D1%82%D0%B0_5_%D0%B8%D0%B5%D0%BD%2C_%D1%82%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA._%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.webp) [論文58頁・図3](https://moneymuseum.by/upload/iblock/6ff/ffa00h4tbp9vcq8nhikhcybal75yl2fb/%D0%AF%D1%80%D0%BE%D1%86%D0%BA%D0%B0%D1%8F.pdf) [型式資料](https://en.numista.com/206104) | 日本政府発行。Юлия Яроцкая『Банкаўскі веснік』2025年11月号58頁、図3。パブリックドメイン（PD-scan、PD-Japan、PD-1996）。P#M25の参考画像。 菅原道真、北野天満宮、赤い軍票加刷、裏面の梅花彩紋を照合。同一資料の表裏を使用し、透明余白を白に合成してJPEG化。所蔵券は透かしによるM25a／M25bの別が未確定。 |
 | cn-10-military-1938 | cn-10-military-1938-front.jpg, cn-10-military-1938-back.jpg | [Numista 203957](https://en.numista.com/203957) | 1938年、P#M27a、日本P#40への加刷、和気清麻呂と護王神社の表裏を照合。追加手押印のない発行券。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。 |
 | jp-50sen-1943 | jp-50sen-1943-front.jpg, jp-50sen-1943-back.jpg | [Numista 208853](https://en.numista.com/208853), [Numista実例](https://en.numista.com/catalogue/examples.php?id=208853), [日本銀行貨幣博物館](https://www.imes.boj.or.jp/cm/history/haifu/mod/meijiiko_shihei.pdf), [国家文化記憶庫](https://tcmb.culture.tw/zh-tw/detail?id=107000030566&indexCode=MOCCOLLECTIONS) | 昭和18年銘、組番号91～849、P#59b、靖国神社・金鵄と高千穂峰の表裏を照合。Numista実例画像はCC BY-NC-SA表示。非営利・継承条件を維持する。 |
 | `jp-50sen-1944` | `jp-50sen-1944-front.jpg`, `jp-50sen-1944-back.jpg` | 2026-12-16 差し替え。[表](https://commons.wikimedia.org/wiki/File:Japanese_government_small-face-value_paper_money_50_Sen_%28Yasukuni_Shrine%29_-_front.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/c/c2/Japanese_government_small-face-value_paper_money_50_Sen_%28Yasukuni_Shrine%29_-_front.jpg) [裏](https://commons.wikimedia.org/wiki/File:Japanese_government_small-face-value_paper_money_50_Sen_%28Yasukuni_Shrine%29_-_back.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/b/b5/Japanese_government_small-face-value_paper_money_50_Sen_%28Yasukuni_Shrine%29_-_back.jpg) | 靖国神社50銭。昭和十九年、組番号199は1～211の範囲。昭和二十年の306組を除外。 Eclipse2009（Wikimedia Commons）。パブリックドメイン（PD-Japan-exempt、PD-Japan）。 |
@@ -192,7 +192,7 @@
 
 | 登録ID | 券種 | 保留理由・照合先 |
 | --- | --- | --- |
-| `hn-1-2010` | ホンジュラス 1レンピラ | 2010年5月6日銘P#86eの表裏で、公開利用条件が明示された画像が未確保。[Numista](https://en.numista.com/208116) |
+| `hn-1-2010` | ホンジュラス 1レンピラ | 2026-12-20追記。2010年5月6日銘P#89b（旧記録のP#86eは同日銘の10レンピラ）。[Commonsの表面](https://commons.wikimedia.org/wiki/File:One_Lempira_note.jpg) は券面日付が一致し、CC BY-SA 4.0。対応する利用許諾付きの裏面は未確保。[1レンピラの型式](https://en.numista.com/208116)・[10レンピラの型式](https://en.numista.com/208008) |
 | `pmr-5-1994`、`pmr-10-1994` | 沿ドニエストル 5・10ルーブル | 1994年銘の候補P#17・P#18にはスヴォーロフの肖像があり、台帳記載の意匠と食い違う。所蔵券の券面照合待ち。[5ルーブル](https://en.numista.com/203726)・[10ルーブル](https://en.numista.com/203727) |
 | `bi-100-2011` | ブルンジ 100フラン | 公開ライセンス付きの候補は2011年9月1日銘。所蔵記録の11月1日銘に合う表裏が未確保。[画像候補](https://commons.wikimedia.org/wiki/File:Burundi_Franc_100_front.jpg) |
 | `ao-5-2012`、`ao-10-2012` | アンゴラ 5・10クワンザ | 2012年シリーズに対応し、個別画像の利用条件と表裏を確認できる組が未確保。[アンゴラの券種一覧](https://en.numista.com/catalogue/angola-6.html) |
@@ -210,7 +210,7 @@
 | `pl-100-1988` | ポーランド 100ズウォティ | 1988年12月1日銘の表画像はCC0で確認した。同じ型式の裏面を公開できる組が未確保。[表の出典](https://commons.wikimedia.org/wiki/File:Polish_100_Zlotych,_1988(obverse).webp) |
 | `md-1-2010` | モルドバ 1レウ | 2010年銘の公開画像は記番号が全桁ゼロで見本の穿孔がある。流通券の表裏が未確保。[見本の表](https://commons.wikimedia.org/wiki/File:1_leu_Moldova_2010_obverse.jpg) |
 | `kp-5000-2017-kim-jong-suk` | 北朝鮮 5,000ウォン 金正淑生誕100周年 | 記番号のある流通記念券P#CS20で利用条件が確認できる表裏が未確保。[型式資料](https://en.numista.com/203645) |
-| `cn-5-military-1938` | 占領下中国向け 5円軍票 | 所蔵券の透かしによる変種照合待ち。公開候補にはAI加工の履歴があり、採用を保留した。[候補画像の履歴](https://commons.wikimedia.org/wiki/File:5_yen_1938_obverse.jpg#filehistory) |
+| `cn-5-military-1938` | 占領下中国向け 5円軍票 | 2026-12-20に第3次発行P#M25の参考画像を追加。所蔵券の細分類は未確定。 |
 
 ## 2026-12-06 追加照合で採用した画像
 
@@ -254,3 +254,14 @@
 画像ごとの公開判断は `data/museum.json` の `imageRecords` に記録する。登録IDの表・裏それぞれに対象ファイル、出典、画面表示可否、印刷可否を持つ。再確認中の画像は、収蔵カード・詳細・展示・比較・拡大で非表示とし、Pages配信用の画像一覧からも外す。追加や差し替えの際は本文の出典記録と合わせて更新し、`node scripts/build-image-config.mjs` で配信設定を再生成する。既に公開されたGit履歴と過去の配信物はこの設定の対象外。
 
 2026-12-16 に差し替えた画像は、画面用JPEGの SHA-256 を `imageRecords` の各面の `sha256` に記録した。差し替え時は型式と利用条件を照合し、画像・出典・帰属表示・ハッシュを一緒に更新する。`node scripts/audit.mjs` でファイルと出典行の一致を検証できる。
+
+## 2026-12-20 未掲載の保有券の追加確認
+
+保有193券種のうち、公開画像のない75券種を既存の調査記録と照合した。占領下中国向け5円軍票1券種の表裏を追加し、表裏掲載は119券種、両面未掲載は74券種。
+
+| 登録ID | 候補と照合結果 |
+| --- | --- |
+| `hn-1-2010` | 2010年5月6日銘P#89bの公開可能な表面を特定。対応する裏面待ち。 |
+| `ar-10-1985` | アルゼンチン下院博物館の資料で1985年からの流通を確認。[Commonsの画像](https://commons.wikimedia.org/wiki/File:Billete_10_australes.png) は表面のみで対応する裏面は未確保。[下院博物館](https://www.hcdn.gob.ar/secgralpres/dcultura/museo/piezas/Billetes-australes/) |
+| `sheet-yu-1993` | Commonsで1993年500億ディナール券の表面を確認。ポーランド製紙博物館の図録にはP#136aの同一券の表裏があるが、個別図版の再利用条件が不明。[Commonsの表面](https://commons.wikimedia.org/wiki/File:50Billion-dinara-1993.JPG)・[図録](https://muzeumpapiernictwa.pl/wp-content/uploads/2022/02/TysiaceMilionyMiliardy_2022-02-15_72dpi.pdf#page=146) |
+| `hu-10000b-1946` | 製紙博物館の図録で1万BペンゲーP#132の表裏を確認。図録の個別図版の再利用条件と、Commonsの表面に掲示されたハンガリー国立銀行の許諾が当該券へ適用されるかが未確定。[図録](https://muzeumpapiernictwa.pl/wp-content/uploads/2022/02/TysiaceMilionyMiliardy_2022-02-15_72dpi.pdf#page=98)・[Commonsの表面](https://commons.wikimedia.org/wiki/File:HUP_10000B_1946_obverse.jpg) |
