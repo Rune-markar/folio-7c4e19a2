@@ -3,6 +3,7 @@
 This repository serves the public collection and exhibits. Banknote Lifecycle Ledger registers public accessions in the shared collection file.
 
 - [紙幣循環台帳を開く](https://rune-markar.github.io/folio-7c4e19a2/ledger/) · [移行とバックアップ](ledger/README.md)
+- [紙幣のまとめ買い候補を比較する](docs/BANKNOTE_LOTS.md)
 - Archive: https://rune-markar.github.io/folio-7c4e19a2/
 - Shared public database: `data/collection.json` (the initial holdings were imported from the NAS archive)
 - Excluded from the public dataset: storage locations, acquisition prices, private source URLs
