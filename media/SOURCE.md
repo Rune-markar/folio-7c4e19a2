@@ -20,7 +20,7 @@
 | `ro-1-2005` | `ro-1-2005-front.jpg`, `ro-1-2005-back.jpg` | [Numista 201653](https://en.numista.com/201653) | ページ上の画像表示は CC BY-NC-SA 4.0。P#117、2005年ポリマー券の額面・意匠を照合。非営利・継承条件を維持する。 |
 | `pl-50-1988` | `pl-50-1988-front.jpg`, `pl-50-1988-back.jpg` | [Numista 203924](https://en.numista.com/203924), [Wikimedia Commons 表](https://commons.wikimedia.org/wiki/File:Polish_50_Zlotych,_1988(obverse).webp), [裏](https://commons.wikimedia.org/wiki/File:Polish_50_Zlotych,_1988(reverse).webp) | NumistaでP#142cと1988年型を照合し、Commonsの1988年券画像を使用。画像は表裏ともCC0 1.0。 |
 | `pl-100-1988` | （公開画像なし） | [Numista 203926](https://en.numista.com/203926) | 台帳は1988年銘。掲載画像は1986年6月1日銘のP#143e.1だったため除外。 |
-| `md-1-2010` | （公開画像なし） | [モルドバ国立銀行](https://www.bnm.md/en/content/banknotes)、[Numista 202816](https://en.numista.com/202816) | 台帳は2010年銘のP#8h1。掲載画像は1994年銘だったため除外。 |
+| `md-1-2010` | `md-1-2010-front.jpg`、`md-1-2010-back.jpg` | 2026-12-20 掲載。[表](https://commons.wikimedia.org/wiki/File:1-Leu_Moldawien_2010_obv_5280px-1200dpi.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/5/5a/1-Leu_Moldawien_2010_obv_5280px-1200dpi.jpg)・[裏](https://commons.wikimedia.org/wiki/File:1-Leu_Moldawien_2010_rev_5280px-1200dpi.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/7/76/1-Leu_Moldawien_2010_rev_5280px-1200dpi.jpg) | Zenwortの実物スキャン。パブリックドメイン（モルドバ著作権法第8条の通貨）。表示用に幅240px・96dpiへ縮小。 2010年銘、Dorin Drăguțanu署名、シュテファン大公とカプリヤナ修道院。流通券の表裏。掲載券の透かし・セキュリティスレッドによる細分類は特定せず。[型式](https://en.numista.com/202816)・[著作権法第8条](https://agepi.md/sites/default/files/law/national/l_230-2022_en.pdf)・[複製条件・中央銀行法第59条](https://bnm.md/files/Law%20on%20the%20National%20Bank%20of%20Moldova%20no_%20548-XIII%20of%20July%2021%201995_02_08_2024.pdf#page=48) |
 | `by-1000-2000` | `by-1000-2000-front.jpg`, `by-1000-2000-back.jpg` | [Numista 205190](https://en.numista.com/205190) | ページ上の画像表示は CC BY-NC-SA 4.0。P#28、2000年1000ルーブル券の額面・意匠を照合。非営利・継承条件を維持する。 |
 | `ua-1-1992` | `ua-1-1992-front.jpg`, `ua-1-1992-back.jpg` | [Numista 202869](https://en.numista.com/202869) | ページ上の画像表示は CC BY-NC 4.0。P#103、1992年初期シリーズの1フリヴニャ券を照合。非営利公開に限定する。 |
 | `ua-2-1992` | `ua-2-1992-front.jpg`, `ua-2-1992-back.jpg` | [Numista 202867](https://en.numista.com/202867) | ページ上の画像表示は CC BY-NC-SA 4.0。P#104、1992年初期シリーズの2フリヴニ券を照合。非営利・継承条件を維持する。 |
@@ -143,7 +143,7 @@
 | `de-20000-1923` | `de-20000-1923-front.jpg`, `de-20000-1923-back.jpg` | 2026-12-16 差し替え。[表・裏](https://commons.wikimedia.org/wiki/File:GER-85-Reichsbanknote-20000_Mark_%281923%29.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/d/d0/GER-85-Reichsbanknote-20000_Mark_%281923%29.jpg) | GER-85。1923年2月の20,000マルク。中央の文字と裏面の左右の彩紋。 National Numismatic Collection, National Museum of American History（撮影 Godot13）。表裏の分割・縮小版も CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/ |
 | `de-20000000-1923` | `de-20000000-1923-front.jpg`, `de-20000000-1923-back.jpg` | 2026-12-16 差し替え。[表・裏](https://commons.wikimedia.org/wiki/File:20_Millionen_Mark_1923-07-25.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/d/db/20_Millionen_Mark_1923-07-25.jpg) | 1923年7月25日銘。Zwanzig Millionen、青い20と裏の透け。9月銘を除外。 Deutsche Reichsbank。パブリックドメイン（PD-scan-two、PD-Germany-§134-KUG、PD-1996）。 |
 | `de-50000000-1923` | `de-50000000-1923-front.jpg`, `de-50000000-1923-back.jpg` | 2026-12-16 差し替え。[表・裏](https://commons.wikimedia.org/wiki/File:50_Millionen_Mark_1923-07-25.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/8/80/50_Millionen_Mark_1923-07-25.jpg) | 1923年7月25日銘。Fünfzig Millionenと右の50。9月銘のGER-109を除外。 Deutsche Reichsbank。パブリックドメイン（PD-scan-two、PD-Germany-§134-KUG、PD-1996）。 |
-| `sheet-dk-20-1972` | `sheet-dk-20-1972-front.jpg`, `sheet-dk-20-1972-back.jpg` | 来歴未確定・公開停止 |
+| `sheet-dk-20-1972` | `sheet-dk-20-1972-front.jpg`、`sheet-dk-20-1972-back.jpg` | 2026-12-20 差し替え。[発行元資料](https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/danish-banknotes-today/no-longer-legal-tender)・[表裏原画像](https://www.nationalbanken.dk/media/x4npvtwk/1972-seddelserie-20kr.png?width=915&height=915&v=1da21325fef9870&hmac=a6bd0b095baf38c89f7e60f316ee6afa5f88ae434e3cb48ae4f91c0d90d2f757)・[出典表示条件](https://www.nationalbanken.dk/en/legal-information/copyright-and-use-of-logo)・[紙幣画像の利用条件](https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/rules-for-the-reproduction-of-banknotes-and-coins) | 出典 Danmarks Nationalbank。1972年シリーズの20クローネ。発行元画像の両面を分け、高さ200pxで掲載。 1972年はシリーズ名で、20クローネ券の流通開始は1980年。パウリーネ・トゥテインとイエスズメの表裏を照合。 |
 | `sheet-dk-10-1936` | `sheet-dk-10-1936-front.jpg`, `sheet-dk-10-1936-back.jpg` | 来歴未確定・公開停止 |
 
 ## 2026-08-15 表示方針の更新
@@ -208,7 +208,7 @@
 | `se-10-1968-commemorative` | スウェーデン 10クローナ 300周年記念 | 博物館の表裏は型式一致。博物館サイト内の表示に限る権利表示のため保留。[収蔵資料](https://samlingar.shm.se/object/28F71B20-903B-4B5A-BB06-E42EDF65790E) |
 | `ve-50-2018` | ベネズエラ 50ボリバル | 旧ボリバルと2018年の新ボリバルで同額面がある。所蔵券の年銘と通貨単位の照合待ち。[新ボリバル券](https://www.numismatica.info.ve/es/billetes/bbcv50bss-aa01%40.htm) |
 | `pl-100-1988` | ポーランド 100ズウォティ | 1988年12月1日銘の表画像はCC0で確認した。同じ型式の裏面を公開できる組が未確保。[表の出典](https://commons.wikimedia.org/wiki/File:Polish_100_Zlotych,_1988(obverse).webp) |
-| `md-1-2010` | モルドバ 1レウ | 2010年銘の公開画像は記番号が全桁ゼロで見本の穿孔がある。流通券の表裏が未確保。[見本の表](https://commons.wikimedia.org/wiki/File:1_leu_Moldova_2010_obverse.jpg) |
+| `md-1-2010` | モルドバ 1レウ | 2026-12-20に2010年銘の流通券の表裏を掲載。 |
 | `kp-5000-2017-kim-jong-suk` | 北朝鮮 5,000ウォン 金正淑生誕100周年 | 記番号のある流通記念券P#CS20で利用条件が確認できる表裏が未確保。[型式資料](https://en.numista.com/203645) |
 | `cn-5-military-1938` | 占領下中国向け 5円軍票 | 2026-12-20に第3次発行P#M25の参考画像を追加。所蔵券の細分類は未確定。 |
 
@@ -241,10 +241,11 @@
 | `ss-10-2011` | 南スーダン 10ポンド | 独立時の2011年型に合う、利用条件が明示された表裏が未確保。 |
 | `gn-100-1960` | ギニア 100フラン | 1960年3月1日の印字がある候補でも別年が併記される。候補画像は1998年銘のため除外。初期型の表裏が未確保。[ギニア中央銀行の資料](https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf#page=12) |
 | `gy-50-2016` | ガイアナ 50ドル 独立50周年 | 1966–2016の記念意匠に合う、利用許諾済みの表裏が未確保。 |
-| `mw-20-2016`、`mw-50-2016` | マラウイ 20・50クワチャ | 2016年1月1日付と各額面の意匠を照合でき、利用条件が明示された表裏が未確保。 |
+| `mw-20-2016`、`mw-50-2016` | マラウイ 20・50クワチャ | 2026-12-20に2016年1月1日銘の表裏を掲載。 |
 | `eg-25pt-2002`、`eg-25pt-2008` | エジプト 25ピアストル2型 | 2002年8月14日銘と2008年11月25日銘の表裏は未確保。公開の2008年候補は12月25日銘のため除外。[候補画像](https://commons.wikimedia.org/wiki/File:EGP_25_Piastres_2008_(Front).png) |
 | `za-100-2012` | 南アフリカ 100ランド | 2012年マンデラ・シリーズのケープバッファロー券で、利用条件が明示された表裏が未確保。 |
-| `er-1-1997` | エリトリア 1ナクファ | 1997年5月24日銘の表候補は見つかったが、利用条件が明示された同型の表裏が未確保。[表の候補](https://commons.wikimedia.org/wiki/File:One_Eritrean_Nakfa.png) |
+| `er-1-1997` | `er-1-1997-front.jpg`、`er-1-1997-back.jpg` | 2026-12-20 掲載。[表](https://commons.wikimedia.org/wiki/File:Eritrea-1Nakfa.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/6/68/Eritrea-1Nakfa.jpg)・[裏](https://commons.wikimedia.org/wiki/File:1nakfa.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/3/3a/1nakfa.jpg) | עוזי ו.。表面の券面外の余白を縮めてJPEG化。CC BY-SA 3.0。 https://creativecommons.org/licenses/by-sa/3.0/ AzWiEd。裏面を表示用に等比縮小・JPEG化。CC BY-SA 4.0。 https://creativecommons.org/licenses/by-sa/4.0/ 1997年5月24日銘P#1。発行体、3人の子どもの肖像、裏面の屋外で学ぶ子どもを照合。表裏は同じ型式の別個体の資料。[型式](https://en.numista.com/203224) |
+| `er-1-1997` | エリトリア 1ナクファ | 2026-12-20に1997年5月24日銘の表裏を掲載。 |
 | `hr-10-1991`、`hr-200-1991` | クロアチア 10・200ディナール | 1991年のクロアチア独立期券。検索で見つかった同額面のユーゴスラビア券を除外し、利用許諾済みの表裏を保留。[型式資料](https://www.muzej-senj.hr/wp-content/uploads/2024/05/07-TABLA-NUMIZMATIKA-HRD-v06-EN.pdf) |
 | `hr-50000-1993`、`hr-100000-1993` | クロアチア 50,000・100,000ディナール | 1993年銘の高額面型に合う、利用許諾済みの表裏が未確保。[型式資料](https://www.kunalipa.com/katalog/hrvatski-dinar/hrd-2.php) |
 | `mk-10-1992`、`mk-10-2018` | 北マケドニア 10デナル 初期券・ポリマー券 | 1992年初回発行券と2018年透明窓付き券を区別して照合し、公開に使える表裏は未確保。 |
@@ -265,3 +266,12 @@
 | `ar-10-1985` | アルゼンチン下院博物館の資料で1985年からの流通を確認。[Commonsの画像](https://commons.wikimedia.org/wiki/File:Billete_10_australes.png) は表面のみで対応する裏面は未確保。[下院博物館](https://www.hcdn.gob.ar/secgralpres/dcultura/museo/piezas/Billetes-australes/) |
 | `sheet-yu-1993` | Commonsで1993年500億ディナール券の表面を確認。ポーランド製紙博物館の図録にはP#136aの同一券の表裏があるが、個別図版の再利用条件が不明。[Commonsの表面](https://commons.wikimedia.org/wiki/File:50Billion-dinara-1993.JPG)・[図録](https://muzeumpapiernictwa.pl/wp-content/uploads/2022/02/TysiaceMilionyMiliardy_2022-02-15_72dpi.pdf#page=146) |
 | `hu-10000b-1946` | 製紙博物館の図録で1万BペンゲーP#132の表裏を確認。図録の個別図版の再利用条件と、Commonsの表面に掲示されたハンガリー国立銀行の許諾が当該券へ適用されるかが未確定。[図録](https://muzeumpapiernictwa.pl/wp-content/uploads/2022/02/TysiaceMilionyMiliardy_2022-02-15_72dpi.pdf#page=98)・[Commonsの表面](https://commons.wikimedia.org/wiki/File:HUP_10000B_1946_obverse.jpg) |
+
+## 2026-12-20 追加掲載で確認した画像
+
+1972年シリーズのデンマーク20クローネ、モルドバの2010年銘1レウ、マラウイの2016年銘20・50クワチャ、エリトリアの1997年銘1ナクファの表裏を掲載した。保有193券種のうち表裏掲載124券種、未掲載69券種。
+
+| 登録ID | 画像ファイル | 出典 | 利用条件・照合結果 |
+| --- | --- | --- | --- |
+| `mw-20-2016` | `mw-20-2016-front.jpg`、`mw-20-2016-back.jpg` | 2026-12-20 掲載。[表](https://commons.wikimedia.org/wiki/File:MWK0020v.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/8/8c/MWK0020v.jpg)・[裏](https://commons.wikimedia.org/wiki/File:MWK0020r.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/b/b7/MWK0020r.jpg) | Ahandrich（Wikimedia Commons）。画像は表裏ともCC0 1.0。表示用に縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/ 2016年1月1日銘P#63c、インコシ・ヤ・マコシ・ムンベルワ2世（ラザロ・ムクゾ・ジェレ）とマチンガ教員養成校を照合。[発行元資料](https://www.rbm.mw/BankingCurrency/MalawiCurrency/)・[型式](https://en.numista.com/204177) |
+| `mw-50-2016` | `mw-50-2016-front.jpg`、`mw-50-2016-back.jpg` | 2026-12-20 掲載。[表](https://commons.wikimedia.org/wiki/File:MWK0050v.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/c/cb/MWK0050v.jpg)・[裏](https://commons.wikimedia.org/wiki/File:MWK0050r.jpg)・[原画像](https://upload.wikimedia.org/wikipedia/commons/7/7d/MWK0050r.jpg) | Ahandrich（Wikimedia Commons）。画像は表裏ともCC0 1.0。表示用に縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/ 2016年1月1日銘P#64c、インコシ・ヤ・マコシ・フィリップ・ゴマニ2世とカスング国立公園の象とサファリ車を照合。[発行元資料](https://www.rbm.mw/BankingCurrency/MalawiCurrency/)・[型式](https://en.numista.com/203472) |

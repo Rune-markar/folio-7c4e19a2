@@ -3162,15 +3162,19 @@
     "sheet-dk-20-1972": {
       "front": {
         "file": "media/sheet-dk-20-1972-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/danish-banknotes-today/no-longer-legal-tender",
+        "credit": "出典 Danmarks Nationalbank。1972年シリーズの20クローネ。発行元画像の両面を分け、高さ200pxで掲載。",
+        "sha256": "23ead8a3f31f240130be81a2fcb0ee55358b5aa6f4ae60df9e048efe99fb8d28"
       },
       "back": {
         "file": "media/sheet-dk-20-1972-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/danish-banknotes-today/no-longer-legal-tender",
+        "credit": "出典 Danmarks Nationalbank。1972年シリーズの20クローネ。発行元画像の両面を分け、高さ200pxで掲載。",
+        "sha256": "5dd4d00f7d81c725b976671c74f45ff91b337b092b3f66a196e3ac8121392795"
       }
     },
     "sheet-dk-10-1936": {
@@ -4891,6 +4895,78 @@
         "print": false,
         "source": "https://commons.wikimedia.org/wiki/File:Series_A_100_Yen_Bank_of_Japan_note_-_Back.jpg",
         "credit": "Commonsの各ファイルにPD-Japan-exemptの表示。Eclipse2009登録。表の赤い新円標識と青系の裏面を照合。表は縦横比を維持して縮小し、裏は500pxの配信画像を使用した。"
+      }
+    },
+    "md-1-2010": {
+      "front": {
+        "file": "media/md-1-2010-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:1-Leu_Moldawien_2010_obv_5280px-1200dpi.jpg",
+        "credit": "Zenwortの実物スキャン。パブリックドメイン（モルドバ著作権法第8条の通貨）。表示用に幅240px・96dpiへ縮小。",
+        "sha256": "1424f8109d36787bbfa974f8249fae22f6233981115caca6e7493008e5e3f227"
+      },
+      "back": {
+        "file": "media/md-1-2010-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:1-Leu_Moldawien_2010_rev_5280px-1200dpi.jpg",
+        "credit": "Zenwortの実物スキャン。パブリックドメイン（モルドバ著作権法第8条の通貨）。表示用に幅240px・96dpiへ縮小。",
+        "sha256": "6969046919a417de78acb48385cd43edf25b23a25e2884c5b903f872edfc3303"
+      }
+    },
+    "mw-20-2016": {
+      "front": {
+        "file": "media/mw-20-2016-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:MWK0020v.jpg",
+        "credit": "Ahandrich（Wikimedia Commons）。画像は表裏ともCC0 1.0。表示用に縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "388ba0282c633ec2a910e159fd8500480f0553d5fa8694a61dd546153c301538"
+      },
+      "back": {
+        "file": "media/mw-20-2016-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:MWK0020r.jpg",
+        "credit": "Ahandrich（Wikimedia Commons）。画像は表裏ともCC0 1.0。表示用に縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "5852a86dd569c77c84fb1e41972658e7f95332863efc8d52723d4c874370e2e9"
+      }
+    },
+    "mw-50-2016": {
+      "front": {
+        "file": "media/mw-50-2016-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:MWK0050v.jpg",
+        "credit": "Ahandrich（Wikimedia Commons）。画像は表裏ともCC0 1.0。表示用に縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "b5a2069fd4673402fa500bda70a5b3fc24300f60f0f17e00e29a20befb03400a"
+      },
+      "back": {
+        "file": "media/mw-50-2016-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:MWK0050r.jpg",
+        "credit": "Ahandrich（Wikimedia Commons）。画像は表裏ともCC0 1.0。表示用に縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "47508dbb2a89d626e68fdcf9ea2c762de993f63cfcc0ecc3ed907aae714012d1"
+      }
+    },
+    "er-1-1997": {
+      "front": {
+        "file": "media/er-1-1997-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Eritrea-1Nakfa.jpg",
+        "credit": "עוזי ו.。表面の券面外の余白を縮めてJPEG化。CC BY-SA 3.0。 https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "89df1b09ad42a19cfc0751c342ba90be9ce5bab68d1d5fb6868733d793a2bbee"
+      },
+      "back": {
+        "file": "media/er-1-1997-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:1nakfa.jpg",
+        "credit": "AzWiEd。裏面を表示用に等比縮小・JPEG化。CC BY-SA 4.0。 https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "b789da55b4b8e74e737dd8444fe4ec9a584f045787d9e45b01f0a13fda6ef930"
       }
     }
   },
