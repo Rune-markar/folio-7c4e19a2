@@ -1,5 +1,6 @@
 import { japanBanknotes } from "./japan-banknotes.mjs";
 import { saveSharedChange, publicItem, publicDescription, publicDescriptionFields } from "./shared-collection.mjs";
+import { collectionForLedger, publication } from "./public-collection.mjs";
 
 const PUBLIC_SITE="https://rune-markar.github.io/folio-7c4e19a2/";
 const PUBLIC_DATA_URL=new URL("data/collection.json",PUBLIC_SITE).href;
@@ -9,7 +10,7 @@ const ACHIEVEMENT_RULES_URL=new URL("achievements.mjs",PUBLIC_SITE).href;
 const PRIVATE_KEY="banknote-circulation-ledger-v1";
 const PRIVATE_MARKET_KEY="banknote-circulation-market-v1";
 const PUBLIC_CACHE_KEY="folio-public-collection-cache-v2";
-let publicDatabase={schemaVersion:null,updatedAt:"",items:[]};
+let publicDatabase = collectionForLedger({schemaVersion:null, updatedAt:"", items:[]});
 let publicImageRecords = {};
 let privateNotes=loadPrivateNotes();
 let privateMarket=marketData(readStorage(PRIVATE_MARKET_KEY));
@@ -108,10 +109,6 @@ async function loadPublicImageRecords() {
   } catch {}
   return {};
 }
-function normalizePublic(item){
-  const duplicateQty=Number(item.duplicateQty||0),collectionQty=Number(item.collectionQty||0);
-  return {id:item.id,source:"world-banknote-archive",country:item.country||"",region:item.region||"",currency:item.currency||"",denomination:item.denomination||"",year:item.year||"",quantity:collectionQty+duplicateQty,collectionQty,duplicateQty,status:duplicateQty>0?"Sale Candidate":"Collection",acquisitionCost:0,acquisitionPurpose:"公開所蔵データ",imageFront:item.images?.front||"",imageBack:item.images?.back||"",story:item.story||""};
-}
 function setText(value,...ids){
   for(const id of ids)$(id).textContent=value;
 }
@@ -138,19 +135,11 @@ function renderPackageStudio(){
     return `<article class="package-card${accepted?" accepted":""}"><div class="package-top"><span class="proposal-tag">${accepted?"採用済み":"未確認の提案"}</span><small>${candidate.pieceCount}枚</small></div><h3>${esc(candidate.title)}</h3><div class="package-items">${esc(itemNames)}</div>${priceBlock}<div class="package-actions"><button class="secondary-action" data-open-market="${esc(candidate.id)}">＋ 成約事例</button><button class="secondary-action" data-research="${esc(candidate.id)}">調査データ</button><button class="${accepted?"secondary-action":"primary-action"}" data-approve-package="${esc(candidate.id)}">${accepted?"採用を取消":"候補を採用"}</button>${observations.length?`<button class="text-action" data-clear-market="${esc(candidate.id)}">証拠を消去</button>`:""}</div></article>`;
   }).join("");
 }
-function readPublicCollection(data){
-  if(!Array.isArray(data?.items))throw new Error("items missing");
-  return {
-    schemaVersion:data.schemaVersion,
-    updatedAt:data.updatedAt,
-    items:data.items.map(normalizePublic)
-  };
-}
 let sharedDatabase;
 function acceptCollection(data) {
-  const collection = readPublicCollection(data);
+  if (data === sharedDatabase) return;
   if (sharedDatabase && Date.parse(sharedDatabase.updatedAt) > Date.parse(data.updatedAt)) return;
-  publicDatabase = collection;
+  publicDatabase = collectionForLedger(data);
   sharedDatabase = data;
 }
 async function syncPublicCollection(){
@@ -166,11 +155,12 @@ async function syncPublicCollection(){
     ]);
     publicImageRecords = imageRecords;
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
-    const data=await response.json();
+    const snapshot = publication(await response.json(), previousSnapshot);
+    const { data } = snapshot;
     acceptCollection(data);
-    publishedSnapshot = data;
+    publishedSnapshot = snapshot;
     snapshotFromCache = false;
-    try { localStorage.setItem(PUBLIC_CACHE_KEY, JSON.stringify(data)); } catch {}
+    try { localStorage.setItem(PUBLIC_CACHE_KEY, snapshot.json); } catch {}
     const pending = Date.parse(sharedDatabase.updatedAt) > Date.parse(data.updatedAt);
     state.innerHTML = pending ? "<i></i> 公開待ち" : "<i></i> 同期済み";
     setText(pending ? "収集実績と展示は公開データ更新後に反映されます。"
@@ -183,10 +173,12 @@ async function syncPublicCollection(){
   }
   renderPublicCollection();
   try {
-    if (!publishedSnapshot) return;
+    if (!publishedSnapshot || (analysis && publishedSnapshot === previousSnapshot)) return;
     const { summarizeThemes } = await rules;
-    const previous = analysis || (!snapshotFromCache && previousSnapshot && summarizeThemes(previousSnapshot));
-    analysis = indexAchievements(summarizeThemes(publishedSnapshot), publishedSnapshot.items);
+    const previous = analysis || (previousSnapshot && previousSnapshot !== publishedSnapshot &&
+      summarizeThemes(previousSnapshot.data));
+    const { data } = publishedSnapshot;
+    analysis = indexAchievements(summarizeThemes(data), data.items);
     if ($("theme-category").options.length === 1) {
       for (const [key, label] of Object.entries(analysis.themeCategories)) $("theme-category").add(new Option(label, key));
     }
@@ -211,22 +203,16 @@ function requestViewRender(view, render) {
 }
 
 function renderPublicCollection(){
-  const publicItems=publicDatabase.items;
-  let totalPieces = 0, duplicatePieces = 0, duplicateTypes = 0;
-  for (const note of publicItems) {
-    totalPieces += note.quantity;
-    duplicatePieces += note.duplicateQty;
-    if (note.duplicateQty > 0) duplicateTypes++;
-  }
-  setText(publicItems.length,"metric-types","nav-collection-count");
+  const { items, totalPieces, duplicatePieces, duplicateItems } = publicDatabase;
+  setText(items.length,"metric-types","nav-collection-count");
   setText(totalPieces,"metric-quantity");
   setText(duplicatePieces,"metric-surplus","nav-surplus-count","pipeline-candidate");
-  setText(duplicateTypes,"surplus-count");
+  setText(duplicateItems.length,"surplus-count");
   requestViewRender("surplus", renderSurplus);
   renderPrivateLedger();
 }
 function renderSurplus(){
-  const duplicateItems = publicDatabase.items.filter(note => note.duplicateQty > 0);
+  const { duplicateItems } = publicDatabase;
   $("surplus-list").innerHTML=duplicateItems.length?duplicateItems.map(note=>`<article class="surplus-item">${visual(note)}<div><b>${esc(noteName(note))}</b><small>本蔵${note.collectionQty}枚 + 重複${note.duplicateQty}枚</small></div></article>`).join(""):'<p class="empty-state">公開データ上の重複はありません。</p>';
   packageCandidates=BLLPricing.buildPackageCandidates(duplicateItems);
   renderPackageStudio();
@@ -259,7 +245,7 @@ function renderPrivateLedger(){
 
 let collectionRows;
 function buildCollectionRows() {
-  const ids = new Set(publicDatabase.items.map(note => note.id));
+  const { ids } = publicDatabase;
   const localOnly = privateNotes.filter(note => !ids.has(String(note.id).replace(/^local-/, "folio-")));
   return [...publicDatabase.items, ...localOnly].map(note => ({
     note,
@@ -635,7 +621,7 @@ try {
   const cache = readStorage(PUBLIC_CACHE_KEY);
   if (cache) {
     acceptCollection(cache);
-    publishedSnapshot = cache;
+    publishedSnapshot = publication(cache);
     snapshotFromCache = true;
   } else {
     const previousCache = readStorage("folio-public-collection-cache-v1");
