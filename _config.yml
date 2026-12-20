@@ -7,10 +7,16 @@ exclude:
   - 'media/*'
 include:
   - SOURCE.md
+  - ar-1-1985-back.jpg
+  - ar-1-1985-front.jpg
   - ar-10-1983-peso-argentino-back.jpg
   - ar-10-1983-peso-argentino-front.jpg
+  - ar-10-1985-back.jpg
+  - ar-10-1985-front.jpg
   - ar-5-1974-back.jpg
   - ar-5-1974-front.jpg
+  - ar-5-1985-back.jpg
+  - ar-5-1985-front.jpg
   - ar-5000-1977-back.jpg
   - ar-5000-1977-front.jpg
   - at-1000-1922-back.jpg
@@ -21,6 +27,12 @@ include:
   - bg-200-1951-front.jpg
   - bg-25-1951-back.jpg
   - bg-25-1951-front.jpg
+  - bh-1-1973-back.jpg
+  - bh-1-1973-front.jpg
+  - bi-100-2011-back.jpg
+  - bi-100-2011-front.jpg
+  - br-10-1974-back.jpg
+  - br-10-1974-front.jpg
   - by-100-1992-back.jpg
   - by-100-1992-front.jpg
   - by-100-2000-back.jpg
@@ -89,12 +101,16 @@ include:
   - er-10-1997-front.jpg
   - es-100-1970-back.jpg
   - es-100-1970-front.jpg
+  - gb-boe-1-1981-back.jpg
+  - gb-boe-1-1981-front.jpg
   - gw-100-1990-back.jpg
   - gw-100-1990-front.jpg
   - gw-50-1990-back.jpg
   - gw-50-1990-front.jpg
   - hk-10-1992-back.jpg
   - hk-10-1992-front.jpg
+  - hn-1-2010-back.jpg
+  - hn-1-2010-front.jpg
   - hr-100000-1993-back.jpg
   - hr-100000-1993-front.jpg
   - hr-50000-1993-back.jpg
@@ -159,6 +175,8 @@ include:
   - kp-500-2018-commemorative-front.jpg
   - kz-200-2006-back.jpg
   - kz-200-2006-front.jpg
+  - lb-25-1983-back.jpg
+  - lb-25-1983-front.jpg
   - manchukuo-50fen-1941-back.jpg
   - manchukuo-50fen-1941-front.jpg
   - md-1-2010-back.jpg
@@ -205,12 +223,18 @@ include:
   - ph-100-1944-front.jpg
   - ph-5-1943-back.jpg
   - ph-5-1943-front.jpg
+  - pl-100-1988-back.jpg
+  - pl-100-1988-front.jpg
   - pl-50-1988-back.jpg
   - pl-50-1988-front.jpg
   - pmr-1-1994-back.jpg
   - pmr-1-1994-front.jpg
   - pmr-1-2007-back.jpg
   - pmr-1-2007-front.jpg
+  - pmr-10-1994-back.jpg
+  - pmr-10-1994-front.jpg
+  - pmr-5-1994-back.jpg
+  - pmr-5-1994-front.jpg
   - ro-1-2005-back.jpg
   - ro-1-2005-front.jpg
   - ro-500-1991-back.jpg

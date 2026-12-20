@@ -2538,43 +2538,61 @@
     "ar-1-1985": {
       "front": {
         "file": "media/ar-1-1985-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/201738",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "1458ad36ff27cae33c19ef7341272fce12fea685ed7da08264ae9164c901ef47",
+        "caption": "無年銘・同型参考例"
       },
       "back": {
         "file": "media/ar-1-1985-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/201738",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "cf675aed3db092efc2477b343fda6405a2e336cb609eb6eaf10e171ed6fa6a9a",
+        "caption": "無年銘・同型参考例"
       }
     },
     "ar-5-1985": {
       "front": {
         "file": "media/ar-5-1985-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/202634",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "64f233d858c054837db777faddb5f92775168cb7f38847ecfb4becad72c0a381",
+        "caption": "無年銘・同型参考例"
       },
       "back": {
         "file": "media/ar-5-1985-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/202634",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "84ca1cf9ff3c9f6bab19cea7b099de273c0427f4fe7b43950b41e9faa6540d0e",
+        "caption": "無年銘・同型参考例"
       }
     },
     "ar-10-1985": {
       "front": {
         "file": "media/ar-10-1985-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/203806",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "d44bd58a78bbd51278a4b9ba3c319e2b543e1b53ec8fffbc551733dc892c62b0",
+        "caption": "無年銘・同型参考例"
       },
       "back": {
         "file": "media/ar-10-1985-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/203806",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "42ed0393148dfdad53af9c5eeff12c0a85034b9b1041a81e68f5abaca442ecb9",
+        "caption": "無年銘・同型参考例"
       }
     },
     "ar-5-1974": {
@@ -3206,15 +3224,19 @@
     "br-10-1974": {
       "front": {
         "file": "media/br-10-1974-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://en.numista.com/205668"
+        "source": "https://en.numista.com/205668",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "9f83fe4d2ea301aa19d5d9c281b53650bcfaf4c0add2e197d955e05f08b686b1"
       },
       "back": {
         "file": "media/br-10-1974-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://en.numista.com/205668"
+        "source": "https://en.numista.com/205668",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "24edcc3d47b644737cc2e41616b6548cb73045b96715a26f5c64a2c0026419fb"
       }
     },
     "br-100-1989": {
@@ -5055,6 +5077,156 @@
         "source": "https://en.numista.com/203368",
         "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
         "sha256": "326b6bf9856c4fd45e497b49e20120f4029ed6c137dc5bcd929aca1c8f04814b"
+      }
+    },
+    "pmr-5-1994": {
+      "front": {
+        "file": "media/pmr-5-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:5_Kupon_ruble_obverse.jpg",
+        "credit": "沿ドニエストル共和国銀行発行。Wikimedia Commonsの自己スキャン。パブリックドメイン（PD-PMR-exempt、PD-MD-exempt）。",
+        "sha256": "135f6855c0db7f91fbaff41d095bf1e7fc3d26ef8f792c36b05222a814621405"
+      },
+      "back": {
+        "file": "media/pmr-5-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:5_Kupon_ruble_reverse.jpg",
+        "credit": "沿ドニエストル共和国銀行発行。Wikimedia Commonsの自己スキャン。パブリックドメイン（PD-PMR-exempt、PD-MD-exempt）。",
+        "sha256": "25671d73b73c2bef52fda596ff3ace2e8b2baa3450ccc7c65e9b80d4b097e282"
+      }
+    },
+    "pmr-10-1994": {
+      "front": {
+        "file": "media/pmr-10-1994-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Transnistria_10_Obverse.jpg",
+        "credit": "沿ドニエストル共和国銀行発行。Wikimedia Commonsの自己スキャン。パブリックドメイン（PD-PMR-exempt、PD-MD-exempt）。",
+        "sha256": "72b17f6e0923b47b23791b892cd2230fad7c06d11a2ecb58f66c4261826df5b3"
+      },
+      "back": {
+        "file": "media/pmr-10-1994-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Transnistria_10_Reverse.jpg",
+        "credit": "沿ドニエストル共和国銀行発行。Wikimedia Commonsの自己スキャン。パブリックドメイン（PD-PMR-exempt、PD-MD-exempt）。",
+        "sha256": "0f6d88a225b67d6b2ea8f08cc401fd693262365b9ce511a98dac5e6b68a321c8"
+      }
+    },
+    "hn-1-2010": {
+      "front": {
+        "file": "media/hn-1-2010-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/208116",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "44f2cfa5d4841e55834149884fbad002e5dbdf4ab15754c03edfd8ac7f2cd562"
+      },
+      "back": {
+        "file": "media/hn-1-2010-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/208116",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "5c74724d396a7fd779faf531484d094e62570c20cc71f4ae30f286ef5d7e0dc8"
+      }
+    },
+    "lb-25-1983": {
+      "front": {
+        "file": "media/lb-25-1983-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/213112",
+        "credit": "Akhtaruzzaman Prodhan（Numista）。CC BY 4.0。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "c13dd2f2e39d2b9544deea8638065b202ca378aa13d5dee074a170310a128ae9",
+        "caption": "1983年8月25日銘の参考例"
+      },
+      "back": {
+        "file": "media/lb-25-1983-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/213112",
+        "credit": "Akhtaruzzaman Prodhan（Numista）。CC BY 4.0。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "76e07342d08c3140555b392329bfb7b38b98956e7e80aa301549d12f838e79d6",
+        "caption": "同参考例"
+      }
+    },
+    "pl-100-1988": {
+      "front": {
+        "file": "media/pl-100-1988-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Polish_100_Zlotych,_1988(obverse).webp",
+        "credit": "表面はByRussia45（Wikimedia Commons）。CC0 1.0。縮小・JPEG化。 https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "f2207d95681ee57b6420d25f8d880e6008a2b795af36b1aa0bc6ebc9a6faa278",
+        "caption": "1988年12月1日銘"
+      },
+      "back": {
+        "file": "media/pl-100-1988-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203926",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "44e87597ec854a5cacf7ec190e0d0f7f02f13aa60fbddc4759dcd149f9967a6f",
+        "caption": "1986年券の共通意匠"
+      }
+    },
+    "bi-100-2011": {
+      "front": {
+        "file": "media/bi-100-2011-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Burundi_Franc_100_front.jpg",
+        "credit": "表面はNagerLB（Wikimedia Commons）。CC BY-SA 4.0。縮小・JPEG化。 https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "5b05b64f0a1e7619537bb1cfadae426ed93e8064539a54df155078a53d553058",
+        "caption": "2011年9月1日銘の参考例"
+      },
+      "back": {
+        "file": "media/bi-100-2011-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202888",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "a84b3a0e569eeade6ad3b4df623e2ab051ddb7264359ec4ebd77bf48a74234bb",
+        "caption": "2010年券の共通意匠"
+      }
+    },
+    "bh-1-1973": {
+      "front": {
+        "file": "media/bh-1-1973-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/208280",
+        "credit": "Akhtaruzzaman Prodhan（Numista）。CC BY 4.0。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "85451feafac1a3ab00c3a8cd89a60eb045a1d9b7a70d68573e9a0a647aaa6389"
+      },
+      "back": {
+        "file": "media/bh-1-1973-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/208280",
+        "credit": "Akhtaruzzaman Prodhan（Numista）。CC BY 4.0。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "6456e9a1021a2ab7417ddd612bd437a4a3b5159203fab5a8df110972d8c4a83d"
+      }
+    },
+    "gb-boe-1-1981": {
+      "front": {
+        "file": "media/gb-boe-1-1981-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202356",
+        "credit": "ngdawa（Numista）。イングランド銀行のデジタル掲載条件に合わせて22度傾けた表示画像。CC BY-NC-SA 4.0。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "4df5dc95ee911b7c1224f392f141f6afc2c6a45114a9f53d9b81a51032210b6e"
+      },
+      "back": {
+        "file": "media/gb-boe-1-1981-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202356",
+        "credit": "ngdawa（Numista）。イングランド銀行のデジタル掲載条件に合わせて22度傾けた表示画像。CC BY-NC-SA 4.0。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "fa4b97fa0d87148981ecc3dac3e4ef3c17985881b9315defc2a067d97c31a857"
       }
     }
   },
