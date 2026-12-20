@@ -2624,15 +2624,19 @@
     "pe-500-1987": {
       "front": {
         "file": "media/pe-500-1987-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/203771",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "5e2aadc1c25fcf24c924ba4188d5bd2d34b7b553bae093123cd6e8722487b85d"
       },
       "back": {
         "file": "media/pe-500-1987-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/203771",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "54e505b44f43b40cb558b25dc3b5453d05cb2b10f4069868d455a9c4b864767a"
       }
     },
     "br-5-1964": {
@@ -2934,15 +2938,19 @@
     "sheet-yu-1993": {
       "front": {
         "file": "media/sheet-yu-1993-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:50_milijardi.png",
+        "credit": "ユーゴスラビア国立銀行発行。Savasampionが公開した表裏画像。パブリックドメイン（PD-SCGGov）。表示用JPEG。",
+        "sha256": "1a43691b6459b658104ab9728ed76e8285a65475d6b193483ceb5835409f829d"
       },
       "back": {
         "file": "media/sheet-yu-1993-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:50_milijardi_zadnja.png",
+        "credit": "ユーゴスラビア国立銀行発行。Savasampionが公開した表裏画像。パブリックドメイン（PD-SCGGov）。表示用JPEG。",
+        "sha256": "9e3d261cbaed09e14d59e747ef5fe3a0081a12787bcfd0c3241601a732d02b8c"
       }
     },
     "sheet-fr-5-1966": {
@@ -3026,15 +3034,19 @@
     "ar-10-1983-peso-argentino": {
       "front": {
         "file": "media/ar-10-1983-peso-argentino-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/203785",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "ae9aaab73136823d514ef437f0e5836f3f3c86b607560b60515f8ba6926737d1"
       },
       "back": {
         "file": "media/ar-10-1983-peso-argentino-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/203785",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "cf82954caa1db4247041a7f5ea291b834ce77ca44ce7d9f5315c5a4aa1cd4014"
       }
     },
     "hu-10000b-1946": {
@@ -3420,15 +3432,19 @@
     "mn-20-1981": {
       "front": {
         "file": "media/mn-20-1981-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0046.htm"
+        "source": "https://en.numista.com/203401",
+        "credit": "ngdawa（Numista）。表裏の画像はCC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "3a6553224b00a7b989d60d6066c8b1d46f3542f3706a8a040581454ee375d2de"
       },
       "back": {
         "file": "media/mn-20-1981-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0046.htm"
+        "source": "https://en.numista.com/203401",
+        "credit": "ngdawa（Numista）。表裏の画像はCC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "6e66dc27ff44347af720d5f31868a9a0009a5e5b0337eae13fd8a06206b7e491"
       }
     },
     "mn-50-1981": {
@@ -4967,6 +4983,78 @@
         "source": "https://commons.wikimedia.org/wiki/File:1nakfa.jpg",
         "credit": "AzWiEd。裏面を表示用に等比縮小・JPEG化。CC BY-SA 4.0。 https://creativecommons.org/licenses/by-sa/4.0/",
         "sha256": "b789da55b4b8e74e737dd8444fe4ec9a584f045787d9e45b01f0a13fda6ef930"
+      }
+    },
+    "gw-50-1990": {
+      "front": {
+        "file": "media/gw-50-1990-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/210077",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "ade80bc2ee73b7df535b36dae0d89a5652610e2766e563ae5ab7a4a4429c7c2e"
+      },
+      "back": {
+        "file": "media/gw-50-1990-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/210077",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "c25a7dc2fa40eed1182abc9e3ae3a78ddd8417c393a3668fd53bde25007de87f"
+      }
+    },
+    "gw-100-1990": {
+      "front": {
+        "file": "media/gw-100-1990-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203058",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "c270f626e662bdacc11be0d538957e4b29f4e27abf0d59aa9e1b0853da20fd17"
+      },
+      "back": {
+        "file": "media/gw-100-1990-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203058",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "f7a339d26a08d27d9e1cf2329e35d536f30bfe67d61614e483cf1a57e1bfc99a"
+      }
+    },
+    "hr-50000-1993": {
+      "front": {
+        "file": "media/hr-50000-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202097",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "6d7c7faf37543d29945d9711a6d2211c91ccb9f7c9dc3c570ba8edcbfd5fb33c"
+      },
+      "back": {
+        "file": "media/hr-50000-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202097",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "8857422b6f5d82d931abf576d49fede05abfc9f7cca8e1a96358462c01b9d502"
+      }
+    },
+    "hr-100000-1993": {
+      "front": {
+        "file": "media/hr-100000-1993-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203368",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "6d5d6eb443e0b243bf3852b4781f6851df9f67268b7939e27b56b72e5ab35a55"
+      },
+      "back": {
+        "file": "media/hr-100000-1993-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/203368",
+        "credit": "hex7ech（Numista）。表裏の画像はCC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "326b6bf9856c4fd45e497b49e20120f4029ed6c137dc5bcd929aca1c8f04814b"
       }
     }
   },

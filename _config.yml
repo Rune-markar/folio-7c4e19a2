@@ -7,6 +7,8 @@ exclude:
   - 'media/*'
 include:
   - SOURCE.md
+  - ar-10-1983-peso-argentino-back.jpg
+  - ar-10-1983-peso-argentino-front.jpg
   - ar-5-1974-back.jpg
   - ar-5-1974-front.jpg
   - ar-5000-1977-back.jpg
@@ -87,8 +89,16 @@ include:
   - er-10-1997-front.jpg
   - es-100-1970-back.jpg
   - es-100-1970-front.jpg
+  - gw-100-1990-back.jpg
+  - gw-100-1990-front.jpg
+  - gw-50-1990-back.jpg
+  - gw-50-1990-front.jpg
   - hk-10-1992-back.jpg
   - hk-10-1992-front.jpg
+  - hr-100000-1993-back.jpg
+  - hr-100000-1993-front.jpg
+  - hr-50000-1993-back.jpg
+  - hr-50000-1993-front.jpg
   - it-1000-marco-polo-1982-back.jpg
   - it-1000-marco-polo-1982-front.jpg
   - it-1000-montessori-1990-back.jpg
@@ -169,6 +179,8 @@ include:
   - mn-1-1993-front.jpg
   - mn-10-1993-back.jpg
   - mn-10-1993-front.jpg
+  - mn-20-1981-back.jpg
+  - mn-20-1981-front.jpg
   - mn-20-1993-back.jpg
   - mn-20-1993-front.jpg
   - mn-5-1993-back.jpg
@@ -183,6 +195,8 @@ include:
   - my-10-occupation-front.jpg
   - my-5-occupation-back.jpg
   - my-5-occupation-front.jpg
+  - pe-500-1987-back.jpg
+  - pe-500-1987-front.jpg
   - ph-1-1943-back.jpg
   - ph-1-1943-front.jpg
   - ph-10-1943-back.jpg
@@ -213,6 +227,8 @@ include:
   - sheet-hu-1946-front.jpg
   - sheet-saar-5-1947-back.jpg
   - sheet-saar-5-1947-front.jpg
+  - sheet-yu-1993-back.jpg
+  - sheet-yu-1993-front.jpg
   - so-50-1991-back.jpg
   - so-50-1991-front.jpg
   - su-1-1961-back.jpg
