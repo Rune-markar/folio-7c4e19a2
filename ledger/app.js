@@ -273,7 +273,7 @@ function ringPoint(percent) {
 }
 
 function renderRegions(total, regions, unit) {
-  const colors = ["#395f50", "#af6249", "#c29a51", "#668794", "#887589", "#989d78"];
+  const colors = ["#8fc3a8", "#e29b74", "#e5c06f", "#82adc6", "#bc98bb", "#b7c27a"];
   let start = 0;
   const segments = [], legend = [];
   regions.forEach(([name, count], i) => {
