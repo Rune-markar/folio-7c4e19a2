@@ -35,3 +35,10 @@ export function distribution(items, unit) {
   if (periods.has(null)) series.push([null, periods.get(null)]);
   return { total, series, regions: [...regions].sort((a, b) => b[1] - a[1]) };
 }
+
+// Keep the displayed note across syncs, even if the catalogue was reordered.
+export function selectPlateIndex(notes, currentId, random = Math.random) {
+  if (notes.length < 2) return 0;
+  const current = notes.findIndex(note => note.id === currentId);
+  return current >= 0 ? current : Math.floor(random() * notes.length);
+}

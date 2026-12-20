@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { distribution, periodOf, regionOf } from "../dashboard.mjs";
+import { distribution, periodOf, regionOf, selectPlateIndex } from "../dashboard.mjs";
 import { collectionForLedger } from "../public-collection.mjs";
 
 test("date precision and ranges use the first recorded decade", () => {
@@ -34,4 +34,15 @@ test("period and region totals count duplicates only in piece mode, retaining un
 test("empty or entirely undated collection has no invented time range", () => {
   assert.deepEqual(distribution([], "types"), {total:0, series:[], regions:[]});
   assert.deepEqual(distribution([{}], "types").series, [[null,1]]);
+});
+
+test("every illustrated note can open the gallery and sync preserves the selection", () => {
+  const notes = [{id:"a"}, {id:"b"}, {id:"c"}];
+  for (const [draw, expected] of [[0, 0], [0.5, 1], [0.999999, 2]]) {
+    assert.equal(selectPlateIndex(notes, undefined, () => draw), expected);
+  }
+  assert.equal(selectPlateIndex(notes, "missing", () => 0.5), 1);
+  assert.equal(selectPlateIndex(notes.toReversed(), "a", assert.fail), 2);
+  assert.equal(selectPlateIndex([notes[0]], undefined, assert.fail), 0);
+  assert.equal(selectPlateIndex([], undefined, assert.fail), 0);
 });

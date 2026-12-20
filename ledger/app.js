@@ -1,4 +1,4 @@
-import { distribution, regionOf, periodOf } from "./dashboard.mjs";
+import { distribution, regionOf, periodOf, selectPlateIndex } from "./dashboard.mjs?v=random-start";
 import { japanBanknotes } from "../japan-banknotes.mjs";
 import { saveSharedChange, publicItem, publicDescription, publicDescriptionFields } from "./shared-collection.mjs";
 import { collectionForLedger, publication } from "./public-collection.mjs";
@@ -214,11 +214,8 @@ function requestViewRender(view, render) {
 let plateNotes = [], plateIndex = 0;
 function refreshPlates(items) {
   const current = plateNotes[plateIndex]?.id;
-  const illustrated = items.filter(note => note.quantity > 0 && imageFor(note).url);
-  const featured = ["jp-100-1953", "jp-500-1969", "sheet-fr-5-1965"];
-  plateNotes = [...featured.map(id => illustrated.find(note => note.id === id)).filter(Boolean),
-    ...illustrated.filter(note => !featured.includes(note.id))];
-  plateIndex = Math.max(0, plateNotes.findIndex(note => note.id === current));
+  plateNotes = items.filter(note => note.quantity > 0 && imageFor(note).url);
+  plateIndex = selectPlateIndex(plateNotes, current);
   showPlate(0);
 }
 function showPlate(step) {
