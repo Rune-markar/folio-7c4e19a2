@@ -3550,15 +3550,21 @@
     "mn-50-1981": {
       "front": {
         "file": "media/mn-50-1981-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0047.htm"
+        "source": "https://en.numista.com/203382",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "908c63633a43b2879dcac28d3b53ab8cfad76226d894bc35504e8340822b5330",
+        "caption": "参考画像・1966年銘（所蔵記録は1981年）"
       },
       "back": {
         "file": "media/mn-50-1981-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0047.htm"
+        "source": "https://en.numista.com/203382",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "d234d2683124b49863c26a3e5fe3a175f7ccaac1d3819b072608e1c36df072b1",
+        "caption": "参考画像・1966年銘（所蔵記録は1981年）"
       }
     },
     "bg-25-1951": {
@@ -5466,6 +5472,46 @@
         "sha256": "ab4b09ecfbdde8f871e6f41f4f6a3cec4fc157389a5d4559a41fb90e261c088c",
         "caption": "参考画像・1973年3月28日銘"
       }
+    },
+    "ss-10-2011": {
+      "front": {
+        "file": "media/ss-10-2011-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202606",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "b18ca496f32a5400a9b12500f79ff4a9281ad43149cea0bac3d4fa65794e2bc7",
+        "caption": "参考画像・2011年発行の青色券"
+      },
+      "back": {
+        "file": "media/ss-10-2011-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202606",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "b09eeb208707a4725462aab4ba96edc2c350d4c19a4a18b2e66d59d097035ad7",
+        "caption": "参考画像・2011年発行の青色券"
+      }
+    },
+    "mk-10-1992": {
+      "front": {
+        "file": "media/mk-10-1992-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/206438",
+        "credit": "vasillazarevic99（Numista）。CC BY 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "3e1209c055b10d86ee3d1438a744d4cd6656a58f1ab8de19c0ce36e7fa896f82",
+        "caption": "参考画像・1992年銘の旧10デナル"
+      },
+      "back": {
+        "file": "media/mk-10-1992-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/206438",
+        "credit": "vasillazarevic99（Numista）。CC BY 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "c10f7915cfa11baefcde99c07583770e943232e849072e999146d5f58aa4a6a5",
+        "caption": "参考画像・1992年銘の旧10デナル"
+      }
     }
   },
   "periodGuides": {
@@ -5484,6 +5530,134 @@
     "2024": {
       "title": "日本銀行券の改刷",
       "text": "7月3日に発行が始まった一万円、五千円、千円のF号券を比較できます。"
+    }
+  },
+  "imageReferences": {
+    "ao-5-2012": {
+      "label": "Numista",
+      "url": "https://en.numista.com/205394",
+      "note": "2012年銘。ネトとドス・サントスの肖像、裏面はルアカナ滝。"
+    },
+    "ao-10-2012": {
+      "label": "Numista",
+      "url": "https://en.numista.com/202447",
+      "note": "2012年銘。裏面にルエナ滝と国章を描いた10クワンザ券。"
+    },
+    "gn-100-1960": {
+      "label": "Numista",
+      "url": "https://en.numista.com/241255",
+      "note": "1960年の図案候補。セク・トゥーレとパイナップルの収穫風景が描かれています。台帳の人物説明とは差があります。"
+    },
+    "za-100-2012": {
+      "label": "Numista",
+      "url": "https://en.numista.com/204784",
+      "note": "2012年型。マンデラの肖像とケープバッファローの図案。"
+    },
+    "hr-10-1991": {
+      "label": "Numista",
+      "url": "https://en.numista.com/202804",
+      "note": "1991年の10ディナール券。ボシュコヴィッチとザグレブ大聖堂の図案。"
+    },
+    "mk-10-2018": {
+      "label": "Numista",
+      "url": "https://en.numista.com/202024",
+      "note": "2018年のポリマー券。イシス像とクジャクのモザイクの図案。"
+    },
+    "at-50-1986": {
+      "label": "Numista",
+      "url": "https://en.numista.com/202285",
+      "note": "1986年の50シリング券。フロイトとウィーンのヨーゼフィヌムの図案。"
+    },
+    "de-1-1940": {
+      "label": "Numista",
+      "url": "https://en.numista.com/207449",
+      "note": "占領地用の1ライヒスマルク券。額面と装飾枠の配置を確認できます。"
+    },
+    "mx-1-1970": {
+      "label": "Numista",
+      "url": "https://en.numista.com/204355",
+      "note": "アステカ暦石と独立記念塔を描いた1ペソ券。台帳の肖像の記述とは差があります。"
+    },
+    "hu-10000b-1946": {
+      "label": "Numista",
+      "url": "https://en.numista.com/208485",
+      "note": "1946年の1万Bペンゲー券。女性の横顔と「B.‑PENGŐ」の額面表記が目印です。"
+    },
+    "sy-50-2009": {
+      "label": "Numista",
+      "url": "https://en.numista.com/210643",
+      "note": "2009年銘の50ポンド券。粘土板とダマスカスの図書館を描いた図案です。"
+    },
+    "sheet-dk-10-1936": {
+      "label": "Numista",
+      "url": "https://en.numista.com/207044",
+      "note": "海藻の飾りとメルクリウスを描いた10クローネ券。参照先は1937～1943年の同図案です。"
+    },
+    "ar-10-1992": {
+      "label": "Numista",
+      "url": "https://en.numista.com/203272",
+      "note": "1992年からの10ペソ券。ベルグラノとロサリオの国旗記念碑の図案。"
+    },
+    "gy-50-2016": {
+      "label": "Numista",
+      "url": "https://en.numista.com/201698",
+      "note": "2016年の独立50周年記念券。国章、記念ロゴとオオオニバスの図案。"
+    },
+    "cl-1000-1994": {
+      "label": "Numista",
+      "url": "https://en.numista.com/203431",
+      "note": "カレラ・ピントの肖像と英雄記念碑を描いた旧1,000ペソ券。"
+    },
+    "kp-5000-2019-china-relations": {
+      "label": "Numista",
+      "url": "https://en.numista.com/225251",
+      "note": "中朝国交樹立70周年の記念加刷が入った5,000ウォン券。"
+    },
+    "kp-5000-2017-kim-jong-suk": {
+      "label": "Numista",
+      "url": "https://en.numista.com/203645",
+      "note": "金正淑生誕100周年の記念加刷が入った5,000ウォン券。"
+    },
+    "kp-50-2018-commemorative": {
+      "label": "Numista",
+      "url": "https://en.numista.com/225250",
+      "note": "建国70周年の記念加刷が入った50ウォン券。若い専門職と党創建記念塔の図案。"
+    },
+    "hk-5-1975": {
+      "label": "Numista",
+      "url": "https://en.numista.com/211309",
+      "note": "チャータード銀行の5香港ドル券。銀行の建物と香港大会堂の図案。"
+    },
+    "gb-sct-1-1982": {
+      "label": "Numista",
+      "url": "https://en.numista.com/205933",
+      "note": "クライズデール銀行の1ポンド券。ロバート1世とバノックバーンの戦いの図案。"
+    },
+    "se-5-1966": {
+      "label": "スウェーデン国立銀行",
+      "url": "https://www.riksbank.se/en-gb/payments--cash/notes--coins/notes/invalid-banknotes/banknotes-that-became-invalid-prior-to-2016/5-krona-banknotes/",
+      "note": "1965～1981年発行の5クローナ券。グスタフ1世と森の図案です。"
+    },
+    "se-10-1966": {
+      "label": "スウェーデン国立銀行",
+      "url": "https://www.riksbank.se/en-gb/payments--cash/notes--coins/notes/invalid-banknotes/banknotes-that-became-invalid-prior-to-2016/10-krona-banknotes/",
+      "note": "ページ冒頭の1963～1990年発行の10クローナ券。グスタフ6世アドルフと雪の結晶、オーロラの図案です。"
+    },
+    "se-10-1968-commemorative": {
+      "label": "スウェーデン国立銀行",
+      "url": "https://www.riksbank.se/en-gb/payments--cash/notes--coins/notes/invalid-banknotes/banknotes-that-became-invalid-prior-to-2016/10-krona-banknotes/",
+      "note": "ページ内の1968年発行、創立300周年記念券。マザー・スヴェアと旧銀行建物の図案です。"
+    },
+    "ca-5-1986": {
+      "label": "カナダ銀行博物館",
+      "url": "https://www.bankofcanadamuseum.ca/collection/artefact/view/2000.0048.00002.000/canada-bank-of-canada-5-dollars-1986",
+      "note": "1986年の鳥シリーズ5ドル券。ローリエとカワセミの図案。"
+    },
+    "hr-200-1991": {
+      "label": "クロアチア国立銀行",
+      "url": "https://www.hnb.hr/documents/20182/121513/h-katalog-numizmatickih-izdanja-1994-2014.pdf/5c7630b0-8119-47d4-947f-1510f4a4d666#page=15",
+      "note": "発行元の1991～1994年の一覧に200ディナールの記載がないため、券面の特定を保留しています。",
+      "kind": "catalogue"
     }
   }
 }

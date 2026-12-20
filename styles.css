@@ -486,6 +486,12 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .public-note-images img { width: 100%; max-height: 280px; display: block; object-fit: contain; }
 .public-note-images figcaption { margin-top: 7px; color: var(--muted); font-size: 10px; text-align: center; }
 .public-note-empty { margin: 0; padding: 40px 16px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
+.reference-hint { margin-inline-end: 8px; color: var(--burgundy); }
+.note-reference { grid-column: 1 / -1; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.note-reference h3 { margin: 0; font: 700 17px var(--serif); }
+.note-reference p { margin: 10px 0 16px; font-size: 13px; line-height: 1.8; }
+.note-reference a { text-align: center; }
+.note-reference small { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; }
 .public-note-rights { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 11px; text-align: center; }
 .public-note-copy { min-width: 0; }
 .public-note-facts { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line); }

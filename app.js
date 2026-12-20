@@ -48,7 +48,7 @@ const imageRightsReviewIds = new Set([
   "ar-10-1992", "cl-1000-1994",
   "de-1-1940", "at-50-1986",
   "hu-10000b-1946", "sheet-dk-10-1936",
-  "mn-50-1981", "hk-5-1975", "kp-50-2018-commemorative",
+  "hk-5-1975", "kp-50-2018-commemorative",
   "kp-5000-2017-kim-jong-suk", "kp-5000-2019-china-relations"
 ]);
 const historicalAtlas = [
@@ -1215,13 +1215,15 @@ function noteCard(item) {
   const showVisual = museumOwns(item);
   const image = museumVisibleImage(item, "front") ? `<img data-print-image="${Boolean(museumVisibleImage(item, "front", "print"))}" src="${escapeHtml(item.images.front)}" alt="${escapeHtml(item.country)} ${escapeHtml(item.title)}の表面" loading="lazy" decoding="async">` : "";
   const issueBadge = item.issueType ? `<span class="commemorative-label">${escapeHtml(item.issueType)}</span>` : "";
+  const reference = showVisual && !image && museum.data?.imageReferences?.[item.id];
+  const hint = reference ? (reference.kind === "catalogue" ? "額面を照合中" : "外部図版あり") : "";
   const interactionLabel = "の詳細を見る";
   const interaction = ` role="button" tabindex="0" aria-label="${escapeHtml(item.country)} ${escapeHtml(item.title)} ${escapeHtml(item.year || "")}${interactionLabel}"`;
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
     ${showVisual ? `<div class="note-visual" style="--note-bg:${hashColor(item.country)}">${image}<span class="note-country-code">${escapeHtml(item.country.slice(0, 12))}</span><span class="note-denom">${escapeHtml(item.denomination)}</span></div>` : ""}
     <div class="note-body"><div class="note-meta"><span class="country-label">${escapeHtml(item.country)}</span>${issueBadge}</div>
       <h4>${escapeHtml(item.title || `${item.denomination} ${item.currency}`)}</h4><p>${escapeHtml(item.year || "年代不明")} · ${escapeHtml(item.currency)}</p>
-      <div class="note-footer"><span>詳細を見る →</span></div>
+      <div class="note-footer">${hint ? `<span class="reference-hint">${hint}</span>` : ""}<span>詳細を見る →</span></div>
     </div></article>`;
 }
 
@@ -1298,6 +1300,21 @@ function publicNoteCountryMarkup(item) {
   return `<span class="public-note-flag" aria-hidden="true" title="${escapeHtml(caption)}">${atlasFlagMarkup(flagEntry)}</span> ${country}`;
 }
 
+function noteImageReference(item) {
+  const ref = museum.data?.imageReferences?.[item.id];
+  if (!ref || !/^https:\/\//.test(ref.url)) {
+    const reviewing = item.images?.front || imageRightsReviewIds.has(item.id);
+    return `<p class="public-note-empty">${reviewing ? "画像の出典・利用条件を再確認中です。" : "公開画像はありません。"}</p>`;
+  }
+  const catalogue = ref.kind === "catalogue";
+  return `<section class="note-reference">
+    <h3>${catalogue ? "額面を照合中" : "券面の参考資料"}</h3>
+    <p>${escapeHtml(ref.note)}</p>
+    <a class="button button-secondary" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.label)}で${catalogue ? "発行一覧を見る（PDF）" : "図版を見る"} <span aria-hidden="true">↗</span></a>
+    <small>外部サイトを新しいタブで開きます。${ref.label === "Numista" ? "接続の確認画面が表示される場合があります。" : ""}</small>
+  </section>`;
+}
+
 function openPublicNote(item, { syncUrl = true } = {}) {
   if (!item) return;
   const dialog = $("#publicNoteDialog");
@@ -1313,7 +1330,7 @@ function openPublicNote(item, { syncUrl = true } = {}) {
     const record = museum.data.imageRecords[item.id][side];
     const caption = record.caption ? "（" + escapeHtml(record.caption) + "）" : "";
     return `<figure><button class="note-zoom" data-note-zoom="${side}" aria-label="${label}を拡大">${museumImage(item, side)}</button><figcaption>${label}${caption} · <a href="${escapeHtml(record.source)}" target="_blank" rel="noopener">画像出典</a></figcaption></figure>`;
-  }).join("") : `<p class="public-note-empty">${item.images?.front || imageRightsReviewIds.has(item.id) ? "画像の出典・利用条件を再確認中です。" : "公開画像はありません。"}</p>`;
+  }).join("") : noteImageReference(item);
   const credits = [...new Set(sides.map(side => museum.data.imageRecords[item.id][side].credit).filter(Boolean))];
   if (credits.length) {
     const entries = credits.map(text => {

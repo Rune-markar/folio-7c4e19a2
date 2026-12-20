@@ -4,6 +4,20 @@
 
 初回確認日: 2026-08-14
 
+<a id="references-dec20"></a>
+
+## 2026-12-20 公開用画像の追加と外部資料の照合
+
+保有193券種のうち168券種で表裏を公開。以下の3券種は各画像の掲載元と個別のライセンスを確認し、非営利の画面表示に使用する。印刷対象には含めない。
+
+| 登録ID | 画像ファイル | 出典 | 利用条件・照合結果 |
+| --- | --- | --- | --- |
+| `ss-10-2011` | `ss-10-2011-front.jpg`、`ss-10-2011-back.jpg` | [Numista 202606](https://en.numista.com/202606)・[表](https://en.numista.com/catalogue/photos/sud_soudan/63d567dacc6505.19745893-360.jpg)・[保存版](https://web.archive.org/web/20250927193213id_/https://en.numista.com/catalogue/photos/sud_soudan/63d567dacc6505.19745893-360.jpg) ／ [裏](https://en.numista.com/catalogue/photos/sud_soudan/63d567de7d0cc9.08735319-360.jpg)・[保存版](https://web.archive.org/web/20250927193224id_/https://en.numista.com/catalogue/photos/sud_soudan/63d567de7d0cc9.08735319-360.jpg) | ngdawa（Numista）。CC BY-NC-SA 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by-nc-sa/4.0/ 南スーダン独立時の10ポンド券。表面のジョン・ガランと裏面のアフリカスイギュウの親子、パイナップルを照合。 |
+| `mk-10-1992` | `mk-10-1992-front.jpg`、`mk-10-1992-back.jpg` | [Numista 206438](https://en.numista.com/206438)・[表](https://en.numista.com/catalogue/photos/macedoine/6775256315b3b9.25489223-360.jpg)・[保存版](https://web.archive.org/web/20260821103225id_/https://en.numista.com/catalogue/photos/macedoine/6775256315b3b9.25489223-360.jpg) ／ [裏](https://en.numista.com/catalogue/photos/macedoine/6775255f57bf71.86520148-360.jpg)・[保存版](https://web.archive.org/web/20260711115555id_/https://en.numista.com/catalogue/photos/macedoine/6775255f57bf71.86520148-360.jpg) | vasillazarevic99（Numista）。CC BY 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by/4.0/ 1992年銘、たばこの収穫とイリンデン記念碑。1993年に切り替わった旧通貨。現行の10デナルとは別の券。[北マケドニア国立銀行法第30条](https://www.nbrm.mk/content/Law_on_the_National_bank-unoficial-version_16-25.pdf#page=10) |
+| `mn-50-1981` | `mn-50-1981-front.jpg`、`mn-50-1981-back.jpg` | [Numista 203382](https://en.numista.com/203382)・[表](https://en.numista.com/catalogue/photos/mongolie/65c375a29f5c86.53350001-360.jpg)・[保存版](https://web.archive.org/web/20260217131703id_/https://en.numista.com/catalogue/photos/mongolie/65c375a29f5c86.53350001-360.jpg) ／ [裏](https://en.numista.com/catalogue/photos/mongolie/65c375a6cd3df2.15216667-360.jpg)・[保存版](https://web.archive.org/web/20260217131704id_/https://en.numista.com/catalogue/photos/mongolie/65c375a6cd3df2.15216667-360.jpg) | ngdawa（Numista）。CC BY-NC-SA 4.0。保存版の画像を改変せず掲載。 https://creativecommons.org/licenses/by-nc-sa/4.0/ 1966年銘の50トゥグルグ券。スフバートルと国章、裏面の政府庁舎と額面の配置が1981年銘の登録図案と共通。 |
+
+残る25券種は画像を配信しない。24券種の外部図版と1件の発行額面資料を `data/museum.json` の `imageReferences` に収録した。外部へのリンクは画像の転載許諾を意味しない。
+
 <a id="issuer-dec20"></a>
 
 ## 2026-12-20 発行元の参考画像を追加
@@ -116,7 +130,7 @@
 | yu-50-1981 | yu-50-1981-front.jpg, yu-50-1981-back.jpg | [Banknote.ws P#89](https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0089.htm) | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
 | mn-10-1981 | mn-10-1981-front.jpg, mn-10-1981-back.jpg | [Banknote.ws P#45](https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0045.htm) | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
 | `mn-20-1981` | `mn-20-1981-front.jpg`、`mn-20-1981-back.jpg` | 2026-12-20 掲載。[Numista 203401](https://en.numista.com/203401)・[表画像](https://en.numista.com/catalogue/photos/mongolie/6597c5aab436a7.07192527-360.jpg)・[保存版](https://web.archive.org/web/20260217131655id_/https://en.numista.com/catalogue/photos/mongolie/6597c5aab436a7.07192527-360.jpg)・[裏画像](https://en.numista.com/catalogue/photos/mongolie/6597c5ae104c50.75440250-360.jpg)・[保存版](https://web.archive.org/web/20260217131655id_/https://en.numista.com/catalogue/photos/mongolie/6597c5ae104c50.75440250-360.jpg) | ngdawa（Numista）。表裏の画像はCC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/ 券面の1981年銘と20トゥグルグ、スフバートル、発電所を確認。P#46。[発行元資料](https://www.mongolbank.mn/file/files/documents/brochure/brochure24.pdf#page=16) |
-| mn-50-1981 | mn-50-1981-front.jpg, mn-50-1981-back.jpg | [Banknote.ws P#47](https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0047.htm) | 1981年、スフバートルと政府庁舎のP#47と照合。画像個別の利用許諾表示を確認できなかったため、外部再配布・営利利用前に再確認する。 |
+| mn-50-1981 | mn-50-1981-front.jpg, mn-50-1981-back.jpg | [Banknote.ws P#47](https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0047.htm) | 2026-12-20に[参考画像を掲載](#references-dec20)。 |
 | hk-5-1975 | hk-5-1975-front.jpg, hk-5-1975-back.jpg | [Numista 211309](https://en.numista.com/211309) | 1975-06-01付、P#73b、チャータード銀行ビルと香港大会堂の表裏を照合。選択画像には投稿者名のみが表示され、個別ライセンスを確認できなかったため、外部再配布・営利利用前に権利条件を再確認する。 |
 | hk-10-1992 | hk-10-1992-front.jpg, hk-10-1992-back.jpg | [Numista 203841](https://en.numista.com/203841) | 1992-01-01付、P#191c、香港紋章とHSBC本店・獅子像の表裏を照合。ページ上の画像表示はCC BY-NC 4.0。非営利公開に限定する。 |
 | mn-010-1993 | mn-010-1993-front.jpg, mn-010-1993-back.jpg | [Numista 202906](https://en.numista.com/202906) | 1993年、P#49、弓術を描く10ムング券の表裏を照合。ページ上の画像表示はCC BY-NC-SA 4.0。非営利・継承条件を維持する。 |
@@ -300,7 +314,7 @@
 | `sy-50-2009` | シリア 50ポンド | 2009年銘の[候補の表裏](https://en.numista.com/210643)を取得した。写真のCC BY-NCに加え、[現地著作権法](https://www.wipo.int/wipolex/en/legislation/details/17231)に基づく券面図案の公開許諾を確認する必要がある。 |
 | `lb-25-1983` | レバノン 25ポンド | 2026-12-20に[公開用の表裏画像を掲載](#public-dec20)。 |
 | `bh-1-1973` | バーレーン 1ディナール | 2026-12-20に[公開用の表裏画像を掲載](#public-dec20)。 |
-| `ss-10-2011` | 南スーダン 10ポンド | 独立時の2011年型に合う、利用条件が明示された表裏が未確保。 |
+| `ss-10-2011` | 南スーダン 10ポンド | 2026-12-20に[参考画像を掲載](#references-dec20)。 |
 | `gn-100-1960` | ギニア 100フラン | 1960年3月1日の印字がある候補でも別年が併記される。候補画像は1998年銘のため除外。初期型の表裏が未確保。[ギニア中央銀行の資料](https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf#page=12) |
 | `gy-50-2016` | ガイアナ 50ドル 独立50周年 | [1966–2016の記念券](https://en.numista.com/201698)を同定。券面のウェブ掲載は[ガイアナ銀行の複製方針](https://bankofguyana.org.gy/bog3/core-functions/issuance-of-currency/unauthorised-duplication-of-currency)に沿った許諾確認待ち。 |
 | `mw-20-2016`、`mw-50-2016` | マラウイ 20・50クワチャ | 2026-12-20に2016年1月1日銘の表裏を掲載。 |
@@ -310,7 +324,7 @@
 | `er-1-1997` | エリトリア 1ナクファ | 2026-12-20に1997年5月24日銘の表裏を掲載。 |
 | `hr-10-1991`、`hr-200-1991` | クロアチア 10・200ディナール | 1991年のクロアチア独立期券。検索で見つかった同額面のユーゴスラビア券を除外し、利用許諾済みの表裏を保留。[型式資料](https://www.muzej-senj.hr/wp-content/uploads/2024/05/07-TABLA-NUMIZMATIKA-HRD-v06-EN.pdf) |
 | `hr-50000-1993`、`hr-100000-1993` | クロアチア 50,000・100,000ディナール | 2026-12-20に1993年5月30日銘の表裏を掲載。 |
-| `mk-10-1992` | 北マケドニア 10デナル 初期券 | 1992年型の[候補](https://en.numista.com/206438)を同定。写真に個別利用条件が付いた表裏の画像ファイルを確保できていない。 |
+| `mk-10-1992` | 北マケドニア 10デナル 初期券 | 2026-12-20に[参考画像を掲載](#references-dec20)。 |
 | `mk-10-2018` | 北マケドニア 10デナル ポリマー券 | 2018年型の[候補の表裏](https://en.numista.com/202024)を取得した。写真はCC BY。現行流通券の画像は[発行元の承認手続き](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/North_Macedonia#Currency)を確認する必要がある。 |
 
 ## 2026-12-06 閲覧・拡大・図録の公開条件

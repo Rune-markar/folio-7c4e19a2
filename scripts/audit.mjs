@@ -296,6 +296,15 @@ for (const [id, sides] of Object.entries(museum.imageRecords)) {
     check(!record.print || museum.cataloguePrintImages.includes(id), `${id}: 印刷用の確認が必要です`);
   }
 }
+for (const [id, ref] of Object.entries(museum.imageReferences)) {
+  check(itemIds.has(id), `${id}: 外部図版の参照元がありません`);
+  check(!Object.values(museum.imageRecords[id] || {}).some(side => side.display),
+    `${id}: 画像掲載後は未掲載時の参照を外してください`);
+  check(ref.label?.trim() && ref.note?.trim() && (!ref.kind || ref.kind === "catalogue"),
+    `${id}: 外部資料の名称・説明・種別を確認してください`);
+  check(URL.canParse(ref.url) && new URL(ref.url).protocol === "https:",
+    `${id}: 外部資料にはHTTPSのURLを指定してください`);
+}
 check(isDeepStrictEqual(configuredImages,releasedImages.sort()), "Pagesに配信する画像と表示・印刷判定が異なります");
 for (const item of data.items) {
   for (const [side,file] of Object.entries(item.images || {})) {
