@@ -69,17 +69,24 @@ function selectTreeNode(node, keepOrder = false) {
   museum.tab = "tree";
 }
 
+function stateTreeHasBanknote(node) {
+  const isBanknote = item => item.type === "banknote" && museumOwns(item);
+  return node.entries.some(entry => atlasCollectionItems(entry).some(isBanknote)) ||
+    appState.database.items.some(item => node.noteIds?.includes(item.id) && isBanknote(item));
+}
+
 function stateTreeCard(node, selected) {
   const active = node === selected;
+  const collected = stateTreeHasBanknote(node);
   const flag = node.countryId ? museumCountryLabel(node.name, node)
     : `<span class="museum-country-label"><span class="country-flag">${atlasFlagMarkup(node.entries.at(-1))}</span>${escapeHtml(node.name)}</span>`;
   const actions = active ? [
     node.countryId ? museumRegimeButton(node, { text: "国家説明を読む" }) : "",
     ...node.entries.map(entry => `<button type="button" class="museum-link" data-tree-map="${historicalAtlas.indexOf(entry)}">${entry.mapYear}年の地図${node.entries.length > 1 ? " · " + escapeHtml(entry.period) : ""}</button>`)
   ].join("") : "";
-  return `<div class="tree-card${active ? " is-current" : ""}">
+  return `<div class="tree-card${active ? " is-current" : ""}${collected ? "" : " is-uncollected"}">
     <button type="button" class="tree-country" data-tree-node="${escapeHtml(node.id)}" aria-pressed="${active}">
-      <strong>${flag}</strong><small>${escapeHtml(node.period)}</small>
+      <strong>${flag}</strong><small>${escapeHtml(node.period)}<span class="sr-only"> · ${collected ? "紙幣収蔵あり" : "紙幣未収蔵"}</span></small>
       ${active ? '<span class="tree-current">選択中</span>' : ""}
     </button>
     ${active ? `<div class="tree-actions">${actions}</div>` : ""}
@@ -159,6 +166,9 @@ function renderStateTree() {
     <label class="museum-field">国・体制を選ぶ<select id="treeCountry">${options}</select></label>
     <h3 id="lineageTitle" tabindex="-1">${escapeHtml(title)}</h3>
     <p class="tree-guide">国名を選ぶと、説明や地図を開けます。</p>
+    <div class="tree-legend" role="group" aria-label="国名の枠と紙幣の収蔵状況">
+      <span>紙幣収蔵あり</span><span class="is-uncollected">紙幣未収蔵</span>
+    </div>
     ${stateTreeDiagram(root, selected, museum.treeAnchor)}
     <p class="museum-muted">収録した国・体制のつながりを示しています。収蔵期は紙幣の年代です。</p>
   </section>`;

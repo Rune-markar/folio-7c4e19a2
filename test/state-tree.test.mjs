@@ -5,14 +5,16 @@ import vm from "node:vm";
 
 const read = name => readFile(new URL("../" + name, import.meta.url), "utf8");
 const data = JSON.parse(await read("data/museum.json"));
+const database = JSON.parse(await read("data/collection.json"));
 const scripts = await Promise.all(["state-tree.js", "museum.js", "app.js"].map(read));
-const { tree, diagram, atlas, predecessors, renderTree } = vm.runInNewContext(
+const { tree, diagram, atlas, predecessors, renderTree, hasBanknote } = vm.runInNewContext(
   scripts.join("\n").replace(/\ninit\(\);\s*$/, `
+    appState.database = database;
     museum.data = data;
     museum.tree = buildStateTree(data, historicalAtlas, atlasPredecessors);
-    ({ tree: museum.tree, diagram: stateTreeDiagram, atlas: historicalAtlas, predecessors: atlasPredecessors,
+    ({ tree: museum.tree, hasBanknote: stateTreeHasBanknote, diagram: stateTreeDiagram, atlas: historicalAtlas, predecessors: atlasPredecessors,
       renderTree(node) { selectTreeNode(node); return renderStateTree(); } })
-  `), { pageSize: 24, window: { matchMedia: () => ({}) }, data });
+  `), { pageSize: 24, window: { matchMedia: () => ({}) }, data, database });
 const node = id => tree.nodes.get(id);
 const cards = html => Array.from(html.matchAll(/data-tree-node="([^"]+)"/g), match => match[1]);
 
@@ -58,4 +60,32 @@ test("ドイツの再統一先は一つだけ表示し、併合や他国の占�
   assert.ok(!cards(html).includes("at-annexed"));
   assert.match(html, /tree-context.*data-museum-regime="at-annexed"/s);
   assert.ok(!cards(renderTree(node("jp-empire"))).includes("cn-manchukuo"));
+});
+
+test("ソ連と独立後のウクライナは実線、ウクライナSSRだけは選択中も点線になる", () => {
+  const html = renderTree(node("ua-ssr"));
+  assert.match(html, /tree-card is-current is-uncollected">\s*<button[^>]*data-tree-node="ua-ssr"/);
+  assert.match(html, /tree-legend[^>]*>[\s\S]*?紙幣収蔵あり[\s\S]*?紙幣未収蔵/);
+  assert.equal(hasBanknote(node("ua-ssr")), false);
+  assert.equal(hasBanknote(node("ru-soviet")), true);
+  assert.equal(hasBanknote(node("ua-independent")), true);
+  assert.equal(hasBanknote(node("de-prussia")), false);
+  assert.equal(hasBanknote(node("atlas-ベラルーシ")), true);
+});
+
+test("直接参照、複数の通貨期、画像なしの重複券に対応し、在庫ゼロと硬貨を除外する", () => {
+  const item = { id: "tree-test-note", type: "banknote", collectionQty: 0, duplicateQty: 0 };
+  const direct = { entries: [], noteIds: [item.id] };
+  database.items.push(item);
+  try {
+    assert.equal(hasBanknote(direct), false);
+    item.duplicateQty = 1;
+    assert.equal(hasBanknote(direct), true);
+    item.type = "coin";
+    assert.equal(hasBanknote(direct), false);
+  } finally {
+    database.items.pop();
+  }
+  const entries = [...node("ua-ssr").entries, ...node("ua-independent").entries];
+  assert.equal(hasBanknote({ entries }), true);
 });
