@@ -57,3 +57,33 @@ test("専用ファイルからの自動取り込みは形式・長さ・内容�
   assert.equal(await verify(new ArrayBuffer(3)), false);
   assert.equal(await verify(new ArrayBuffer(10_232_508)), false);
 });
+
+test("個人用HTMLは内蔵データだけを読み、未照合の内容や別ファイルを取り込まない", async () => {
+  const ctx = vm.createContext({ArrayBuffer, crypto, TextEncoder});
+  const parse = vm.runInContext(read("device-images.js") + "\ndeviceImages.parsePack", ctx);
+  const html = json => new Blob(['<!doctype html><script>globalThis.ran = true</script>',
+    '<script type="application/json" id="pack">', json, '</script>']);
+  await assert.rejects(parse(html('{"format":"banknote-images-v1","items":[]}')), /unknown pack/);
+  await assert.rejects(parse(new Blob(["<html></html>"])), /missing pack/);
+  assert.equal(ctx.ran, undefined);
+});
+
+test("個人用表示の受信に失敗しても端末の画像や保存領域に触れない", {timeout: 2000}, async () => {
+  const panel = {hidden: false};
+  let respond;
+  const result = new Promise(resolve => { respond = resolve; });
+  const ctx = vm.createContext({
+    ArrayBuffer, crypto, MessageChannel, setTimeout, clearTimeout,
+    location: {hash: "#view-images-v1"},
+    window: {top: {}, parent: {postMessage(message, origin, [port]) {
+      assert.equal(message, "banknote-images:view");
+      port.onmessage = event => { respond(event.data); port.close(); };
+      port.postMessage(new ArrayBuffer(1));
+    }}},
+    $: selector => { assert.equal(selector, "#devicePanel"); return panel; },
+    indexedDB: {open: () => assert.fail("閲覧時は保存領域を開かない")}
+  });
+  await vm.runInContext(read("device-images.js") + "\ndeviceImages.init()", ctx);
+  assert.equal(panel.hidden, true);
+  assert.equal(await result, "error");
+});

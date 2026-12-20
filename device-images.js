@@ -88,7 +88,17 @@ const deviceImages = (() => {
 
   async function parsePack(file) {
     if (file.size > 40 * 1024 * 1024) throw Error("size");
-    const pack = JSON.parse(await file.text());
+    let text = await file.text();
+    if (text.trimStart().startsWith("<")) {
+      // Read the embedded payload only. Never instantiate an HTML document.
+      const marker = '<script type="application/json" id="pack">';
+      const start = text.indexOf(marker);
+      const end = text.indexOf("</script>", start + marker.length);
+      if (start < 0 || end < 0) throw Error("missing pack");
+      text = text.slice(start + marker.length, end);
+      if (!await verifyTransfer(new TextEncoder().encode(text).buffer)) throw Error("unknown pack");
+    }
+    const pack = JSON.parse(text);
     if (pack?.format !== "banknote-images-v1" || !Array.isArray(pack.items) ||
         !pack.items.length || pack.items.length > appState.database.items.length) throw Error("format");
     const changes = new Map();
@@ -154,6 +164,38 @@ const deviceImages = (() => {
     return hex === "1b8b0a976e8b5eb23a905afe976235cb282e0a8d79b24640e5b5057a932ee2a1";
   }
 
+  // The personal viewer supplies its own bytes on each open. This path
+  // never reads or writes storage, including in browsers that partition it.
+  async function openViewer() {
+    const {port1, port2} = new MessageChannel();
+    try {
+      const bytes = await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(Error("timeout")), 20000);
+        port1.onmessage = event => {
+          clearTimeout(timeout);
+          port1.onmessage = null;
+          resolve(event.data);
+        };
+        window.parent.postMessage("banknote-images:view", "*", [port2]);
+      });
+      if (!await verifyTransfer(bytes)) throw Error("unverified");
+      const changes = await parsePack(new Blob([bytes]));
+      for (const [k, blob] of changes) updateUrl(k, blob);
+      updateList();
+      const panel = $("#devicePanel");
+      panel.querySelector("summary").firstChild.textContent = "追加の券面 ";
+      panel.querySelector(".device-row").hidden = true;
+      panel.querySelector(":scope > small").hidden = true;
+      panel.querySelector("p").textContent = "個人用ファイルの参考画像です。年銘や記番号が所蔵品と異なる場合があります。";
+      port1.postMessage("visible");
+    } catch {
+      $("#devicePanel").hidden = true;
+      port1.postMessage("error");
+    } finally {
+      port1.close();
+    }
+  }
+
   function receiveTransfer() {
     const url = new URL(location.href);
     if (url.hash !== "#saved-images-v1" || url.searchParams.get("import") !== "1" ||
@@ -199,6 +241,7 @@ const deviceImages = (() => {
   }
 
   async function init() {
+    if (window.top !== window && location.hash === "#view-images-v1") return openViewer();
     try {
       db = await openStore();
       const loaded = new Map();

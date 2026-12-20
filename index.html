@@ -17,7 +17,7 @@ layout: none
     <script src="museum.js?v=tree-branches-20261220" defer></script>
     <script src="museum-gallery.js?v=direct-tree-20261220" defer></script>
     <script src="archive-navigation.js?v=direct-tree-20261220" defer></script>
-    <script src="device-images.js?v=jpeg-20261220" defer></script>
+    <script src="device-images.js?v=viewer-20261220" defer></script>
     <script src="app.js?v=direct-tree-20261220" defer></script>
   </head>
   <body class="static-snapshot">
@@ -216,10 +216,10 @@ layout: none
                 <summary>券面画像の取り込み <small id="deviceCount"></small></summary>
                 <p>公開画像のない券種に、表裏の画像を追加できます。画像はこのブラウザーに保存し、サーバーには送信しません。サイトデータの消去で削除されます。</p>
                 <div class="device-row">
-                  <label class="button button-secondary">一括取込ファイルを選択<input type="file" id="devicePack" accept=".json,application/json"></label>
+                  <label class="button button-secondary">一括取込ファイルを選択<input type="file" id="devicePack" accept=".json,.html,application/json,text/html"></label>
                   <button type="button" class="museum-link" id="deviceClear" hidden>取り込んだ画像をすべて削除</button>
                 </div>
-                <small>専用のJSONファイル（40 MBまで）。既存の画像は保持します。写真を1枚ずつ追加する場合は各券種の詳細を開いてください。</small>
+                <small>専用のHTMLまたはJSONファイル（40 MBまで）。既存の画像は保持します。写真を1枚ずつ追加する場合は各券種の詳細を開いてください。</small>
                 <p id="deviceStatus" role="status"></p>
                 <div id="deviceList"></div>
                 <details id="missingImages">
