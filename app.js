@@ -45,12 +45,9 @@ const viewMeta = {
 
 const palette = ["#d9c798", "#b9c7b1", "#d6aaa2", "#bfc4cf", "#ccb88f", "#a9c3bd", "#d3bdca"];
 const imageRightsReviewIds = new Set([
-  "ve-20-2014", "ve-50-2018", "ar-10-1992", "cl-1000-1994",
+  "ar-10-1992", "cl-1000-1994",
   "de-1-1940", "at-50-1986", "sheet-tr-100-1983", "sheet-tr-500",
-  "sheet-fr-10-1966", "sheet-fr-5-1965", "sheet-fr-5-1966",
-  "pe-10-1985", "pe-50-1986", "hu-10000b-1946",
-  "sheet-dk-10-1936", "br-5-1964",
-  "br-100-1989", "yu-20-1981", "yu-50-1981", "mn-10-1981",
+  "hu-10000b-1946", "sheet-dk-10-1936", "br-100-1989",
   "mn-50-1981", "hk-5-1975", "kp-50-2018-commemorative",
   "kp-5000-2017-kim-jong-suk", "kp-5000-2019-china-relations"
 ]);

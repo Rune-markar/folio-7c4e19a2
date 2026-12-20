@@ -724,8 +724,9 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .museum-compare-image img { width: 100%; display: block; }
 .museum-zoom { width: min(900px, calc(100% - 24px)); }
 .museum-zoom img { display: block; width: 100%; margin-top: 10px; }
-/* The 2010 Moldovan leu uses a reduced display size under the issuer’s reproduction rules. */
+/* Limit display sizes under the issuers’ reproduction rules. */
 img[src^="media/md-1-2010-"] { max-width: 240px; height: auto; }
+img[src^="media/au-2-1983-"] { max-width: 264px; height: auto; }
 .museum-facts { margin-block: .75rem; display: grid; gap: 5px; }
 .museum-facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px; padding-block: 4px; border-bottom: 1px solid var(--line); }
 .museum-facts dt { font-weight: 700; }

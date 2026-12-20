@@ -341,6 +341,9 @@ function attachMuseumGalleryEvents() {
       $("#museumZoomImage").src = src;
       $("#museumZoomImage").dataset.printImage = Boolean(museumVisibleImage(item, side, "print"));
       $("#museumZoomImage").alt = item.title + (side === "front" ? " 表面" : " 裏面");
+      const caption = $("#museumZoomCaption");
+      caption.textContent = museum.data.imageRecords[id][side].caption || "";
+      caption.hidden = !caption.textContent;
       $("#zoomSides").hidden = false;
       for (const button of $$("[data-zoom-side]")) {
         button.disabled = !museumVisibleImage(item, button.dataset.zoomSide);

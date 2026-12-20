@@ -23,6 +23,8 @@ include:
   - at-1000-1922-front.jpg
   - at-50-1919-back.jpg
   - at-50-1919-front.jpg
+  - au-2-1983-back.jpg
+  - au-2-1983-front.jpg
   - bg-200-1951-back.jpg
   - bg-200-1951-front.jpg
   - bg-25-1951-back.jpg
@@ -33,6 +35,8 @@ include:
   - bi-100-2011-front.jpg
   - br-10-1974-back.jpg
   - br-10-1974-front.jpg
+  - br-5-1964-back.jpg
+  - br-5-1964-front.jpg
   - by-100-1992-back.jpg
   - by-100-1992-front.jpg
   - by-100-2000-back.jpg
@@ -91,8 +95,14 @@ include:
   - de-500000000-1923-front.jpg
   - de-buer-1000000000-1923-back.jpg
   - de-buer-1000000000-1923-front.jpg
+  - dk-10-1952-back.jpg
+  - dk-10-1952-front.jpg
   - dk-50-2009-back.jpg
   - dk-50-2009-front.jpg
+  - eg-25pt-2002-back.jpg
+  - eg-25pt-2002-front.jpg
+  - eg-25pt-2008-back.jpg
+  - eg-25pt-2008-front.jpg
   - eg-50pt-2017-back.jpg
   - eg-50pt-2017-front.jpg
   - er-1-1997-back.jpg
@@ -101,6 +111,8 @@ include:
   - er-10-1997-front.jpg
   - es-100-1970-back.jpg
   - es-100-1970-front.jpg
+  - fr-100-1990-back.jpg
+  - fr-100-1990-front.jpg
   - gb-boe-1-1981-back.jpg
   - gb-boe-1-1981-front.jpg
   - gw-100-1990-back.jpg
@@ -195,6 +207,8 @@ include:
   - mn-020-1993-front.jpg
   - mn-1-1993-back.jpg
   - mn-1-1993-front.jpg
+  - mn-10-1981-back.jpg
+  - mn-10-1981-front.jpg
   - mn-10-1993-back.jpg
   - mn-10-1993-front.jpg
   - mn-20-1981-back.jpg
@@ -213,6 +227,10 @@ include:
   - my-10-occupation-front.jpg
   - my-5-occupation-back.jpg
   - my-5-occupation-front.jpg
+  - pe-10-1985-back.jpg
+  - pe-10-1985-front.jpg
+  - pe-50-1986-back.jpg
+  - pe-50-1986-front.jpg
   - pe-500-1987-back.jpg
   - pe-500-1987-front.jpg
   - ph-1-1943-back.jpg
@@ -245,8 +263,14 @@ include:
   - sheet-dk-20-1972-front.jpg
   - sheet-fi-10-1986-back.jpg
   - sheet-fi-10-1986-front.jpg
+  - sheet-fr-10-1966-back.jpg
+  - sheet-fr-10-1966-front.jpg
   - sheet-fr-5-1943-back.jpg
   - sheet-fr-5-1943-front.jpg
+  - sheet-fr-5-1965-back.jpg
+  - sheet-fr-5-1965-front.jpg
+  - sheet-fr-5-1966-back.jpg
+  - sheet-fr-5-1966-front.jpg
   - sheet-hu-1946-back.jpg
   - sheet-hu-1946-front.jpg
   - sheet-saar-5-1947-back.jpg
@@ -289,9 +313,17 @@ include:
   - uz-500-1999-front.jpg
   - ve-2-2018-back.jpg
   - ve-2-2018-front.jpg
+  - ve-20-2014-back.jpg
+  - ve-20-2014-front.jpg
   - ve-2000-2016-back.jpg
   - ve-2000-2016-front.jpg
   - ve-5-2018-back.jpg
   - ve-5-2018-front.jpg
+  - ve-50-2018-back.jpg
+  - ve-50-2018-front.jpg
   - yu-10-1981-back.jpg
   - yu-10-1981-front.jpg
+  - yu-20-1981-back.jpg
+  - yu-20-1981-front.jpg
+  - yu-50-1981-back.jpg
+  - yu-50-1981-front.jpg

@@ -526,8 +526,8 @@
       },
       "rarityScore": 29,
       "images": {
-        "front": "",
-        "back": ""
+        "front": "media/ve-50-2018-front.jpg",
+        "back": "media/ve-50-2018-back.jpg"
       },
       "tags": []
     },
@@ -1461,8 +1461,8 @@
       "year": "1986",
       "issueEndDate": "",
       "title": "50 インティ",
-      "story": "肖像・人物：政治家ニコラス・デ・ピエロラを肖像とする。発行背景：インティ制度初期の50券として1980年代半ばに流通した。当時の社会情勢：対外債務、財政赤字と物資不足が進み、通貨への信認低下が後のハイパーインフレーションにつながった。特殊な点：政治家肖像に対し、裏面では山間部への物資供給を描き国土の地理的条件を示す。採用モチーフは、表面がニコラス・デ・ピエロラ、国章、額面、裏面が物資輸送用ヘリコプター、山地の設備である。通貨制度と、国家が券面へ託した歴史・自然・産業を同時に読み取れる収蔵資料である。",
-      "motifs": "表：ニコラス・デ・ピエロラ、国章、額面／裏：物資輸送用ヘリコプター、山地の設備",
+      "story": "肖像・人物：政治家ニコラス・デ・ピエロラを肖像とする。発行背景：インティ制度初期の50券として1980年代半ばに流通した。当時の社会情勢：対外債務、財政赤字と物資不足が進み、通貨への信認低下が後のハイパーインフレーションにつながった。特殊な点：政治家肖像に対し、裏面では石油開発の現場を描く。採用モチーフは、表面がニコラス・デ・ピエロラ、国章、額面、裏面が掘削設備とヘリコプターである。通貨制度と、国家が券面へ託した歴史・自然・産業を同時に読み取れる収蔵資料である。",
+      "motifs": "表：ニコラス・デ・ピエロラ、国章、額面／裏：掘削設備、ヘリコプター",
       "collectionQty": 1,
       "duplicateQty": 0,
       "stateStatus": "現存",
@@ -5049,8 +5049,8 @@
       "collectionQty": 1,
       "stateStatus": "現存",
       "images": {
-        "front": "",
-        "back": ""
+        "front": "media/eg-25pt-2002-front.jpg",
+        "back": "media/eg-25pt-2002-back.jpg"
       },
       "tags": [
         "写真照合登録",
@@ -5071,8 +5071,8 @@
       "collectionQty": 1,
       "stateStatus": "現存",
       "images": {
-        "front": "",
-        "back": ""
+        "front": "media/eg-25pt-2008-front.jpg",
+        "back": "media/eg-25pt-2008-back.jpg"
       },
       "tags": [
         "写真照合登録",
@@ -5424,8 +5424,8 @@
       "duplicateQty": 1,
       "stateStatus": "現存",
       "images": {
-        "front": "",
-        "back": ""
+        "front": "media/au-2-1983-front.jpg",
+        "back": "media/au-2-1983-back.jpg"
       },
       "tags": [
         "写真照合登録",
@@ -5606,8 +5606,8 @@
       "duplicateQty": 0,
       "stateStatus": "現存",
       "images": {
-        "front": "",
-        "back": ""
+        "front": "media/fr-100-1990-front.jpg",
+        "back": "media/fr-100-1990-back.jpg"
       },
       "tags": [
         "写真照合登録",
@@ -5813,8 +5813,8 @@
       "duplicateQty": 0,
       "stateStatus": "現存",
       "images": {
-        "front": "",
-        "back": ""
+        "front": "media/dk-10-1952-front.jpg",
+        "back": "media/dk-10-1952-back.jpg"
       },
       "tags": [
         "写真照合登録",

@@ -2506,15 +2506,21 @@
     "ve-20-2014": {
       "front": {
         "file": "media/ve-20-2014-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%87_789.jpg",
+        "credit": "أشرف اليماني（Wikimedia Commons）。パブリックドメイン（PD Venezuela official）。表示用に縮小。",
+        "sha256": "343f83c0a3f1fb4db9a268fc0bcee805761a3e5e74d2e78f141c272c15b74920",
+        "caption": "参考画像・2011年銘"
       },
       "back": {
         "file": "media/ve-20-2014-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%87_790.jpg",
+        "credit": "أشرف اليماني（Wikimedia Commons）。パブリックドメイン（PD Venezuela official）。表示用に縮小。",
+        "sha256": "319de7a4a469b437032e7488061afa8006cd3ff3d4e9253be3bc7c6c1f87810e",
+        "caption": "参考画像・2011年銘"
       }
     },
     "ve-2000-2016": {
@@ -2660,15 +2666,21 @@
     "br-5-1964": {
       "front": {
         "file": "media/br-5-1964-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://en.numista.com/202089"
+        "source": "https://en.numista.com/202089",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "cae03d06a223b3f98eb115686fb003830430103d7ad0557e7c15ac49e89d6440",
+        "caption": "参考画像・シリーズ4124A"
       },
       "back": {
         "file": "media/br-5-1964-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://en.numista.com/202089"
+        "source": "https://en.numista.com/202089",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "50e849ed4d988ff3e6753e536153ecce0adb5c84c6601e7a7e0a55c55753939a",
+        "caption": "参考画像・シリーズ4124A"
       }
     },
     "de-50-1906": {
@@ -2928,29 +2940,41 @@
     "sheet-fr-10-1966": {
       "front": {
         "file": "media/sheet-fr-10-1966-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:10_francia_frank_1965.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "a20a981f558378fd6bcdc358003b9f1a6609ce9dcf14da0d2a89f9bf7c3b0a40",
+        "caption": "参考画像・1965年銘"
       },
       "back": {
         "file": "media/sheet-fr-10-1966-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:10_francia_frank_1965._h%C3%A1toldal.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "ce91b6b9dfadcb9d97989721a7174c52d671bfc9ba3eb104e8637a32237117f8",
+        "caption": "参考画像・1965年銘"
       }
     },
     "sheet-fr-5-1965": {
       "front": {
         "file": "media/sheet-fr-5-1965-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:France_5_francs_1960-a.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "eb14938f670f8777c8dbc4852c45aac494d91ff10011fa1595a5cc427dabeb2b",
+        "caption": "参考画像・1960年銘"
       },
       "back": {
         "file": "media/sheet-fr-5-1965-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:France_5_francs_1960-b.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "0109d1820420c27c554165eda03476e08827e5bed4e113ff22626ba967197e29",
+        "caption": "参考画像・1960年銘"
       }
     },
     "sheet-yu-1993": {
@@ -2974,15 +2998,21 @@
     "sheet-fr-5-1966": {
       "front": {
         "file": "media/sheet-fr-5-1966-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:Recto_billet_de_cinq_francs_fran%C3%A7ais_1967.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "2890bf2be8093b7cf0faf792a55eb96b62c0ffd54c96825fbc6963c1be1d1089",
+        "caption": "参考画像・1967年銘"
       },
       "back": {
         "file": "media/sheet-fr-5-1966-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://commons.wikimedia.org/wiki/File:Verso_billet_de_cinq_francs_fran%C3%A7ais_1967.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "02fd382fcc18caf0feea4f94883de598b12a2b15f4b55f2868831153e96d7a32",
+        "caption": "参考画像・1967年銘"
       }
     },
     "sheet-fr-5-1943": {
@@ -3024,29 +3054,41 @@
     "pe-10-1985": {
       "front": {
         "file": "media/pe-10-1985-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/202812",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "b3b6e8b0f5ae40d579f60611ca1364c47ef9b7a848e7b329f6c142120fe43bd8",
+        "caption": "参考画像・1986年1月17日銘"
       },
       "back": {
         "file": "media/pe-10-1985-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/202812",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "ce8b80da0c9148abc199a124058fb580e49d431e809526ef732c5862742d014c",
+        "caption": "参考画像・1986年1月17日銘"
       }
     },
     "pe-50-1986": {
       "front": {
         "file": "media/pe-50-1986-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/205630",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "fa973ad476b3837ed2d08fe29052ad3d6db38bf7a7cb74a0146dccb07cc6841d",
+        "caption": "参考画像・1987年6月26日銘"
       },
       "back": {
         "file": "media/pe-50-1986-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://en.numista.com/205630",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "3f585bca0e2a00742af515ea1342fe281d31812e75c358c5c5fc0254d79e0e66",
+        "caption": "参考画像・1987年6月26日銘"
       }
     },
     "ar-10-1983-peso-argentino": {
@@ -3412,43 +3454,61 @@
     "yu-20-1981": {
       "front": {
         "file": "media/yu-20-1981-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0088.htm"
+        "source": "https://en.numista.com/203935",
+        "credit": "gyoschak（Numista）。CC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "233a3711d99bd178856730023c043a89da0f7ca98f2505ad740f07d260257bf8",
+        "caption": "参考画像・別年銘の20ディナール"
       },
       "back": {
         "file": "media/yu-20-1981-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0088.htm"
+        "source": "https://en.numista.com/203935",
+        "credit": "gyoschak（Numista）。CC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "09748a4a6ca3623e9ab3c6ed643dd876b092d5cb971c1c9a9a014062c8d26992",
+        "caption": "参考画像・別年銘の20ディナール"
       }
     },
     "yu-50-1981": {
       "front": {
         "file": "media/yu-50-1981-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0089.htm"
+        "source": "https://en.numista.com/203458",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "e6da073abe3f20a00ef766abe95fd03e02477cb9d63a40d11f4e348645505446",
+        "caption": "参考画像・別年銘の50ディナール"
       },
       "back": {
         "file": "media/yu-50-1981-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/EUR/YUG/YUG0089.htm"
+        "source": "https://en.numista.com/203458",
+        "credit": "hex7ech（Numista）。CC BY-NC 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc/4.0/",
+        "sha256": "947dc8b2e57ca4b4f206e35f222517feb551d20680231accd414d52c6d34a1e9",
+        "caption": "参考画像・別年銘の50ディナール"
       }
     },
     "mn-10-1981": {
       "front": {
         "file": "media/mn-10-1981-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0045.htm"
+        "source": "https://en.numista.com/203380",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "fa5886c65ee0dd1567f7b5b44341f8e357dc98c4bf7298b3b2721f70fb97dd42",
+        "caption": "参考画像・1966年銘"
       },
       "back": {
         "file": "media/mn-10-1981-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.banknote.ws/COLLECTION/countries/ASI/MON/MON0045.htm"
+        "source": "https://en.numista.com/203380",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "62a65285f2ec0ee3d91b33cbf91217bbd191e1b1258f4b00736d2fdd6c5b0e06",
+        "caption": "参考画像・1966年銘"
       }
     },
     "mn-20-1981": {
@@ -5227,6 +5287,126 @@
         "source": "https://en.numista.com/202356",
         "credit": "ngdawa（Numista）。イングランド銀行のデジタル掲載条件に合わせて22度傾けた表示画像。CC BY-NC-SA 4.0。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "sha256": "fa4b97fa0d87148981ecc3dac3e4ef3c17985881b9315defc2a067d97c31a857"
+      }
+    },
+    "fr-100-1990": {
+      "front": {
+        "file": "media/fr-100-1990-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:100_francia_frank_bankjegy_Delacroix-t%C3%ADpus_el%C5%91oldal.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "67363ef76fa9d1fe60359ab6bf2e6c57d4f5d93f37191c904297772c655d0759",
+        "caption": "参考画像・1986年銘"
+      },
+      "back": {
+        "file": "media/fr-100-1990-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:100_francia_frank_bankjegy_Delacroix-t%C3%ADpus_h%C3%A1toldal.jpg",
+        "credit": "フランス銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "da1efe6819a64e7b7fc4a3a1e10df49aecf11c6a009a318315481ad94852c354",
+        "caption": "参考画像・1986年銘"
+      }
+    },
+    "ve-50-2018": {
+      "front": {
+        "file": "media/ve-50-2018-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%87_788.jpg",
+        "credit": "أشرف اليماني（Wikimedia Commons）。パブリックドメイン（PD Venezuela official）。表示用に縮小。",
+        "sha256": "009f4f69cca44a6678384053bfeb12a9f9f9c9a6183f52884f2483129746eb9d",
+        "caption": "参考画像・2011年銘"
+      },
+      "back": {
+        "file": "media/ve-50-2018-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%87_787.jpg",
+        "credit": "أشرف اليماني（Wikimedia Commons）。パブリックドメイン（PD Venezuela official）。表示用に縮小。",
+        "sha256": "6f44285b1b5181fcd3833ddac9d354c2e663a49f7bc5192d6c0b761966a4cc24",
+        "caption": "参考画像・2011年銘"
+      }
+    },
+    "au-2-1983": {
+      "front": {
+        "file": "media/au-2-1983-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202384",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。非営利のウェブ表示に限る。表示用に264 × 132ピクセル以内、72dpiへ縮小。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "b538520e6ed8dc6ba8977b75799083f7d5e8ec8db7413a4908cb325e686c6e78",
+        "caption": "参考画像・Johnston・Fraser署名"
+      },
+      "back": {
+        "file": "media/au-2-1983-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/202384",
+        "credit": "ngdawa（Numista）。CC BY-NC-SA 4.0。非営利のウェブ表示に限る。表示用に264 × 132ピクセル以内、72dpiへ縮小。 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "sha256": "7d4e05ed9c444142ddc80517c85b97f800b4ac6c58e7d2b9378b91211bff9562",
+        "caption": "参考画像・Johnston・Fraser署名"
+      }
+    },
+    "eg-25pt-2002": {
+      "front": {
+        "file": "media/eg-25pt-2002-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204738",
+        "credit": "Akhtaruzzaman Prodhan（Numista）。CC BY 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "6088746da3e94e004427375226e5a8c07c4652a1ac65c3f06975e9898418389b",
+        "caption": "参考画像・2008年10月28日銘"
+      },
+      "back": {
+        "file": "media/eg-25pt-2002-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://en.numista.com/204738",
+        "credit": "Akhtaruzzaman Prodhan（Numista）。CC BY 4.0。非営利のウェブ表示に限る。 https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "bdc10d4fd76491c8d4fabebe7480c7eb0a7e6c520d27a30cafd86ac704f73f90",
+        "caption": "参考画像・2008年10月28日銘"
+      }
+    },
+    "eg-25pt-2008": {
+      "front": {
+        "file": "media/eg-25pt-2008-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:EGP_25_Piastres_2008_(Front).png",
+        "credit": "エジプト中央銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "e39a269e4097fdaa41e9bd3bf001d3df6ce08caf2fca334d066f8b784420f9f2",
+        "caption": "参考画像・2008年12月25日銘"
+      },
+      "back": {
+        "file": "media/eg-25pt-2008-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://commons.wikimedia.org/wiki/File:EGP_25_Piastres_2008_(Back).png",
+        "credit": "エジプト中央銀行発行。Wikimedia Commonsでパブリックドメインと表示された券面画像。表示用JPEG。",
+        "sha256": "41507bd88b25dbb51b82b6a96b2c1406ad226d91bcc7433df5490aeca2b26919",
+        "caption": "参考画像・2008年12月25日銘"
+      }
+    },
+    "dk-10-1952": {
+      "front": {
+        "file": "media/dk-10-1952-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/danish-banknotes-today/no-longer-legal-tender",
+        "credit": "出典 Danmarks Nationalbank。1952年シリーズの10クローネ。公式図版から各面を分け、高さ200ピクセル以下に縮小。",
+        "sha256": "154fd7f5a7bd0e53184885e8720a41c91bcedebff3b9e79516b2446e92f14a7f",
+        "caption": "参考画像・1952年シリーズの公式図版"
+      },
+      "back": {
+        "file": "media/dk-10-1952-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/danish-banknotes-today/no-longer-legal-tender",
+        "credit": "出典 Danmarks Nationalbank。1952年シリーズの10クローネ。公式図版から各面を分け、高さ200ピクセル以下に縮小。",
+        "sha256": "0c15056ff28b871ae837a6a433fd75a22864ee745ac689c83533b63da9098a23",
+        "caption": "参考画像・1952年シリーズの公式図版"
       }
     }
   },
