@@ -490,6 +490,18 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 .note-reference { grid-column: 1 / -1; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
 .note-reference h3 { margin: 0; font: 700 17px var(--serif); }
 .note-reference p { margin: 10px 0 16px; font-size: 13px; line-height: 1.8; }
+.museum-frame { margin: 12px 0; }
+.museum-frame summary { cursor: pointer; padding: 12px; font-weight: 700; font-size: 14px; background: var(--ink); border-radius: 10px; color: var(--paper); }
+.note-reference .museum-frame summary small { margin: 4px 0 0; color: inherit; font-weight: 400; }
+.museum-frame a { display: inline-block; margin: 10px 0; font-size: 12px; }
+.frame-window { margin-top: 10px; border: 1px solid var(--line); container-type: inline-size; }
+.frame-window iframe { display: block; border: 0; width: 100%; height: min(610px,65vh); }
+.frame-directory { height: min(480px,56vh); overflow: auto; }
+.frame-directory iframe { width: 1120px; height: 820px; }
+@supports (zoom: 0.5) {
+  .frame-directory iframe { zoom: 0.6; }
+  @container (max-width: 380px) { .frame-directory iframe { zoom: 0.5; } }
+}
 .note-reference a { text-align: center; }
 .note-reference small { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; }
 .public-note-rights { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 11px; text-align: center; }
@@ -853,3 +865,21 @@ img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-widt
   .atlas-hero > #viewCountryCollection { height: auto; min-height: 42px; white-space: normal; }
   .map-legend { color: #d5dcd6; font-size: 10px; }
 }
+.device-tools, .device-source { grid-column: 1 / -1; min-width: 0; color: var(--ink); font-size: 13px; }
+.device-tools summary, .device-source summary { cursor: pointer; padding-block: 12px; font-weight: 700; }
+.device-tools p { margin: 0 0 10px; line-height: 1.75; }
+.device-tools small { display: block; color: var(--muted); margin-block: 8px; }
+.device-tools summary small { display: inline; color: var(--ink-soft); }
+.device-tools .button { position: relative; overflow: hidden; }
+.device-tools input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.device-tools label:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+.device-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; align-items: center; }
+#referenceList { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 4px 18px; padding-bottom: 12px; }
+#referenceList button { border-top: 1px solid var(--line); text-decoration: none; font-size: 12px; }
+#referenceList button:hover { text-decoration: underline; }
+#deviceList { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px,100%),1fr)); gap: 10px; margin-bottom: 12px; }
+.device-card { padding: 7px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+.device-card:hover { border-color: var(--ink); }
+.device-card img { display: block; width: 100%; aspect-ratio: 2; object-fit: contain; margin-bottom: 6px; }
+.device-card span { font-size: 12px; }
+@media print { .museum-frame, .device-tools, .device-source { display: none !important; } }

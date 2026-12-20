@@ -5731,122 +5731,160 @@
     "ao-5-2012": {
       "label": "Numista",
       "url": "https://en.numista.com/205394",
-      "note": "2012年銘。ネトとドス・サントスの肖像、裏面はルアカナ滝。"
+      "note": "2012年銘。ネトとドス・サントスの肖像、裏面はルアカナ滝。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=ang#note_ang_2012_5"
     },
     "ao-10-2012": {
       "label": "Numista",
       "url": "https://en.numista.com/202447",
-      "note": "2012年銘。裏面にルエナ滝と国章を描いた10クワンザ券。"
+      "note": "2012年銘。裏面にルエナ滝と国章を描いた10クワンザ券。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=ang#note_ang_2012_10"
     },
     "gn-100-1960": {
       "label": "Numista",
       "url": "https://en.numista.com/241255",
-      "note": "1960年の図案候補。セク・トゥーレとパイナップルの収穫風景が描かれています。台帳の人物説明とは差があります。"
+      "note": "1960年の図案候補。セク・トゥーレとパイナップルの収穫風景が描かれています。台帳の人物説明とは差があります。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=gui#note_gui_1960_100",
+      "viewerNote": "人物説明に差があるため図案候補です。"
     },
     "za-100-2012": {
       "label": "Numista",
       "url": "https://en.numista.com/204784",
-      "note": "2012年型。マンデラの肖像とケープバッファローの図案。"
+      "note": "2012年型。マンデラの肖像とケープバッファローの図案。",
+      "viewer": "https://banknotenews.com/?p=10941#post-10941",
+      "viewerNote": "10、20、50ランドに続く4組目が100ランド券です。下にスクロールしてください。"
     },
     "hr-10-1991": {
       "label": "Numista",
       "url": "https://en.numista.com/202804",
-      "note": "1991年の10ディナール券。ボシュコヴィッチとザグレブ大聖堂の図案。"
+      "note": "1991年の10ディナール券。ボシュコヴィッチとザグレブ大聖堂の図案。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=cr#note_cr_1991_10"
     },
     "mk-10-2018": {
       "label": "Numista",
       "url": "https://en.numista.com/202024",
-      "note": "2018年のポリマー券。イシス像とクジャクのモザイクの図案。"
+      "note": "2018年のポリマー券。イシス像とクジャクのモザイクの図案。",
+      "viewer": "https://banknotenews.com/?p=33602#post-33602",
+      "viewerNote": "発行銀行名が変わった2020年の同図案です。"
     },
     "at-50-1986": {
       "label": "Numista",
       "url": "https://en.numista.com/202285",
-      "note": "1986年の50シリング券。フロイトとウィーンのヨーゼフィヌムの図案。"
+      "note": "1986年の50シリング券。フロイトとウィーンのヨーゼフィヌムの図案。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=aus#note_aus_1986_50"
     },
     "de-1-1940": {
       "label": "Numista",
       "url": "https://en.numista.com/207449",
-      "note": "占領地用の1ライヒスマルク券。額面と装飾枠の配置を確認できます。"
+      "note": "占領地用の1ライヒスマルク券。額面と装飾枠の配置を確認できます。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=de#note_de_1940_1"
     },
     "mx-1-1970": {
       "label": "Numista",
       "url": "https://en.numista.com/204355",
-      "note": "アステカ暦石と独立記念塔を描いた1ペソ券。台帳の肖像の記述とは差があります。"
+      "note": "アステカ暦石と独立記念塔を描いた1ペソ券。台帳の肖像の記述とは差があります。",
+      "viewer": "https://numismaticamexicana.com.mx/billete/1-pesos-banco-de-mexico-s-a-1970#hero-ficha",
+      "viewerNote": "1970年の暦石の図案です。台帳の肖像の記載と差があります。"
     },
     "hu-10000b-1946": {
       "label": "Numista",
       "url": "https://en.numista.com/208485",
-      "note": "1946年の1万Bペンゲー券。女性の横顔と「B.‑PENGŐ」の額面表記が目印です。"
+      "note": "1946年の1万Bペンゲー券。女性の横顔と「B.‑PENGŐ」の額面表記が目印です。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=hun#note_hun_1946b_10000"
     },
     "sy-50-2009": {
       "label": "Numista",
       "url": "https://en.numista.com/210643",
-      "note": "2009年銘の50ポンド券。粘土板とダマスカスの図書館を描いた図案です。"
+      "note": "2009年銘の50ポンド券。粘土板とダマスカスの図書館を描いた図案です。",
+      "viewer": "https://banknotenews.com/?p=15049#post-15049",
+      "viewerNote": "最初の2枚が50ポンド券です。"
     },
     "sheet-dk-10-1936": {
       "label": "Numista",
       "url": "https://en.numista.com/207044",
-      "note": "海藻の飾りとメルクリウスを描いた10クローネ券。参照先は1937～1943年の同図案です。"
+      "note": "海藻の飾りとメルクリウスを描いた10クローネ券。参照先は1937～1943年の同図案です。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=dk#note_dk_1942_10",
+      "viewerNote": "1942年の同図案です。"
     },
     "ar-10-1992": {
       "label": "Numista",
       "url": "https://en.numista.com/203272",
-      "note": "1992年からの10ペソ券。ベルグラノとロサリオの国旗記念碑の図案。"
+      "note": "1992年からの10ペソ券。ベルグラノとロサリオの国旗記念碑の図案。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=arg#note_arg_1994_10",
+      "viewerNote": "1994年の同図案です。"
     },
     "gy-50-2016": {
       "label": "Numista",
       "url": "https://en.numista.com/201698",
-      "note": "2016年の独立50周年記念券。国章、記念ロゴとオオオニバスの図案。"
+      "note": "2016年の独立50周年記念券。国章、記念ロゴとオオオニバスの図案。",
+      "viewer": "https://banknotenews.com/?p=5841#post-5841"
     },
     "cl-1000-1994": {
       "label": "Numista",
       "url": "https://en.numista.com/203431",
-      "note": "カレラ・ピントの肖像と英雄記念碑を描いた旧1,000ペソ券。"
+      "note": "カレラ・ピントの肖像と英雄記念碑を描いた旧1,000ペソ券。",
+      "viewer": "https://www.worldbanknotescoins.com/2015/05/chile-1000-pesos-banknote-1996-ignacio-carrera-pinto.html?m=1#post-body-2431992679303358413",
+      "viewerNote": "1996年の同図案です。"
     },
     "kp-5000-2019-china-relations": {
       "label": "Numista",
       "url": "https://en.numista.com/225251",
-      "note": "中朝国交樹立70周年の記念加刷が入った5,000ウォン券。"
+      "note": "中朝国交樹立70周年の記念加刷が入った5,000ウォン券。",
+      "viewer": "https://www.nunofi.com/5000-won-2019-north-korea",
+      "viewerNote": "中朝国交樹立70周年の記念加刷を確認できます。"
     },
     "kp-5000-2017-kim-jong-suk": {
       "label": "Numista",
       "url": "https://en.numista.com/203645",
-      "note": "金正淑生誕100周年の記念加刷が入った5,000ウォン券。"
+      "note": "金正淑生誕100周年の記念加刷が入った5,000ウォン券。",
+      "viewer": "https://banknotenews.com/?p=3490#post-3490",
+      "viewerNote": "記番号がすべて0の見本図版です。"
     },
     "kp-50-2018-commemorative": {
       "label": "Numista",
       "url": "https://en.numista.com/225250",
-      "note": "建国70周年の記念加刷が入った50ウォン券。若い専門職と党創建記念塔の図案。"
+      "note": "建国70周年の記念加刷が入った50ウォン券。若い専門職と党創建記念塔の図案。",
+      "viewer": "https://banknotenews.com/?p=371#post-371"
     },
     "hk-5-1975": {
       "label": "Numista",
       "url": "https://en.numista.com/211309",
-      "note": "チャータード銀行の5香港ドル券。銀行の建物と香港大会堂の図案。"
+      "note": "チャータード銀行の5香港ドル券。銀行の建物と香港大会堂の図案。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=ch#note_ch_1970h_5",
+      "viewerNote": "1970年の同図案です。"
     },
     "gb-sct-1-1982": {
       "label": "Numista",
       "url": "https://en.numista.com/205933",
-      "note": "クライズデール銀行の1ポンド券。ロバート1世とバノックバーンの戦いの図案。"
+      "note": "クライズデール銀行の1ポンド券。ロバート1世とバノックバーンの戦いの図案。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=uk#note_uk_1983s_1",
+      "viewerNote": "1983年の同図案です。"
     },
     "se-5-1966": {
       "label": "スウェーデン国立銀行",
       "url": "https://www.riksbank.se/en-gb/payments--cash/notes--coins/notes/invalid-banknotes/banknotes-that-became-invalid-prior-to-2016/5-krona-banknotes/",
-      "note": "1965～1981年発行の5クローナ券。グスタフ1世と森の図案です。"
+      "note": "1965～1981年発行の5クローナ券。グスタフ1世と森の図案です。",
+      "viewer": "https://joepsysky.com/Money/banknotes.php?cn=swe#note_swe_1965_5",
+      "viewerNote": "1965年の同図案です。"
     },
     "se-10-1966": {
       "label": "スウェーデン国立銀行",
       "url": "https://www.riksbank.se/en-gb/payments--cash/notes--coins/notes/invalid-banknotes/banknotes-that-became-invalid-prior-to-2016/10-krona-banknotes/",
-      "note": "ページ冒頭の1963～1990年発行の10クローナ券。グスタフ6世アドルフと雪の結晶、オーロラの図案です。"
+      "note": "ページ冒頭の1963～1990年発行の10クローナ券。グスタフ6世アドルフと雪の結晶、オーロラの図案です。",
+      "viewer": "https://www.worldbanknotescoins.com/2015/04/10-swedish-krona-banknote-1979-king-gustaf-adolf.html?m=1#post-body-2062661869844301261",
+      "viewerNote": "1979年の同図案です。"
     },
     "se-10-1968-commemorative": {
       "label": "スウェーデン国立銀行",
       "url": "https://www.riksbank.se/en-gb/payments--cash/notes--coins/notes/invalid-banknotes/banknotes-that-became-invalid-prior-to-2016/10-krona-banknotes/",
-      "note": "ページ内の1968年発行、創立300周年記念券。マザー・スヴェアと旧銀行建物の図案です。"
+      "note": "ページ内の1968年発行、創立300周年記念券。マザー・スヴェアと旧銀行建物の図案です。",
+      "viewer": "https://www.worldbanknotescoins.com/2015/04/10-swedish-krona-banknote-300th-anniversary-sveriges-riksbank-1668-1968.html?m=1#post-body-4638372281411511801"
     },
     "ca-5-1986": {
       "label": "カナダ銀行博物館",
       "url": "https://www.bankofcanadamuseum.ca/collection/artefact/view/2000.0048.00002.000/canada-bank-of-canada-5-dollars-1986",
-      "note": "1986年の鳥シリーズ5ドル券。ローリエとカワセミの図案。"
+      "note": "1986年の鳥シリーズ5ドル券。ローリエとカワセミの図案。",
+      "viewer": "https://www.bankofcanadamuseum.ca/collection/artefact/view/2000.0048.00002.000/canada-bank-of-canada-5-dollars-1986#collection-images"
     },
     "hr-200-1991": {
       "label": "クロアチア国立銀行",
