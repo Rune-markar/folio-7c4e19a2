@@ -1,12 +1,19 @@
-# World Banknote Archive - public snapshot
+# World Banknote Archive / Banknote Lifecycle Ledger
 
 This repository serves the public collection and exhibits. Banknote Lifecycle Ledger registers public accessions in the shared collection file.
 
-- Live site: https://rune-markar.github.io/folio-7c4e19a2/
+- [紙幣循環台帳を開く](https://rune-markar.github.io/folio-7c4e19a2/ledger/) · [移行とバックアップ](ledger/README.md)
+- Archive: https://rune-markar.github.io/folio-7c4e19a2/
 - Shared public database: `data/collection.json` (the initial holdings were imported from the NAS archive)
-- Excluded from this snapshot: write operations, storage locations, acquisition prices, private source URLs
+- Excluded from the public dataset: storage locations, acquisition prices, private source URLs
 
 The URL slug is intentionally non-descriptive, but obscurity is not authentication. The published data is treated as public.
+
+## 2つのシステムの管理
+
+このリポジトリの `main` で世界紙幣アーカイブ（ルート）と紙幣循環台帳（`ledger/`）を管理し、同じ GitHub Pages ビルドから配信します。公開所蔵、歴史展示、実績判定、日本紙幣目録はルートの `data/collection.json`、`data/museum.json`、`achievements.mjs`、`japan-banknotes.mjs` を共用します。旧台帳のコミット履歴も統合しています。
+
+Node.js 22 でルートから `node --test` を実行すると両システムのテストが走ります。台帳の環境検査には `npm --prefix ledger run remote:verify` を使用します。端末の私有データや書き出したバックアップはリポジトリに含めません。
 
 ## 開発の基本理念
 
@@ -55,7 +62,7 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 ## 収集実績と展示
 
-[Banknote Lifecycle Ledger（紙幣循環台帳）の収集実績](https://2-propanol.github.io/banknote-circulation/#achievements) と展示室は、Pagesで公開された `data/collection.json` を共通の `achievements.mjs` で判定します。達成したテーマは展示室に自動で掲載されます。代表資料が所蔵から外れた場合は所蔵中の資料から補い、達成条件を下回ると実績展の掲載が終了します。既存の `achievementExhibits` は旧展示の代表選択を可能な範囲で引き継ぐために読み取ります。NASの旧スナップショットで共有ファイルを置換しないでください。
+[Banknote Lifecycle Ledger（紙幣循環台帳）の収集実績](https://rune-markar.github.io/folio-7c4e19a2/ledger/#achievements) と展示室は、Pagesで公開された `data/collection.json` を共通の `achievements.mjs` で判定します。達成したテーマは展示室に自動で掲載されます。代表資料が所蔵から外れた場合は所蔵中の資料から補い、達成条件を下回ると実績展の掲載が終了します。既存の `achievementExhibits` は旧展示の代表選択を可能な範囲で引き継ぐために読み取ります。NASの旧スナップショットで共有ファイルを置換しないでください。
 
 本蔵と重複の合計が1枚以上の資料だけを公開アーカイブの収蔵資料に含めます。年銘・変種が異なる場合でも表裏の図案が一致する画像を参考画像として使用し、違いを明記します。
 
