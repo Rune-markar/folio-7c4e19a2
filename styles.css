@@ -874,7 +874,14 @@ img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-widt
 .state-tree { padding: clamp(12px, 2.4vw, 32px); background-color: #ebe6da; background-image: radial-gradient(#cfc6b450 .8px, transparent .8px); background-size: 12px 12px; border: 1px solid var(--line); border-radius: 18px; }
 .tree-card { position: relative; min-width: 0; background: var(--card-solid); border: 1px solid #c7bead; border-radius: 12px; box-shadow: 0 2px 3px #14272008; scroll-margin: 18px 0 90px; }
 .state-tree > .tree-card { width: min(100%, 470px); margin: 0 auto; }
-.tree-country { border: 0; background: transparent; border-radius: inherit; color: var(--ink); display: grid; justify-items: start; text-align: left; padding: 11px 16px; cursor: pointer; width: 100%; gap: 3px; }
+.state-tree, .tree-split > .tree-arms { container-type: inline-size; }
+.tree-country { border: 0; background: transparent; border-radius: inherit; color: var(--ink); display: grid; grid-template-columns: 108px minmax(0,1fr); text-align: left; padding: 0; cursor: pointer; width: 100%; min-height: 58px; }
+.tree-years { display: grid; align-content: center; justify-items: center; gap: 2px; padding: 8px 3px; color: #76541c; background: #b78b3b0c; border-inline-end: 1px solid var(--line); border-radius: 10px 0 0 10px; font: 700 14px/1.35 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tree-years small { font-weight: 500; }
+.tree-identity { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; align-content: center; min-width: 0; padding: 10px 14px; }
+.tree-identity strong { max-width: 100%; min-width: 0; text-wrap: balance; }
+.tree-identity small { flex-basis: 100%; }
+.tree-card.is-current .tree-years { background: #ffffff0a; color: #ffe2a3; border-color: #ffffff38; }
 .tree-country:hover { background: #d7b77322; }
 .tree-country strong { font: 700 17px/1.4 var(--serif); }
 .tree-country small { font-size: 12px; color: var(--muted); }
@@ -887,7 +894,7 @@ img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-widt
 .tree-card.is-current.is-uncollected { border-color: #18372f; }
 .tree-card.is-current .tree-country { color: white; }
 .tree-card.is-current small { color: #e5dcc3; }
-.tree-current { font-size: 11px; color: #ffd88e; font-weight: 700; grid-row: 1; grid-column: 2; justify-self: end; white-space: nowrap; margin-left: 8px; }
+.tree-current { font-size: 11px; color: #ffd88e; font-weight: 700; white-space: nowrap; margin-inline-start: auto; }
 .tree-actions { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0 12px; border-top: 1px solid #ffffff38; }
 .tree-actions .museum-link { color: #ffe2a3; font-size: 13px; }
 .tree-card.is-current button:focus-visible { outline-color: #c58121; }
@@ -910,15 +917,35 @@ img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-widt
 .tree-arms .tree-card { width: 100%; }
 .tree-arms > li > .tree-relation { margin-bottom: 3px; }
 .tree-arms > li > .tree-relation::before { content: ""; position: absolute; left: -3px; top: 8px; width: 7px; height: 7px; background: var(--branch); border-radius: 50%; }
-.tree-arms.is-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding-top: 20px; }
-.tree-arms.is-pair::before { inset: 0 calc(25% - 4px) auto; height: 20px; border: 0; border-bottom: 2px solid var(--branch); background: linear-gradient(var(--branch),var(--branch)) center / 2px 100% no-repeat; }
-.tree-arms.is-pair > li { padding: 10px 0 0; }
-.tree-arms.is-pair > li::before { left: 50%; height: 12px; bottom: auto; }
-.tree-arms.is-pair > li::after { display: none; }
-.tree-arms.is-pair > li > .tree-relation { align-self: center; margin: 0 auto 6px; text-align: center; }
-.tree-arms.is-pair > li > .tree-relation::before { display: none; }
-.tree-arms.is-join > li > .tree-card { flex-grow: 1; }
-.tree-arms.is-join::after { bottom: 0; left: calc(25% - 4px); right: calc(25% - 4px); border-bottom: 2px solid var(--branch); }
+@container (min-width: 520px) {
+  .tree-arms.is-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding-top: 20px; }
+  .tree-arms.is-pair::before { inset: 0 calc(25% - 4px) auto; height: 20px; border: 0; border-bottom: 2px solid var(--branch); background: linear-gradient(var(--branch),var(--branch)) center / 2px 100% no-repeat; }
+  .tree-arms.is-pair > li { padding: 10px 0 0; }
+  .tree-arms.is-pair .tree-country strong { font-size: 16px; }
+  .tree-arms.is-pair > li::before { left: 50%; height: 12px; bottom: auto; }
+  .tree-arms.is-pair > li::after { display: none; }
+  .tree-arms.is-pair > li > .tree-relation { align-self: center; margin: 0 auto 6px; text-align: center; }
+  .tree-arms.is-pair > li > .tree-relation::before { display: none; }
+  .tree-arms.is-join > li > .tree-card { flex-grow: 1; }
+  .tree-arms.is-join::after { bottom: 0; left: calc(25% - 4px); right: calc(25% - 4px); border-bottom: 2px solid var(--branch); }
+}
+/* Narrow forks share a left branch line. A second line reunites the branches on the right. */
+@container (width < 520px) {
+  .tree-country { grid-template-columns: 86px minmax(0,1fr); }
+  .tree-years { font-size: 12px; }
+  .tree-identity { padding: 9px 10px; }
+  .tree-country strong { font-size: 14px; }
+  .tree-country small { font-size: 11px; }
+  .tree-arms.is-pair { padding-top: 20px; }
+  .tree-arms.is-pair::before { top: 0; left: 0; right: 50%; height: 19px; border: solid var(--branch); border-width: 0 2px 2px 0; }
+  .tree-arms.is-join { padding-right: var(--rail); }
+  .tree-arms.is-join::after { bottom: 0; left: 50%; right: 0; border-bottom: 2px solid var(--branch); }
+  .tree-arms.is-join > li:last-child { padding-bottom: 16px; }
+  .tree-arms.is-join > li:last-child::before { right: calc(-1 * var(--rail)); height: 100%; border-right: 2px solid var(--branch); border-left: 0; }
+  .tree-arms.is-join > li:last-child::after { top: 0; height: 24px; border-width: 0 0 2px 2px; border-style: solid; border-color: var(--branch); }
+  .join-label { align-self: end; padding: 4px 0; }
+  .join-label::before { left: 100%; width: var(--rail); top: 50%; border: solid var(--branch); border-width: 2px 2px 0 0; box-sizing: border-box; }
+}
 .tree-context li { font-size: 14px; }
 .tree-context li > span { color: var(--muted); }
 @media (max-width: 680px) {
@@ -928,21 +955,10 @@ img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-widt
   .tree-page .museum-field { margin-block: 12px; gap: 4px; }
   .tree-page .museum-field select { width: 100%; font-size: 14px; }
   .tree-page h3 { font-size: 19px; }
-  .tree-country { padding: 9px 10px; }
-  .tree-country strong { font-size: 14px; }
-  .tree-country small, .tree-relation { font-size: 11px; }
+  .tree-relation { font-size: 11px; }
   .tree-split { display: block; }
   .tree-split > .tree-arms:first-child { padding-inline-end: 0; }
   .tree-split > .tree-arms:first-child > li:last-child::before { height: 100%; }
-  .tree-arms.is-pair { gap: 8px; }
-  .tree-arms.is-pair::before { inset-inline: calc(25% - 2px); }
-  .tree-arms.is-pair .tree-country { padding: 9px 7px; display: flex; flex-direction: column; }
-  .tree-arms.is-pair .tree-current { margin: 0; }
-  .tree-arms.is-pair .museum-country-label { display: grid; gap: 4px; }
-  .tree-arms.is-pair .tree-actions { padding: 0 4px; }
-  .tree-arms.is-pair .tree-actions .museum-link { font-size: 12px; }
-  .tree-arms.is-join::after { left: calc(25% - 2px); right: calc(25% - 2px); }
-  .tree-arms.is-join .join-label { font-size: 10px; }
   .tree-link { min-height: 44px; }
 }
 @media print { .device-tools { display: none !important; } }

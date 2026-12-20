@@ -89,3 +89,19 @@ test("直接参照、複数の通貨期、画像なしの重複券に対応し�
   const entries = [...node("ua-ssr").entries, ...node("ua-independent").entries];
   assert.equal(hasBanknote({ entries }), true);
 });
+
+test("国名より先に年代を表示し、地図年・通貨改革・収蔵期と体制の期間を区別する", () => {
+  function selectedCard(item) {
+    const html = renderTree(item);
+    return html.split('aria-pressed="true">')[1].split("</button>")[0];
+  }
+  for (const item of tree.nodes.values()) {
+    assert.match(selectedCard(item), /^\s*<span class="tree-years">.*?<span>\d{4}.*?class="tree-identity"/s, item.id);
+  }
+  assert.match(selectedCard(node("ua-ssr")), /<small>地図年<\/small>\s*<span>1965年<\/span>.*ソ連構成共和国時代/s);
+  const hungary = selectedCard(node("hu-republic"));
+  assert.match(hungary, /<small>通貨改革<\/small>\s*<span>1946年<\/span>/);
+  assert.equal(hungary.match(/1946年/g).length, 1);
+  assert.match(selectedCard(node("atlas-ベラルーシ")), /収蔵期<\/small>\s*<span>1992–1999<\/span><span>2000–2016<\/span>/);
+  assert.match(selectedCard(node("de-west")), /<span>1949–1990<\/span>.*再統一まで/s);
+});
