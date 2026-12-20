@@ -899,21 +899,23 @@ function computePolygonView(features) {
   };
   features.forEach((feature) => collect(feature.geometry));
   for (const polygon of polygons) {
-    const points = polygon[0]?.map(equalEarthPoint) || [];
+    const points = polygon[0] || [];
     if (points.length < 3) continue;
     let twiceArea = 0;
     let centroidX = 0;
     let centroidY = 0;
     const bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
-    for (let index = 0; index < points.length; index += 1) {
-      const current = points[index];
-      const next = points[(index + 1) % points.length];
+    const first = equalEarthPoint(points[0]);
+    let current = first;
+    for (let index = 1; index <= points.length; index += 1) {
+      const next = index === points.length ? first : equalEarthPoint(points[index]);
       const cross = current[0] * next[1] - next[0] * current[1];
       twiceArea += cross;
       centroidX += (current[0] + next[0]) * cross;
       centroidY += (current[1] + next[1]) * cross;
       bounds.minX = Math.min(bounds.minX, current[0]); bounds.maxX = Math.max(bounds.maxX, current[0]);
       bounds.minY = Math.min(bounds.minY, current[1]); bounds.maxY = Math.max(bounds.maxY, current[1]);
+      current = next;
     }
     const area = Math.abs(twiceArea) / 2;
     if (!largest || area > largest.area) {
@@ -938,12 +940,14 @@ async function loadHistoricalMap(year) {
         try {
           const packed = await fetch(`maps/display/world_${year}.json.gz`);
           if (packed.ok) {
-            const { decodeMap } = await import("./map-codec.mjs");
-            const bytes = await packed.arrayBuffer();
+            const [{ decodeMap }, bytes] = await Promise.all([
+              import("./map-codec.mjs?v=lazy-20261220"), packed.arrayBuffer()
+            ]);
             const compressed = new Uint8Array(bytes)[0] === 31;
-            const stream = new Blob([bytes]).stream();
-            const decoded = compressed ? stream.pipeThrough(new DecompressionStream("gzip")) : stream;
-            return decodeMap(await new Response(decoded).json());
+            const decoded = compressed
+              ? new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))
+              : bytes;
+            return decodeMap(await new Response(decoded).json(), { lazy: true });
           }
         } catch { /* The original GeoJSON also serves browsers without gzip streams. */ }
       }
@@ -973,9 +977,17 @@ function retireHistoricalHighlight() {
   return historicalMapExitPromise;
 }
 
+// Coastlines, selection and coverage share immutable features, but each layer
+// needs its own DOM nodes and accessibility attributes.
+const featurePaths = new WeakMap();
+function featurePath(feature) {
+  if (!featurePaths.has(feature)) featurePaths.set(feature, geometryPath(feature.geometry));
+  return featurePaths.get(feature);
+}
+
 function mapHighlightPath(feature, className, index, interactive = false) {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", geometryPath(feature.geometry));
+  path.setAttribute("d", featurePath(feature));
   path.setAttribute("fill-rule", "evenodd");
   path.setAttribute("class", className);
   path.style.setProperty("--map-entry-delay", `${Math.min(index, 5) * 35}ms`);
