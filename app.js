@@ -1328,10 +1328,9 @@ function noteCard(item) {
   const side = museumVisibleImage(item, "front") ? "front" : "back";
   const image = museumVisibleImage(item, side) ? museumImage(item, side) : "";
   const issueBadge = item.issueType ? `<span class="commemorative-label">${escapeHtml(item.issueType)}</span>` : "";
-  const reference = showVisual && !image && museum.data?.imageReferences?.[item.id];
+  const gap = museum.data?.imageGaps?.[item.id];
   const hint = deviceImages.get(item, side) ? "端末の画像"
-    : reference?.viewer ? "詳細で表裏を見る"
-    : reference?.kind === "catalogue" ? "額面を照合中" : reference ? "外部図版あり" : "";
+    : gap?.kind === "catalogue" ? "額面を照合中" : gap ? "画像未登録" : "";
   const interactionLabel = "の詳細を見る";
   const interaction = ` role="button" tabindex="0" aria-label="${escapeHtml(item.country)} ${escapeHtml(item.title)} ${escapeHtml(item.year || "")}${interactionLabel}"`;
   return `<article class="note-card"${interaction} data-note-id="${escapeHtml(item.id)}">
@@ -1420,49 +1419,31 @@ function publicNoteCountryMarkup(item) {
   return `<span class="public-note-flag" aria-hidden="true" title="${escapeHtml(caption)}">${atlasFlagMarkup(flagEntry)}</span> ${country}`;
 }
 
-function noteImageReference(item) {
-  const ref = museum.data?.imageReferences?.[item.id];
-  if (!ref || !/^https:\/\//.test(ref.url)) {
-    const reviewing = item.images?.front || imageRightsReviewIds.has(item.id);
-    return `<p class="public-note-empty">${reviewing ? "画像の出典・利用条件を再確認中です。" : "公開画像はありません。"}</p>`;
-  }
-  const catalogue = ref.kind === "catalogue";
-  return `<section class="note-reference">
-    <h3>${catalogue ? "額面を照合中" : "券面の参考資料"}</h3>
-    <p>${escapeHtml(ref.note)}</p>
-    ${referenceViewer(ref)}
-    <a class="button button-secondary" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.label)}で${catalogue ? "発行一覧を見る（PDF）" : "図版を見る"} <span aria-hidden="true">↗</span></a>
-    <small>外部サイトを新しいタブで開きます。${ref.label === "Numista" ? "接続の確認画面が表示される場合があります。" : ""}</small>
-  </section>`;
-}
-
 function renderNoteImages(item) {
   const imagePane = $("#publicNoteImages");
   imagePane.hidden = !museumOwns(item);
   const sides = ["front","back"].filter(side => museumVisibleImage(item, side));
-  imagePane.innerHTML = sides.length ? sides.map(side => {
+  const gap = museum.data?.imageGaps?.[item.id];
+  const credits = new Set();
+  imagePane.innerHTML = sides.map(side => {
     const label = side === "front" ? "表面" : "裏面";
-    if (deviceImages.get(item, side)) {
-      return `<figure><button class="note-zoom" data-note-zoom="${side}" aria-label="${label}を拡大">${museumImage(item, side)}</button><figcaption>${label} · このブラウザーの画像</figcaption></figure>`;
-    }
-    const record = museum.data.imageRecords[item.id][side];
-    const caption = record.caption ? "（" + escapeHtml(record.caption) + "）" : "";
-    return `<figure><button class="note-zoom" data-note-zoom="${side}" aria-label="${label}を拡大">${museumImage(item, side)}</button><figcaption>${label}${caption} · <a href="${escapeHtml(record.source)}" target="_blank" rel="noopener">画像出典</a></figcaption></figure>`;
-  }).join("") : noteImageReference(item);
-  const credits = [...new Set(sides.filter(side => museumPublicImage(item, side)).map(side => museum.data.imageRecords[item.id][side].credit).filter(Boolean))];
-  if (credits.length) {
-    const entries = credits.map(text => {
-      const license = text.match(/https:\/\/creativecommons\.org\/(?:licenses|publicdomain)\/[a-z-]+\/[0-9.]+\/$/)?.[0];
-      if (!license) return `<p>${escapeHtml(text)}</p>`;
-      return `<p>${escapeHtml(text.slice(0, -license.length))} <a href="${license}" target="_blank" rel="noopener">ライセンス</a></p>`;
-    });
-    imagePane.insertAdjacentHTML("beforeend", `<details id="imageCredits"><summary>画像の帰属・利用条件</summary>${entries.join("")}</details>`);
+    const local = deviceImages.get(item, side);
+    const record = local ? null : museum.data.imageRecords[item.id][side];
+    const caption = local ? deviceImages.caption(item, side) || "このブラウザーの画像" : record.caption;
+    if (record?.credit) credits.add(record.credit);
+    return `<figure><button class="note-zoom" data-note-zoom="${side}" aria-label="${label}を拡大">${museumImage(item, side)}</button>
+      <figcaption>${label}${caption ? " · " + escapeHtml(caption) : ""}</figcaption></figure>`;
+  }).join("");
+  if (credits.size) {
+    imagePane.insertAdjacentHTML("beforeend", `<details id="imageCredits"><summary>画像の帰属・利用条件</summary>
+      ${[...credits].map(text => `<p>${escapeHtml(text)}</p>`).join("")}</details>`);
+  }
+  if (!sides.length || gap?.kind === "catalogue") {
+    const heading = gap?.kind === "catalogue" ? "額面を照合中" : "画像未登録";
+    imagePane.insertAdjacentHTML("beforeend", `<section class="note-reference"><h3>${heading}</h3>
+      ${gap?.note ? `<p>${escapeHtml(gap.note)}</p>` : ""}</section>`);
   }
   imagePane.insertAdjacentHTML("beforeend", deviceImages.controls(item));
-  if (sides.some(side => deviceImages.get(item, side))) {
-    imagePane.insertAdjacentHTML("beforeend", `<details id="deviceSource" class="device-source"><summary>外部資料と照合メモ</summary>${noteImageReference(item)}</details>`);
-  }
-  setupReferenceViewer(item);
 }
 
 function openPublicNote(item, { syncUrl = true } = {}) {
@@ -1723,9 +1704,6 @@ function attachEvents() {
 }
 
 async function init() {
-  $("#publicNoteDialog").addEventListener("close", () => {
-    if (!$("#publicNoteDialog").open) $("#referenceViewer .frame-window")?.replaceChildren();
-  });
   $("#publicNoteDialog").addEventListener("cancel", event => { event.preventDefault(); closePublicNote(); });
   if (mobileAtlasLayout.matches) placeAtlasMap();
   mobileAtlasLayout.addEventListener("change", () => { placeAtlasMap(); if (appState.database && appState.view === "dashboard") renderDashboard(); });
@@ -1734,7 +1712,6 @@ async function init() {
   attachMuseumGalleryEvents();
   try {
     await Promise.all([refresh(), initMuseum()]);
-    setupReferenceIndex();
     await deviceImages.init();
     restoreArchiveRoute();
     $("#loadingState").hidden = true;

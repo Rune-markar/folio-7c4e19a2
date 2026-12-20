@@ -16,8 +16,8 @@ const museum = {
 
 function museumSources(sourceIds) {
   return `<ul class="museum-sources">${sourceIds.map((id) => {
-    const [title, url] = museum.data.sources[id];
-    return `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a></li>`;
+    const [title] = museum.data.sources[id];
+    return `<li>${escapeHtml(title)}</li>`;
   }).join("")}</ul>`;
 }
 

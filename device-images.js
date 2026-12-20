@@ -2,9 +2,11 @@
 const deviceImages = (() => {
   const sides = ["front", "back"];
   const urls = new Map();
+  const captions = new Map();
   const key = (id, side) => id + ":" + side;
-  const allowed = item => Boolean(item && museumOwns(item) && museum.data?.imageReferences?.[item.id]);
+  const allowed = item => Boolean(item && museumOwns(item) && museum.data?.imageGaps?.[item.id]);
   const get = (item, side) => allowed(item) ? urls.get(key(item.id, side)) || "" : "";
+  const caption = (item, side) => captions.get(key(item.id, side)) || "";
   let db;
   let busy = false;
 
@@ -26,7 +28,11 @@ const deviceImages = (() => {
     });
   }
 
-  function updateUrl(k, blob) {
+  function updateUrl(k, entry) {
+    // Earlier versions stored a Blob directly, without a caption.
+    const blob = entry?.blob || entry;
+    if (entry?.caption) captions.set(k, entry.caption);
+    else captions.delete(k);
     if (urls.has(k)) URL.revokeObjectURL(urls.get(k));
     if (blob) urls.set(k, URL.createObjectURL(blob));
     else urls.delete(k);
@@ -40,6 +46,11 @@ const deviceImages = (() => {
         ${museumImage(item, get(item, "front") ? "front" : "back")}
         <span>${escapeHtml(item.country + " " + item.title)}</span></button>`).join("");
     $("#deviceClear").hidden = !urls.size;
+    const missing = appState.database.items.filter(item => allowed(item) && sides.some(side => !get(item, side)));
+    $("#missingImages").hidden = !missing.length;
+    $("#missingCount").textContent = missing.length + "券種";
+    $("#missingList").innerHTML = missing.map(item =>
+      `<button type="button" class="museum-link" data-note-id="${escapeHtml(item.id)}">${escapeHtml(item.country + " " + item.title + " · " + item.year)}</button>`).join("");
   }
 
   async function decode(blob) {
@@ -76,7 +87,8 @@ const deviceImages = (() => {
         !pack.items.length || pack.items.length > appState.database.items.length) throw Error("format");
     const changes = new Map();
     const seen = new Set();
-    for (const {id, front, back} of pack.items) {
+    for (const {id, front, back, caption = ""} of pack.items) {
+      if (typeof caption !== "string" || caption.length > 240) throw Error("caption");
       const item = museumItem(id);
       if (!item || seen.has(id) || !front || !back) throw Error("id");
       seen.add(id);
@@ -86,7 +98,7 @@ const deviceImages = (() => {
         if (get(item, side)) continue;
         if (typeof data !== "string") throw Error("format");
         const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
-        changes.set(key(id, side), await decode(new Blob([bytes])));
+        changes.set(key(id, side), {blob: await decode(new Blob([bytes])), caption});
       }
     }
     return changes;
@@ -148,7 +160,7 @@ const deviceImages = (() => {
           const row = cursor.result;
           if (!row) return;
           const [id, side] = String(row.key).split(":");
-          if (allowed(museumItem(id)) && sides.includes(side) && row.value?.type === "image/jpeg") {
+          if (allowed(museumItem(id)) && sides.includes(side) && (row.value?.blob || row.value)?.type === "image/jpeg") {
             loaded.set(row.key, row.value);
           }
           row.continue();
@@ -189,5 +201,5 @@ const deviceImages = (() => {
       }
     });
   }
-  return {init, get, controls, parsePack};
+  return {init, get, caption, controls, parsePack};
 })();

@@ -159,7 +159,7 @@ function renderMuseumDirectory() {
     cards = Object.entries(places).filter(([, place]) => matches(place.name, place.kind, place.location, place.description))
       .map(([id, place]) => `<article class="museum-panel" id="directory-${id}" tabindex="-1"><h3>${escapeHtml(place.name)}</h3>
         ${museumFacts([["区分", place.kind], ["所在地", place.location], ["現存状況", place.status]])}
-        <p>${escapeHtml(place.description)}</p><p><a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(place.mapQuery)}" target="_blank" rel="noopener noreferrer">現代地図で所在地を探す</a></p>
+        <p>${escapeHtml(place.description)}</p>
         <h4>関連紙幣</h4>${museumNoteButtons(place.noteIds)}${museumSources(place.sourceIds)}
       </article>`);
   } else {
@@ -257,11 +257,10 @@ function renderMuseumCatalogue() {
       ${museumFacts([["資料番号", item.id], ["額面", `${item.denomination} ${item.currency}`],
         ["記録上の年代・年銘", item.year], ...museumNoteDateFacts(item), ["国・体制", item.country],
         ["発行主体", tech?.issuer]])}
-      ${images.length ? `<div class="museum-catalogue-images">${images.map((side) => `<figure>${museumImage(item, side, "print")}<figcaption>${side === "front" ? "表面" : "裏面"} · <a href="${escapeHtml(museum.data.imageRecords[item.id][side].source)}">画像出典</a></figcaption></figure>`).join("")}</div>` : '<p class="museum-muted">図録用の公開画像なし</p>'}
+      ${images.length ? `<div class="museum-catalogue-images">${images.map((side) => `<figure>${museumImage(item, side, "print")}<figcaption>${side === "front" ? "表面" : "裏面"} · ${escapeHtml(museum.data.imageRecords[item.id][side].credit)}</figcaption></figure>`).join("")}</div>` : '<p class="museum-muted">図録用の公開画像なし</p>'}
       <p>${escapeHtml(item.story)}</p>
       <p class="museum-muted">資料情報・解説 · World Banknote Archive</p>
       ${sources.length ? museumSources(sources) : ""}
-      ${images.length ? '<p class="museum-muted">画像 · Wikimedia Commons（CC0 1.0） <a href="media/SOURCE.md">出典一覧</a></p>' : ""}
     </article>`;
   }).join("")}`;
   $$("#museumCatalogueContent img").forEach((img) => { img.loading = "eager"; });
@@ -346,7 +345,7 @@ function attachMuseumGalleryEvents() {
       $("#museumZoomImage").dataset.printImage = Boolean(museumVisibleImage(item, side, "print"));
       $("#museumZoomImage").alt = item.title + (side === "front" ? " 表面" : " 裏面");
       const caption = $("#museumZoomCaption");
-      caption.textContent = deviceImages.get(item, side) ? "このブラウザーに取り込んだ画像" : museum.data.imageRecords[id][side].caption || "";
+      caption.textContent = deviceImages.get(item, side) ? deviceImages.caption(item, side) || "このブラウザーに取り込んだ画像" : museum.data.imageRecords[id][side].caption || "";
       caption.hidden = !caption.textContent;
       $("#zoomSides").hidden = false;
       for (const button of $$("[data-zoom-side]")) {
@@ -426,7 +425,7 @@ function renderNoteResources(item) {
     ...Object.values(data?.events || {}).filter(record => record.noteIds.includes(item.id)), data?.techniques[item.id]];
   const sources = [...new Set(records.flatMap(record => record?.sourceIds || []))];
 
-  $("#noteReferences").innerHTML = `<h3>資料リンク・出典</h3><a href="${escapeHtml(canonical.href)}">この資料の固定リンク</a>
+  $("#noteReferences").innerHTML = `<h3>資料情報・出典</h3><a href="${escapeHtml(canonical.href)}">この資料の固定リンク</a>
     ${sources.length ? museumSources(sources) : ""}<details id="noteRevisions"><summary>資料の更新履歴</summary><div role="status"></div></details>`;
   const panel = $("#noteRevisions");
   panel.addEventListener("toggle", () => { if (panel.open) showNoteRevisions(panel, item.id); });
@@ -443,8 +442,7 @@ async function showNoteRevisions(panel, id) {
     }).catch(error => { revisionRequest = null; throw error; });
     const changes = (await revisionRequest)[id] || [];
     content.innerHTML = changes.length ? `<ul>${changes.map(change =>
-      `<li><time>${escapeHtml(change.date)}</time> · ${escapeHtml(change.text)}
-        <a href="https://github.com/Rune-markar/folio-7c4e19a2/commit/${encodeURIComponent(change.commit)}">変更記録</a></li>`).join("")}</ul>`
+      `<li><time>${escapeHtml(change.date)}</time> · ${escapeHtml(change.text)}</li>`).join("")}</ul>`
       : "個別の更新記録はありません。";
   } catch {
     content.textContent = "記録を読み込めませんでした。閉じて開くと再試行します。";
