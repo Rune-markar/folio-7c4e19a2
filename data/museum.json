@@ -275,6 +275,7 @@
   "regimes": [
     {
       "id": "jp-meiji",
+      "treeTitle": "日本の国家体制の変遷",
       "countryId": "japan",
       "name": "日本（明治期の制度整備）",
       "period": "1868–1890（憲法施行まで）",
@@ -327,6 +328,7 @@
     },
     {
       "id": "de-prussia",
+      "treeTitle": "ドイツの分立と再統一",
       "countryId": "germany",
       "name": "プロイセン王国",
       "period": "1701–1918",
@@ -457,6 +459,7 @@
     },
     {
       "id": "cn-roc",
+      "treeTitle": "中華民国と1949年以降の分岐",
       "countryId": "china",
       "name": "中華民国（大陸期）",
       "period": "1912–1949（大陸期）",
@@ -476,6 +479,7 @@
     },
     {
       "id": "cn-manchukuo",
+      "treeTitle": "満洲国と同時代の関係",
       "countryId": "china",
       "name": "満洲国",
       "period": "1932–1945",
@@ -839,6 +843,7 @@
       "fromId": "jp-empire",
       "toId": "cn-manchukuo",
       "type": "占領下で成立",
+      "kind": "context",
       "sourceIds": [
         "manchukuo"
       ]
@@ -961,6 +966,7 @@
       "fromId": "de-ns",
       "toId": "at-annexed",
       "type": "併合した側",
+      "kind": "context",
       "sourceIds": [
         "oenb"
       ]
@@ -1041,6 +1047,7 @@
       "fromId": "at-empire",
       "toId": "hu-republic",
       "type": "帝国解体後のハンガリー（1946年の収蔵期）",
+      "treeLabel": "帝国解体・独立",
       "sourceIds": [
         "hu-independence",
         "hungarian-forint"
@@ -1050,6 +1057,8 @@
       "fromId": "ru-soviet",
       "toId": "ua-ssr",
       "type": "連邦と構成共和国",
+      "kind": "member",
+      "treeLabel": "同時期の構成共和国",
       "sourceIds": [
         "ussr",
         "un-ukraine"

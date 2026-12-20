@@ -26,8 +26,8 @@ function archiveUrl() {
     put("find", $("#museumDirectorySearch").value);
   }
   if (view === "history") {
-    put("history", museum.regimeId);
-    if (museum.tab === "currency") put("tab", "currency");
+    put("history", museum.tab === "tree" ? museum.treeId : museum.regimeId);
+    if (museum.tab === "currency" || museum.tab === "tree") put("tab", museum.tab);
     if (museum.tab === "world") put("world", museumPeriod());
   }
   if (view === "catalogue") put("from", gallery.catalogueSource);
@@ -100,10 +100,13 @@ function restoreViewSelection(p, saved, view) {
   if (regime) { museum.countryId = regime.countryId; museum.regimeId = regime.id; }
   const period = /^(\d{4})(?:-(0[1-9]|1[0-2]))?$/.exec(p.get("world") || "");
   museum.tab = period ? "world" : p.get("tab") === "currency" ? "currency" : "history";
+  if (!period && p.get("tab") === "tree" && museum.tree) {
+    selectTreeNode(museum.tree.nodes.get(p.get("history")) || regime);
+  }
   museum.year = period ? Number(period[1]) : 1943;
   museum.month = period?.[2] || "";
   $("#mapCoverageToggle").checked = Boolean(saved.coverage);
-  museum.returnView = saved.previousView && Object.hasOwn(viewMeta, saved.previousView) ? saved.previousView : p.has("era") ? "dashboard" : "collection";
+  museum.returnView = saved.previousView !== "history" && saved.previousView && Object.hasOwn(viewMeta, saved.previousView) ? saved.previousView : p.has("era") ? "dashboard" : "collection";
   museum.returnNoteId = saved.previous ? new URL(saved.previous, location.origin).searchParams.get("note") || "" : "";
   if (view === "history") {
     if (saved.historyOrigin) {

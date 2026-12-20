@@ -43,6 +43,10 @@ The URL slug is intentionally non-descriptive, but obscurity is not authenticati
 
 ## 国家史・展示室と公開データの保存
 
+「国家史 → 国家系譜図」は独立したURLを持つ。例として `?view=history&tab=tree&history=yu-croatia` は社会主義ユーゴスラビアから分岐したクロアチアを選択して開く。地図・収蔵資料・国家説明の「国家系譜図を見る」からも同じ図を開ける。国名を押すと、その国の説明と登録済みの地図へのリンクを表示する。国家説明がない国には地図のリンクだけを表示する。
+
+`state-tree.js` で `data/museum.json` の `regimes` と `relations` を結び、地図だけにある後継国は `atlasPredecessors` で補う。連邦内の所属関係には `kind: "member"`、他国による併合などの別系統との関係には `kind: "context"` を指定する。後者は系譜の下の「同時代の関連国・体制」に表示する。
+
 データ仕様、実装範囲、公開出力と復元手順は [docs/MUSEUM_EXPANSION.md](docs/MUSEUM_EXPANSION.md) を参照してください。
 
 ## 収集実績と展示

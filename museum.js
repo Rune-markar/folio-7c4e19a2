@@ -1,6 +1,9 @@
 // Museum records link to the existing catalogue and atlas without changing their IDs.
 const museum = {
   data: null,
+  tree: null,
+  treeId: "",
+  treeAnchor: null,
   countryId: "",
   regimeId: "",
   tab: "history",
@@ -81,25 +84,6 @@ function museumEvent([id, event]) {
   </article>`;
 }
 
-function museumLineage() {
-  const { regimes, relations } = museum.data;
-  const nodes = regimes.filter((regime) => regime.countryId === museum.countryId);
-  return `<section aria-labelledby="lineageTitle"><h3 id="lineageTitle">国家系譜図</h3>
-    <ol class="museum-lineage">${nodes.map((regime) => {
-      const edges = relations.filter((edge) => edge.fromId === regime.id);
-      const incoming = relations.filter(edge => edge.toId === regime.id &&
-        museumRegime(edge.fromId).countryId !== museum.countryId);
-      const active = regime.id === museum.regimeId;
-      return `<li class="museum-lineage-node${active ? " is-current" : ""}">
-        ${incoming.length ? `<ul class="museum-branches">${incoming.map(edge =>
-          `<li>${museumRegimeButton(museumRegime(edge.fromId))} <span>→ ${escapeHtml(edge.type)}</span></li>`).join("")}</ul>` : ""}
-        ${museumRegimeButton(regime, { current: active })}
-        <span class="museum-muted">${escapeHtml(regime.period)}</span>
-        ${edges.length ? `<ul class="museum-branches">${edges.map((edge) => `<li><span>${escapeHtml(edge.type)} →</span> ${museumRegimeButton(museumRegime(edge.toId))}</li>`).join("")}</ul>` : ""}
-      </li>`;
-    }).join("")}</ol></section>`;
-}
-
 function museumRegimeDetails(regime, events) {
   const related = museum.data.relations.filter((edge) => edge.toId === regime.id || edge.fromId === regime.id);
   const atlasNotes = museumAtlasEntries(regime.atlasKeys).flatMap(atlasCollectionItems);
@@ -110,14 +94,14 @@ function museumRegimeDetails(regime, events) {
     <h3 id="museumRegimeHeading" tabindex="-1">${museumCountryLabel(regime.name, regime)}</h3>
     ${regime.flagCaption || regime.flagNote ? `<p class="museum-muted">${escapeHtml(regime.flagCaption || regime.flagNote)}</p>` : ""}
     <p>${escapeHtml(regime.description)}</p>
-    <div class="museum-actions"><button class="museum-link" data-history-jump="lineageTitle">国家系譜図へ</button>
+    <div class="museum-actions"><button class="museum-link" data-museum-tab="tree">国家系譜図を見る</button>
     <button class="museum-link" data-history-jump="historyTimeline">歴史年表へ</button></div>
     ${regimeEvents.length ? `<p>主な転換点 · ${escapeHtml(regimeEvents[0][1].date)} ${escapeHtml(regimeEvents[0][1].title)}</p>` : ""}
     <h4>関連する収蔵紙幣</h4>${museumNoteButtons(noteIds)}
     ${regime.atlasKeys.length ? `<div class="museum-actions">${museumAtlasButtons(regime.atlasKeys)}</div>` : "<p class='museum-muted'>対応する歴史地図は未登録です。</p>"}
     ${regimeEvents.length ? `<h4>関連する出来事</h4><ul>${regimeEvents.map(([id, event]) => `<li><a href="#event-${id}">${escapeHtml(event.title)}</a></li>`).join("")}</ul>` : ""}
     ${related.length ? `<h4>前後・関連の体制</h4><ul>${related.map((edge) => {
-      const direction = edge.type === "連邦と構成共和国" ? "同時期" :
+      const direction = edge.kind === "member" ? "同時期" :
         edge.fromId === regime.id ? "後続・接続" : "先行・接続";
       const other = museumRegime(edge.fromId === regime.id ? edge.toId : edge.fromId);
       return `<li>${escapeHtml(direction)} · ${escapeHtml(edge.type)} · ${museumRegimeButton(other)}${museumSources(edge.sourceIds)}</li>`;
@@ -197,19 +181,23 @@ function renderMuseumHistory() {
   $("#historyReturn").textContent = returnNote ? `← ${returnNote.title}に戻る`
     : museum.returnView === "dashboard" && entry ? `← ${entry.era}年・${atlasPickerCountryName(entry)}の地図に戻る`
     : `← ${viewMeta[museum.returnView][1]}へ`;
-  const tabs = [["history", "国家の一生"], ["currency", "通貨系譜・改革年表"], ["world", "同時代の世界"]];
+  const tabs = [["history", "国家の一生"], ["tree", "国家系譜図"], ["currency", "通貨系譜・改革年表"], ["world", "同時代の世界"]];
   const currentTab = museum.tab;
   const heading = currentTab === "currency" ? "通貨系譜・改革年表" : country[0];
   const shownEvents = currentTab === "currency" ? events.filter(([, event]) => event.beforeIds.length || event.afterIds.length || event.category === "占領地通貨") : events;
   $("#museumTabs").innerHTML = tabs.map(([id, label]) => `<button class="button button-light" type="button" data-museum-tab="${id}" aria-pressed="${id === currentTab}">${label}</button>`).join("");
-  $("#museumCountryField").hidden = currentTab === "world";
+  $("#museumCountryField").hidden = currentTab === "world" || currentTab === "tree";
   $("#museumCountry").value = museum.countryId;
+  if (currentTab === "tree") {
+    $("#museumHistoryContent").innerHTML = renderStateTree();
+    return;
+  }
   if (currentTab === "world") {
     $("#museumHistoryContent").innerHTML = museumContemporaryContent();
     return;
   }
   $("#museumHistoryContent").innerHTML = `<header><h3>${escapeHtml(heading)}</h3><p>${escapeHtml(country[1])}</p></header>
-    ${currentTab === "history" ? `<div class="museum-history-grid">${museumRegimeDetails(regime, events)}${museumLineage()}</div><h3 id="historyTimeline" tabindex="-1">歴史年表</h3>` : ""}
+    ${currentTab === "history" ? `${museumRegimeDetails(regime, events)}<h3 id="historyTimeline" tabindex="-1">歴史年表</h3>` : ""}
     <div class="museum-event-list">${shownEvents.map(museumEvent).join("") || '<p>確認済みの通貨イベントは未登録です。</p>'}</div>`;
 }
 
@@ -273,6 +261,7 @@ async function initMuseum() {
     const response = await fetch("data/museum.json", { cache: "no-store" });
     if (!response.ok) throw new Error("museum data unavailable");
     museum.data = await response.json();
+    museum.tree = buildStateTree(museum.data, historicalAtlas, atlasPredecessors);
     $("#museumCountry").innerHTML = Object.entries(museum.data.countries)
       .map(([id, [name]]) => `<option value="${id}">${escapeHtml(name)}</option>`).join("");
     const regime = museum.data.regimes[0];
@@ -290,6 +279,7 @@ async function initMuseum() {
 }
 
 function attachMuseumEvents() {
+  attachStateTreeEvents();
   $("#historyReturn").addEventListener("click", () => {
     if (history.state?.historyOrigin) { history.go(-history.state.historySteps); return; }
     const note = appState.database.items.find(item => item.id === museum.returnNoteId);
@@ -350,10 +340,13 @@ function attachMuseumEvents() {
     } else if (quickYear) {
       showMuseumPeriod(Number(quickYear), "");
     } else if (tab) {
+      const wasTree = museum.tab === "tree";
+      if (tab === "tree" && !wasTree) selectTreeNode(museum.tree.nodes.get(museum.regimeId));
       museum.tab = tab;
       renderMuseumHistory();
-      writeArchiveRoute(true);
-      $(`[data-museum-tab="${tab}"]`).focus();
+      writeArchiveRoute(!wasTree && tab !== "tree");
+      if (tab === "tree") focusTreeSelection();
+      else $(`[data-museum-tab="${tab}"]`).focus();
     } else if (eventId) {
       target.closest("dialog")?.close();
       const record = museum.data.events[eventId];

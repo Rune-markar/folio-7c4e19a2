@@ -689,6 +689,11 @@ function renderAtlasRelations(container, entry, collection = false) {
       : "";
     return `<div class="lineage-group" role="group" aria-label="${title}"><h5>${title}</h5><div>${choices.slice(0, 2).join("")}${extra}</div></div>`;
   }).join("");
+  const link = treeLink(entry);
+  if (link) {
+    container.hidden = false;
+    container.insertAdjacentHTML("beforeend", link);
+  }
   if (groups.length && collection) {
     container.insertAdjacentHTML("beforeend", `<button type="button" class="museum-link" data-related-map="${historicalAtlas.indexOf(entry)}">${escapeHtml(atlasPickerCountryName(entry))}の地図を見る →</button>`);
   }
@@ -1566,6 +1571,13 @@ function attachEvents() {
     const viewTarget = event.target.closest("[data-view-target]");
     if (viewTarget) {
       if (viewTarget.matches(".nav-item") && viewTarget.dataset.viewTarget === "exhibits") gallery.exhibitId = "";
+      if (viewTarget.dataset.viewTarget === "history" && appState.view === "dashboard") {
+        const node = museum.tree?.byEntry.get(selectedAtlasEntry());
+        if (node) {
+          selectTreeNode(node);
+          if (node.countryId) museum.tab = "history";
+        }
+      }
       switchView(viewTarget.dataset.viewTarget);
     }
     const eraTarget = event.target.closest("[data-atlas-era]");
