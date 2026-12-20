@@ -193,8 +193,10 @@ function renderMuseumHistory() {
   $("#museumCountry").value = museum.countryId;
   if (currentTab === "tree") {
     $("#museumHistoryContent").innerHTML = renderStateTree();
+    watchStateTree($("#museumHistoryContent .state-tree"));
     return;
   }
+  watchStateTree(null);
   if (currentTab === "world") {
     $("#museumHistoryContent").innerHTML = museumContemporaryContent();
     return;
