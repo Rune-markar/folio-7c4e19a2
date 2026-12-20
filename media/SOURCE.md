@@ -4,6 +4,20 @@
 
 初回確認日: 2026-08-14
 
+<a id="issuer-dec20"></a>
+
+## 2026-12-20 発行元の参考画像を追加
+
+保有193券種のうち、表裏の画像を掲載した券種は160から165に増えた。未掲載は28券種。今回の5券種はウェブ表示専用で、図録や印刷には使用しない。トルコの2券種では発行元が電子掲載に求める無効表示を残した。
+
+| 登録ID | 画像ファイル | 出典 | 利用条件・照合結果 |
+| --- | --- | --- | --- |
+| `nl-5-1966` | `nl-5-1966-front.jpg`、`nl-5-1966-back.jpg` | [発行元](https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/dnb-04190)・[表](https://www.denieuweschatkamer.nl/api/numismatics/collection/image/dnb-04190?reverse=false&thumbnail=false)・[裏](https://www.denieuweschatkamer.nl/api/numismatics/collection/image/dnb-04190?reverse=true&thumbnail=false) | National Numismatic Collection, De Nederlandsche Bank（DNB-04190）。各面を別画像で縮小表示。 フォンデルI。5ギルダー、1966年4月26日銘。表裏を独立した片面図版として掲載し、幅240・高さ132ピクセル以内、72 dpiに制限。[DNBの案内](https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/copyright-notice-using-the-nnc-database-or-database-images)・[掲載条件1、2a・2b](https://zoek.officielebekendmakingen.nl/stcrt-1995-164-p9-SC3507.html) |
+| `nl-5-1973` | `nl-5-1973-front.jpg`、`nl-5-1973-back.jpg` | [発行元](https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/dnb-04224)・[表](https://www.denieuweschatkamer.nl/api/numismatics/collection/image/dnb-04224?reverse=false&thumbnail=false)・[裏](https://www.denieuweschatkamer.nl/api/numismatics/collection/image/dnb-04224?reverse=true&thumbnail=false) | National Numismatic Collection, De Nederlandsche Bank（DNB-04224）。各面を別画像で縮小表示。 フォンデルII。5ギルダー、1973年3月28日銘。表裏を独立した片面図版として掲載し、幅240・高さ132ピクセル以内、72 dpiに制限。[DNBの案内](https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/copyright-notice-using-the-nnc-database-or-database-images)・[掲載条件1、2a・2b](https://zoek.officielebekendmakingen.nl/stcrt-1995-164-p9-SC3507.html) |
+| `br-100-1989` | `br-100-1989-front.jpg`、`br-100-1989-back.jpg` | [発行元](https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=CeciliaMeirelesNCz100_00)・[表](https://www.bcb.gov.br/content/cedulasemoedas/cedulas_e_moedas/cedulasbc/c36f.jpg)・[裏](https://www.bcb.gov.br/content/cedulasemoedas/cedulas_e_moedas/cedulasbc/c36V.jpg) | 出典 Banco Central do Brasil。発行元の図版を画面表示用に縮小。 NCz$100。セシリア・メイレレスと手稿、子どもの読書と民俗画。1989年5月19日から1992年9月30日まで流通した旧通貨。レアル券、同じ人物を描いたクルゼイロ券と区別。図案を変更せず出典を表示。[サイトの転載条件](https://www.bcb.gov.br/acessoinformacao/politicaprivacidade) |
+| `sheet-tr-100-1983` | `sheet-tr-100-1983-front.jpg`、`sheet-tr-100-1983-back.jpg` | [発行元](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/6.%2BEmisyon%2BGrubu/Emisyon13)・[表](https://www.tcmb.gov.tr/wps/wcm/connect/b25183f7-ba77-4ce7-8e66-3310999ad000/1/231_1.jpg?MOD=AJPERES)・[裏](https://www.tcmb.gov.tr/wps/wcm/connect/b25183f7-ba77-4ce7-8e66-3310999ad000/2/231_2.jpg?MOD=AJPERES) | 出典 Türkiye Cumhuriyet Merkez Bankası。中央銀行の「ÖRNEKTİR GEÇMEZ」（見本・無効）表示を保持。非営利の図案比較用。 1983年6月20日発行の第6次第3系列。旧登録画像の星月とアララト山に一致。台帳の第7次と回収日の記載は[別図案](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/7%2BEmisyon%2BGrubu/emisyon3)に対応するため、所蔵券の系列は未確定。 [転載条件](https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB%2BEN/Bottom%2BMenu/Other/Disclaimer)・[電子複製条件](https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB%2BEN/Main%2BMenu/Banknotes/General%2BInformation%2Bon%2BBanknotes/Banknote%2BReproduction)に合わせて両面とも発行元の斜め表記を残し、幅352・高さ160ピクセル以内、72 dpiで掲載。 |
+| `sheet-tr-500` | `sheet-tr-500-front.jpg`、`sheet-tr-500-back.jpg` | [発行元](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/6.%2BEmisyon%2BGrubu/Emisyon14)・[表](https://www.tcmb.gov.tr/wps/wcm/connect/4981db47-7d53-42ac-b4c7-06d93ce179c7/1/235-1.jpg?MOD=AJPERES)・[裏](https://www.tcmb.gov.tr/wps/wcm/connect/4981db47-7d53-42ac-b4c7-06d93ce179c7/2/235-2.jpg?MOD=AJPERES) | 出典 Türkiye Cumhuriyet Merkez Bankası。中央銀行の「ÖRNEKTİR GEÇMEZ」（見本・無効）表示を保持。非営利の図案比較用。 1971年9月1日発行の第6次第1系列。アタテュルクとチューリップ、イスタンブール大学正門を照合。 [転載条件](https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB%2BEN/Bottom%2BMenu/Other/Disclaimer)・[電子複製条件](https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB%2BEN/Main%2BMenu/Banknotes/General%2BInformation%2Bon%2BBanknotes/Banknote%2BReproduction)に合わせて両面とも発行元の斜め表記を残し、幅352・高さ160ピクセル以内、72 dpiで掲載。 |
+
 <a id="design-dec20"></a>
 
 ## 2026-12-20 図案が共通する参考画像の追加
@@ -58,7 +72,7 @@
 | --- | --- | --- | --- |
 | `br-5-1964` | `br-5-1964-front.jpg`, `br-5-1964-back.jpg` | [Numista 202089](https://en.numista.com/202089) | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
 | `br-10-1974` | `br-10-1974-front.jpg`, `br-10-1974-back.jpg` | [Numista 205668](https://en.numista.com/205668) | 2026-12-20に[公開用の表裏画像を掲載](#public-dec20)。 |
-| `br-100-1989` | `br-100-1989-front.jpg`, `br-100-1989-back.jpg` | [ブラジル中央銀行](https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=Cec%C3%ADliaMeirelesCr100_00), [Numista 203188](https://en.numista.com/203188) | 中央銀行で額面・発行年・人物を確認し、Numistaの同型画像を使用。取得時のページでは選択画像の個別ライセンス表示を確認できなかったため、外部再配布・営利利用前に権利条件の再確認が必要。ブラジルの紙幣複製条件にも従う。 |
+| `br-100-1989` | `br-100-1989-front.jpg`, `br-100-1989-back.jpg` | 旧画像 [Numista 203188](https://en.numista.com/203188) | 2026-12-20に[発行元の参考画像を掲載](#issuer-dec20)。 |
 | `ke-50-2010` | `ke-50-2010-front.jpg`, `ke-50-2010-back.jpg` | [Numista 201705](https://en.numista.com/201705) | ページ上に CC BY-NC / CC BY-NC-SA 表示。P#47e、券面日付2010-07-16、肖像・裏面意匠を照合。非営利公開と表示条件を維持する。 |
 | `ar-5000-1977` | `ar-5000-1977-front.jpg`, `ar-5000-1977-back.jpg` | [Numista 203700](https://en.numista.com/203700) | ページ上の画像表示は CC BY-NC-SA 4.0。P#305、1977–1983年、LEY表記なし型、表裏意匠を照合。非営利・継承条件を維持する。 |
 | `ar-5-1974` | `ar-5-1974-front.jpg`, `ar-5-1974-back.jpg` | [Numista 207836](https://en.numista.com/207836) | ページ上の画像表示は CC BY-NC 4.0。P#294、DECRETO-LEY表記型、表裏意匠を照合し、誤っていた旧画像を交換。非営利公開に限定する。 |
@@ -171,8 +185,8 @@
 | `de-1-1940` | `de-1-1940-front.jpg`, `de-1-1940-back.jpg` | 来歴未確定・公開停止 |
 | `at-1000-1922` | `at-1000-1922-front.jpg`, `at-1000-1922-back.jpg` | 2026-12-16 差し替え。[表](https://commons.wikimedia.org/wiki/File:1000_kronen_1922_obverse.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/1/19/1000_kronen_1922_obverse.jpg) [裏](https://commons.wikimedia.org/wiki/File:1000_kronen_1922_reverse.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/2/27/1000_kronen_1922_reverse.jpg) | Wien Museum 398180。1922年1月2日銘、青い1,000クローネ。1902年原券の加刷型と区別。 Wien Museum（Österreichisch-Ungarische Bank）。CC0 1.0。https://creativecommons.org/publicdomain/zero/1.0/ |
 | `at-50-1986` | `at-50-1986-front.jpg`, `at-50-1986-back.jpg` | 来歴未確定・公開停止 |
-| `sheet-tr-100-1983` | `sheet-tr-100-1983-front.jpg`, `sheet-tr-100-1983-back.jpg` | 来歴未確定・公開停止 |
-| `sheet-tr-500` | `sheet-tr-500-front.jpg`, `sheet-tr-500-back.jpg` | 来歴未確定・公開停止 |
+| `sheet-tr-100-1983` | `sheet-tr-100-1983-front.jpg`, `sheet-tr-100-1983-back.jpg` | 2026-12-20に[発行元の参考画像を掲載](#issuer-dec20)。 |
+| `sheet-tr-500` | `sheet-tr-500-front.jpg`, `sheet-tr-500-back.jpg` | 2026-12-20に[発行元の参考画像を掲載](#issuer-dec20)。 |
 | `sheet-hu-1946` | `sheet-hu-1946-front.jpg`, `sheet-hu-1946-back.jpg` | 2026-12-16 差し替え。[表](https://commons.wikimedia.org/wiki/File:HUP_100Mmil_1946_obverse.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/7/76/HUP_100Mmil_1946_obverse.jpg) [裏](https://commons.wikimedia.org/wiki/File:HUP_100Mmil_1946_reverse.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/2/27/HUP_100Mmil_1946_reverse.jpg) | P#130。緑色のSZÁZMILLIÓ MILPENGŐと国会議事堂。100万倍の単位で1億ミルペンゲー＝100兆ペンゲー。青いB-PENGŐとは別。 Magyar Nemzeti Bank、Timur lenk。パブリックドメイン（PD-user-hu）。 |
 | `sheet-fi-10-1986` | `sheet-fi-10-1986-front.jpg`, `sheet-fi-10-1986-back.jpg` | 2026-12-16 差し替え。[表](https://commons.wikimedia.org/wiki/File:FIN-10m-anv.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/d/db/FIN-10m-anv.jpg) [裏](https://commons.wikimedia.org/wiki/File:FIN-10m-rev.jpg) [原画像](https://upload.wikimedia.org/wikipedia/commons/5/58/FIN-10m-rev.jpg) | 表の1986、ヌルミと青色の10、裏面の走路と幾何学文様。1980年型を除外。 Suomen Pankki（撮影 European Central Bank）。パブリックドメイン（PD-FinlandGov）。 |
 | `sheet-fr-10-1966` | `sheet-fr-10-1966-front.jpg`, `sheet-fr-10-1966-back.jpg` | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
@@ -249,7 +263,7 @@
 | `au-2-1983` | オーストラリア 2ドル | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
 | `gb-sct-1-1982` | スコットランド クライズデール銀行 1ポンド | PLC表記のP#211に一致し、利用条件が確認できる表裏が未確保。[券種資料](https://www.banknoteworld.org/scotland-1-pound-banknote-1987-p-211.html) |
 | `gb-boe-1-1981` | イングランド銀行 1ポンド | 2026-12-20に[公開用の表裏画像を掲載](#public-dec20)。 |
-| `nl-5-1966`、`nl-5-1973` | オランダ 5ギルダー フォンデルI・II | P#90とP#95を別々に照合した。発行元の掲載条件と個々の写真の利用権を満たす表裏が未確保。[オランダ銀行の画像利用条件](https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/copyright-notice-using-the-nnc-database-or-database-images) |
+| `nl-5-1966`、`nl-5-1973` | オランダ 5ギルダー フォンデルI・II | 2026-12-20に[発行元の参考画像を掲載](#issuer-dec20)。 |
 | `fr-100-1990` | フランス 100フラン ドラクロワ | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
 | `dk-10-1952` | デンマーク 10クローネ アンデルセン | 2026-12-20に[同じ図案の参考画像を掲載](#design-dec20)。 |
 | `se-5-1966`、`se-10-1966` | スウェーデン 1966年銘5・10クローナ | 1966年銘と版を照合でき、公開に使える表裏が未確保。[スウェーデン国立銀行の画像利用条件](https://www.riksbank.se/en-gb/payments--cash/notes--coins/copying-and-advertising/) |

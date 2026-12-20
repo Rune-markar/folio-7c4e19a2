@@ -2876,29 +2876,41 @@
     "sheet-tr-100-1983": {
       "front": {
         "file": "media/sheet-tr-100-1983-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/6.%2BEmisyon%2BGrubu/Emisyon13",
+        "credit": "出典 Türkiye Cumhuriyet Merkez Bankası。中央銀行の「ÖRNEKTİR GEÇMEZ」（見本・無効）表示を保持。非営利の図案比較用。",
+        "sha256": "b3abcf9682d218ae50a21c48357e241d8afe74fc225fa64b0f2c72e3c8d7e6c6",
+        "caption": "参考画像・第6次・1983年の山岳図案（公式見本）"
       },
       "back": {
         "file": "media/sheet-tr-100-1983-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/6.%2BEmisyon%2BGrubu/Emisyon13",
+        "credit": "出典 Türkiye Cumhuriyet Merkez Bankası。中央銀行の「ÖRNEKTİR GEÇMEZ」（見本・無効）表示を保持。非営利の図案比較用。",
+        "sha256": "be2354e119aba5106df344ace2af4aeee8948fa118f59d895c8b785b44f16f41",
+        "caption": "参考画像・第6次・1983年の山岳図案（公式見本）"
       }
     },
     "sheet-tr-500": {
       "front": {
         "file": "media/sheet-tr-500-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/6.%2BEmisyon%2BGrubu/Emisyon14",
+        "credit": "出典 Türkiye Cumhuriyet Merkez Bankası。中央銀行の「ÖRNEKTİR GEÇMEZ」（見本・無効）表示を保持。非営利の図案比較用。",
+        "sha256": "6dc894b871b66ef44baaf507609bf1effeb2e6276c8191383bbf576525061bd2",
+        "caption": "参考画像・第6次・1971年発行（公式見本）"
       },
       "back": {
         "file": "media/sheet-tr-500-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": ""
+        "source": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banknotlar/Cumhuriyet%2BDonemi%2BBanknotlari/Emisyon%2BGruplari/6.%2BEmisyon%2BGrubu/Emisyon14",
+        "credit": "出典 Türkiye Cumhuriyet Merkez Bankası。中央銀行の「ÖRNEKTİR GEÇMEZ」（見本・無効）表示を保持。非営利の図案比較用。",
+        "sha256": "31bec5bf967eea04976cacfcf0865e2ace9836eb426880cf94d6c67e306fbc63",
+        "caption": "参考画像・第6次・1971年発行（公式見本）"
       }
     },
     "sheet-hu-1946": {
@@ -3284,15 +3296,21 @@
     "br-100-1989": {
       "front": {
         "file": "media/br-100-1989-front.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=Cec%C3%ADliaMeirelesCr100_00"
+        "source": "https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=CeciliaMeirelesNCz100_00",
+        "credit": "出典 Banco Central do Brasil。発行元の図版を画面表示用に縮小。",
+        "sha256": "1cb1606c93e5d396f02fb3c5227de5f8fa6be3a492b352d656e1cc1348b25e68",
+        "caption": "参考画像・1989年発行の100クルザード・ノヴォ"
       },
       "back": {
         "file": "media/br-100-1989-back.jpg",
-        "display": false,
+        "display": true,
         "print": false,
-        "source": "https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=Cec%C3%ADliaMeirelesCr100_00"
+        "source": "https://www.bcb.gov.br/cedulasemoedas/cedulasemitidas?modalAberto=CeciliaMeirelesNCz100_00",
+        "credit": "出典 Banco Central do Brasil。発行元の図版を画面表示用に縮小。",
+        "sha256": "e658af8de77137be9f3565814f34c4dd0dedb0717c588273a04b692ec2ef2d1c",
+        "caption": "参考画像・1989年発行の100クルザード・ノヴォ"
       }
     },
     "ke-50-2010": {
@@ -5407,6 +5425,46 @@
         "credit": "出典 Danmarks Nationalbank。1952年シリーズの10クローネ。公式図版から各面を分け、高さ200ピクセル以下に縮小。",
         "sha256": "0c15056ff28b871ae837a6a433fd75a22864ee745ac689c83533b63da9098a23",
         "caption": "参考画像・1952年シリーズの公式図版"
+      }
+    },
+    "nl-5-1966": {
+      "front": {
+        "file": "media/nl-5-1966-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/dnb-04190",
+        "credit": "National Numismatic Collection, De Nederlandsche Bank（DNB-04190）。各面を別画像で縮小表示。",
+        "sha256": "146c969f82d7a89087b11e7ef181a45954255a81899e3f5d5078763343e3a616",
+        "caption": "参考画像・1966年4月26日銘"
+      },
+      "back": {
+        "file": "media/nl-5-1966-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/dnb-04190",
+        "credit": "National Numismatic Collection, De Nederlandsche Bank（DNB-04190）。各面を別画像で縮小表示。",
+        "sha256": "ca911566d4196f5e65955d9a73f7d33be34694b550c3d1e3d78a12f8524abea9",
+        "caption": "参考画像・1966年4月26日銘"
+      }
+    },
+    "nl-5-1973": {
+      "front": {
+        "file": "media/nl-5-1973-front.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/dnb-04224",
+        "credit": "National Numismatic Collection, De Nederlandsche Bank（DNB-04224）。各面を別画像で縮小表示。",
+        "sha256": "888f5a24f601ee510f6179a1f776fef9d88af61da7d865bfb5d174cb678d23f8",
+        "caption": "参考画像・1973年3月28日銘"
+      },
+      "back": {
+        "file": "media/nl-5-1973-back.jpg",
+        "display": true,
+        "print": false,
+        "source": "https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/dnb-04224",
+        "credit": "National Numismatic Collection, De Nederlandsche Bank（DNB-04224）。各面を別画像で縮小表示。",
+        "sha256": "ab4b09ecfbdde8f871e6f41f4f6a3cec4fc157389a5d4559a41fb90e261c088c",
+        "caption": "参考画像・1973年3月28日銘"
       }
     }
   },

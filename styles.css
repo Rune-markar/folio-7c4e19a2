@@ -727,6 +727,9 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--paper-deep); }
 /* Limit display sizes under the issuers’ reproduction rules. */
 img[src^="media/md-1-2010-"] { max-width: 240px; height: auto; }
 img[src^="media/au-2-1983-"] { max-width: 264px; height: auto; }
+img[src^="media/nl-5-1966-"], img[src^="media/nl-5-1973-"] { max-width: 240px; max-height: 132px; height: auto; object-fit: contain; }
+img[src^="media/br-100-1989-"] { max-width: 288px; max-height: 132px; height: auto; object-fit: contain; }
+img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-width: 352px; max-height: 160px; height: auto; object-fit: contain; }
 .museum-facts { margin-block: .75rem; display: grid; gap: 5px; }
 .museum-facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px; padding-block: 4px; border-bottom: 1px solid var(--line); }
 .museum-facts dt { font-weight: 700; }
