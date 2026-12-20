@@ -5,21 +5,17 @@ import vm from "node:vm";
 
 const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 
-test("参考図版の接続先を限定し、額面未確認の券と取り込み前には外部ページを読まない", () => {
-  const context = vm.createContext({ URL, escapeHtml: value => value });
-  vm.runInContext(read("reference-viewer.js"), context);
-  const { imageReferences } = JSON.parse(read("data/museum.json"));
-  for (const [id, ref] of Object.entries(imageReferences)) {
-    const html = context.referenceViewer(ref);
-    if (ref.kind === "catalogue") {
-      assert.equal(html, "", id);
-      assert.equal(ref.viewer, undefined, id);
-    } else {
-      assert.match(html, /id="referenceViewer"/, id);
-      assert.doesNotMatch(html, /<iframe|<img/, id);
+test("券面はサイト内の画像と端末の画像だけで表示し、外部リンクを生成しない", () => {
+  const museum = JSON.parse(read("data/museum.json"));
+  assert.equal(museum.imageReferences, undefined);
+  for (const [id, record] of Object.entries(museum.imageRecords)) {
+    for (const side of Object.values(record)) {
+      if (side.display) assert.match(side.file, /^media\/[\w-]+\.jpg$/, id);
     }
   }
-  assert.equal(context.referenceViewer({ viewer: "https://example.org/" }), "");
+  const app = ["index.html", "app.js", "museum.js", "museum-gallery.js", "device-images.js"].map(read).join("\n");
+  assert.doesNotMatch(app, /<iframe|<a [^>]*href="https?:|target="_blank"|window\.open\(/i);
+  assert.match(read("index.html"), /frame-src 'none'/);
 });
 
 test("端末の画像は鑑賞にだけ使い、印刷と公開JSONから除外する", async () => {
@@ -44,7 +40,7 @@ test("一括取り込みは台帳にないID、破損データ、重複IDを拒�
   const ctx = vm.createContext({
     appState: {database: {items: [{id:"published"}, {id:"missing"}]}},
     museumItem: id => id === "published" ? {id} : undefined,
-    museumOwns: () => true, museum: {data: {imageReferences: {}}}
+    museumOwns: () => true, museum: {data: {imageGaps: {}}}
   });
   const parse = vm.runInContext(read("device-images.js") + "\ndeviceImages.parsePack", ctx);
   const pack = items => new Blob([JSON.stringify({format:"banknote-images-v1", items})]);

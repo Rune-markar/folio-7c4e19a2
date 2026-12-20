@@ -5,19 +5,19 @@ layout: none
 <html lang="ja">
   <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#142720">
     <meta name="robots" content="noindex,nofollow,noarchive">
     <meta name="description" content="世界紙幣アーカイブの閲覧専用公開スナップショット">
     <title>World Banknote Archive</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=images-20261220">
-    <script src="museum.js?v=images-20261220" defer></script>
-    <script src="museum-gallery.js?v=images-20261220" defer></script>
-    <script src="archive-navigation.js?v=images-20261220" defer></script>
-    <script src="reference-viewer.js?v=images-20261220" defer></script>
-    <script src="device-images.js?v=images-20261220" defer></script>
-    <script src="app.js?v=images-20261220" defer></script>
+    <link rel="stylesheet" href="styles.css?v=direct-20261220">
+    <script src="museum.js?v=direct-20261220" defer></script>
+    <script src="museum-gallery.js?v=direct-20261220" defer></script>
+    <script src="archive-navigation.js?v=direct-20261220" defer></script>
+    <script src="device-images.js?v=direct-20261220" defer></script>
+    <script src="app.js?v=direct-20261220" defer></script>
   </head>
   <body class="static-snapshot">
     <div class="app-shell">
@@ -220,9 +220,9 @@ layout: none
                 <small>専用のJSONファイル（40 MBまで）。既存の画像は保持します。写真を1枚ずつ追加する場合は各券種の詳細を開いてください。</small>
                 <p id="deviceStatus" role="status"></p>
                 <div id="deviceList"></div>
-                <details id="referenceIndex">
-                  <summary>サイト内で参考図版を見る <span id="referenceCount"></span></summary>
-                  <div id="referenceList"></div>
+                <details id="missingImages">
+                  <summary>画像が未登録の資料 <span id="missingCount"></span></summary>
+                  <div id="missingList"></div>
                 </details>
               </details>
               <details class="ledger-tools">

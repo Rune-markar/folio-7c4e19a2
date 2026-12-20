@@ -296,14 +296,13 @@ for (const [id, sides] of Object.entries(museum.imageRecords)) {
     check(!record.print || museum.cataloguePrintImages.includes(id), `${id}: 印刷用の確認が必要です`);
   }
 }
-for (const [id, ref] of Object.entries(museum.imageReferences)) {
-  check(itemIds.has(id), `${id}: 外部図版の参照元がありません`);
+for (const [id, gap] of Object.entries(museum.imageGaps)) {
+  check(itemIds.has(id), `${id}: 画像未登録の資料が見つかりません`);
   check(!Object.values(museum.imageRecords[id] || {}).some(side => side.display),
-    `${id}: 画像掲載後は未掲載時の参照を外してください`);
-  check(ref.label?.trim() && ref.note?.trim() && (!ref.kind || ref.kind === "catalogue"),
-    `${id}: 外部資料の名称・説明・種別を確認してください`);
-  check(URL.canParse(ref.url) && new URL(ref.url).protocol === "https:",
-    `${id}: 外部資料にはHTTPSのURLを指定してください`);
+    `${id}: 画像掲載後は未登録一覧から外してください`);
+  check(gap.note?.trim() && (!gap.kind || gap.kind === "catalogue") &&
+    Object.keys(gap).every(key => ["note","kind"].includes(key)) && !/https?:\/\//.test(gap.note),
+    `${id}: 画像未登録の資料には照合メモのみ記録してください`);
 }
 check(isDeepStrictEqual(configuredImages,releasedImages.sort()), "Pagesに配信する画像と表示・印刷判定が異なります");
 for (const item of data.items) {

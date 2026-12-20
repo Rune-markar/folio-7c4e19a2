@@ -134,7 +134,6 @@ function restoreArchiveRoute() {
   for (const detail of $$("details", active)) detail.open = Boolean(saved.details?.includes(detail.id || detail.className));
   if (view === "collection" && p.get("import") === "1") {
     $("#devicePanel").open = true;
-    $("#referenceIndex").open = true;
   }
   const item = museumItem(p.get("note"));
   if (item) {
