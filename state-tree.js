@@ -31,8 +31,7 @@ function buildStateTree(data, atlas, predecessors) {
     if (!entries.length || entries.some(entry => byEntry.has(entry))) continue;
     const parents = keys.map(key => byKey.get(key)).filter(Boolean);
     if (!parents.length) continue;
-    const node = { id: "atlas-" + country, name: country, entries, parents: [], children: [], context: [],
-      period: "収蔵期 " + entries.map(entry => entry.label).join("・") };
+    const node = { id: "atlas-" + country, name: country, entries, parents: [], children: [], context: [] };
     nodes.set(node.id, node);
     for (const entry of entries) byEntry.set(entry, node);
     for (const parent of parents) connect(parent, node, { type: "独立" });
@@ -75,10 +74,21 @@ function stateTreeHasBanknote(node) {
     appState.database.items.some(item => node.noteIds?.includes(item.id) && isBanknote(item));
 }
 
+function stateTreePeriod(node) {
+  if (!node.countryId) return { label: "収蔵期", years: node.entries.map(entry => entry.label) };
+  const [, period, note] = /^([^（]+)（(.+)）$/.exec(node.period) || [null, node.period];
+  // A map snapshot or a currency reform dates the example, not the state's lifetime.
+  if (note?.startsWith("地図は")) return { label: "地図年", years: [note.slice(3)], note: period };
+  if (period.endsWith("年の通貨改革")) return { label: "通貨改革", years: [period.split("の")[0]] };
+  return { years: [period], note };
+}
+
 function stateTreeCard(node, selected) {
   const active = node === selected;
   const collected = stateTreeHasBanknote(node);
-  const flag = node.countryId ? museumCountryLabel(node.name, node)
+  const { label, years, note } = stateTreePeriod(node);
+  const name = node.name.replace(`（${years[0]}）`, "");
+  const flag = node.countryId ? museumCountryLabel(name, node)
     : `<span class="museum-country-label"><span class="country-flag">${atlasFlagMarkup(node.entries.at(-1))}</span>${escapeHtml(node.name)}</span>`;
   const actions = active ? [
     node.countryId ? museumRegimeButton(node, { text: "国家説明を読む" }) : "",
@@ -86,8 +96,16 @@ function stateTreeCard(node, selected) {
   ].join("") : "";
   return `<div class="tree-card${active ? " is-current" : ""}${collected ? "" : " is-uncollected"}">
     <button type="button" class="tree-country" data-tree-node="${escapeHtml(node.id)}" aria-pressed="${active}">
-      <strong>${flag}</strong><small>${escapeHtml(node.period)}<span class="sr-only"> · ${collected ? "紙幣収蔵あり" : "紙幣未収蔵"}</span></small>
-      ${active ? '<span class="tree-current">選択中</span>' : ""}
+      <span class="tree-years">
+        ${label ? `<small>${escapeHtml(label)}</small>` : ""}
+        ${years.map(year => `<span>${escapeHtml(year)}</span>`).join("")}
+      </span>
+      <span class="tree-identity">
+        <strong>${flag}</strong>
+        ${note && !name.includes(note) ? `<small>${escapeHtml(note)}</small>` : ""}
+        ${active ? '<span class="tree-current">選択中</span>' : ""}
+        <span class="sr-only">${collected ? "紙幣収蔵あり" : "紙幣未収蔵"}</span>
+      </span>
     </button>
     ${active ? `<div class="tree-actions">${actions}</div>` : ""}
   </div>`;
