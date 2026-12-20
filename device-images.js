@@ -28,9 +28,15 @@ const deviceImages = (() => {
     });
   }
 
+  function savedBlob(entry) {
+    // WebKit can reject Blobs in IndexedDB. Older stores contain either a
+    // bare Blob or a {blob, caption} record, both still readable here.
+    if (entry?.jpeg instanceof ArrayBuffer) return new Blob([entry.jpeg], {type: "image/jpeg"});
+    return entry?.blob || entry;
+  }
+
   function updateUrl(k, entry) {
-    // Earlier versions stored a Blob directly, without a caption.
-    const blob = entry?.blob || entry;
+    const blob = savedBlob(entry);
     if (entry?.caption) captions.set(k, entry.caption);
     else captions.delete(k);
     if (urls.has(k)) URL.revokeObjectURL(urls.get(k));
@@ -74,7 +80,7 @@ const deviceImages = (() => {
       // Keep only the rendered pixels, without filenames or EXIF data.
       const image = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.93));
       if (!image) throw Error("decode");
-      return image;
+      return image.arrayBuffer();
     } finally {
       source.close();
     }
@@ -98,7 +104,7 @@ const deviceImages = (() => {
         if (get(item, side)) continue;
         if (typeof data !== "string") throw Error("format");
         const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
-        changes.set(key(id, side), {blob: await decode(new Blob([bytes])), caption});
+        changes.set(key(id, side), {jpeg: await decode(new Blob([bytes])), caption});
       }
     }
     return changes;
@@ -202,7 +208,7 @@ const deviceImages = (() => {
           const row = cursor.result;
           if (!row) return;
           const [id, side] = String(row.key).split(":");
-          if (allowed(museumItem(id)) && sides.includes(side) && (row.value?.blob || row.value)?.type === "image/jpeg") {
+          if (allowed(museumItem(id)) && sides.includes(side) && savedBlob(row.value)?.type === "image/jpeg") {
             loaded.set(row.key, row.value);
           }
           row.continue();
@@ -234,7 +240,7 @@ const deviceImages = (() => {
       if (!sides.includes(side) || !allowed(item)) return;
       const file = target.files[0];
       target.value = "";
-      if (file) apply(async () => new Map([[key(item.id, side), await decode(file)]]), item);
+      if (file) apply(async () => new Map([[key(item.id, side), {jpeg: await decode(file)}]]), item);
     });
     pane.addEventListener("click", ({target}) => {
       const side = target.dataset.deviceDelete;
