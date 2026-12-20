@@ -236,6 +236,98 @@
     "nbu-reform": [
       "ウクライナ国立銀行「通貨改革10周年記念号」1996年通貨改革令",
       "https://visnyk.bank.gov.ua/archive/2006/%D0%A1%D0%BF%D0%B5%D1%86%D1%96%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9%20%D0%B2%D0%B8%D0%BF%D1%83%D1%81%D0%BA.pdf#page=124"
+    ],
+    "ndl-restoration": [
+      "国立国会図書館「帝国議会の貴族院」",
+      "https://dl.ndl.go.jp/view/download/digidepo_3050305_po_071804.pdf?contentNo=1#page=3"
+    ],
+    "ndl-meiji": [
+      "国立国会図書館「日本国憲法の誕生・用語解説」",
+      "https://www.ndl.go.jp/constitution/etc/yogo.html"
+    ],
+    "prussia-crown": [
+      "プロイセン宮殿庭園財団「フリードリヒ1世の戴冠」",
+      "https://www.spsg.de/aktuelles/veranstaltung/ein-kurfuerst-wird-koenig"
+    ],
+    "bundestag-history": [
+      "ドイツ連邦議会「帝国議会から連邦議会へ」",
+      "https://www.bundestag.de/resource/blob/503968/exhibition_dome_accessible.pdf"
+    ],
+    "roc-inauguration": [
+      "米国国務省「1912年の中国臨時政府」",
+      "https://history.state.gov/historicaldocuments/frus1912/ch11"
+    ],
+    "ndl-manchukuo": [
+      "国立国会図書館デジタルコレクション「昭和期の年表」",
+      "https://dl.ndl.go.jp/view/prepareDownload?contentNo=2&itemId=info%3Andljp%2Fpid%2F11001140#page=30"
+    ],
+    "loc-ussr": [
+      "米国議会図書館「ソ連結成条約」",
+      "https://blogs.loc.gov/law/2013/01/treaty-on-the-creation-of-the-soviet-union-signed-sealed-and-delivered/"
+    ],
+    "hu-crown": [
+      "ハプスブルク家の世界「ハンガリー国王夫妻の戴冠」",
+      "https://www.habsburger.net/en/chapter/austro-hungarian-dual-monarchy-coronation-hungarian-royal-couple"
+    ],
+    "at-proclamation": [
+      "オーストリア議会「共和国の宣言」",
+      "https://www.parlament.gv.at/verstehen/historisches/1918-1945/ausrufung-republik/index.html"
+    ],
+    "at-constitution": [
+      "オーストリア議会「1934年の内戦と憲法」",
+      "https://www.parlament.gv.at/aktuelles/news/12.-Februar-1934-Oesterreich-stuerzt-in-den-Buergerkrieg"
+    ],
+    "at-annexation": [
+      "オーストリア議会「1938年3月の併合」",
+      "https://www.parlament.gv.at/aktuelles/pk/jahr_1997/pk0149"
+    ],
+    "at-restoration": [
+      "オーストリア議会「第二共和国成立40周年」",
+      "https://www.parlament.gv.at/dokument/XVI/VER/2/imfname_766106.pdf"
+    ],
+    "yu-proclamation": [
+      "セルビア議会「国民議会議事堂の歴史」",
+      "https://www.parlament.gov.rs/upload/archive/files/ostalo/2007/publikacije/umetnicke_vrednosti_eng.pdf#page=3"
+    ],
+    "un-treaties": [
+      "国連条約集「加盟国の変遷と条約承継」",
+      "https://treaties-prod.un.org/pages/HistoricalInfo.aspx?clang=_en"
+    ],
+    "hr-decision": [
+      "クロアチア議会「6月25日の独立決議」",
+      "https://sabor.hr/en/about-parliament/history/important-dates/25-june-independence-day"
+    ],
+    "si-decision": [
+      "スロベニア政府「スロベニアの歴史」",
+      "https://www.gov.si/en/topics/history-of-slovenia/"
+    ],
+    "by-independence": [
+      "米国議会図書館「ベラルーシとモルドバ」",
+      "https://tile.loc.gov/storage-services/master/frd/frdcstdy/be/belarusmoldovaco00fedo_0/belarusmoldovaco00fedo_0.pdf#page=39"
+    ],
+    "md-independence": [
+      "駐日モルドバ大使館「歴史」",
+      "https://japonia.mfa.gov.md/en/content/history"
+    ],
+    "kg-independence": [
+      "キルギス司法省「国家独立宣言」",
+      "https://cbd.minjust.gov.kg/913/edition/283835/ru/"
+    ],
+    "uz-independence": [
+      "ユネスコ「ウズベキスタンの科学政策」",
+      "https://www.nsp.gov.uz/static/uploads/an_data45fced85-6616-4e6d-be94-c890e29093fe.pdf#page=18"
+    ],
+    "tj-independence": [
+      "タジキスタン外務省「タジキスタン外交の過去と現在」",
+      "https://www.mfa.tj/uploads/main/2013/03/tajikistan_diplomacy_the_past_and_the_present_en.pdf#page=285"
+    ],
+    "tm-independence": [
+      "トルクメニスタン「独立と国家体制の基本に関する憲法的法律」",
+      "https://api.saglykhm.gov.tm/uploads/document_clpma6avy004smap886nagmqx.pdf#page=3"
+    ],
+    "kz-independence": [
+      "カザフスタン政府「独立記念日」",
+      "https://www.gov.kz/org/edu/press/news/details/477382"
     ]
   },
   "countries": {
@@ -789,7 +881,7 @@
       "id": "ua-ssr",
       "countryId": "ukraine",
       "name": "ウクライナ・ソビエト社会主義共和国",
-      "period": "ソ連構成共和国時代（地図は1965年）",
+      "period": "1922–1991（ソ連構成共和国時代）",
       "flag": "flags/ukrainian-ssr.svg",
       "flagCaption": "1949–1991年の旗",
       "description": "ウクライナSSRはソビエト連邦の構成共和国でした。当時のルーブル券はソ連共通の紙幣として、連邦の資料に収録しています。",
@@ -5812,6 +5904,211 @@
     "hr-200-1991": {
       "note": "発行元の1991～1994年の一覧に200ディナールの記載がないため、券面の特定を保留しています。",
       "kind": "catalogue"
+    }
+  },
+  "treeMilestones": {
+    "jp-meiji": {
+      "date": "1868-01-03",
+      "label": "王政復古",
+      "sourceId": "ndl-restoration"
+    },
+    "jp-empire": {
+      "date": "1890-11-29",
+      "label": "帝国憲法施行",
+      "sourceId": "ndl-meiji"
+    },
+    "jp-constitutional": {
+      "eventId": "jp-constitution",
+      "label": "日本国憲法施行"
+    },
+    "de-prussia": {
+      "date": "1701-01-18",
+      "label": "国王戴冠",
+      "sourceId": "prussia-crown"
+    },
+    "de-empire": {
+      "date": "1871-04-16",
+      "label": "帝国憲法公布",
+      "sourceId": "bundestag-history"
+    },
+    "de-weimar": {
+      "date": "1918-11-09",
+      "label": "共和制宣言",
+      "sourceId": "bundestag-history"
+    },
+    "de-ns": {
+      "date": "1933-01-30",
+      "label": "ヒトラー首相就任",
+      "sourceId": "bundestag-history"
+    },
+    "de-occupation": {
+      "date": "1945-05-08",
+      "label": "ドイツ軍降伏",
+      "sourceId": "bundestag-history"
+    },
+    "de-west": {
+      "date": "1949-05-23",
+      "label": "基本法公布",
+      "sourceId": "bundestag-history"
+    },
+    "de-east": {
+      "date": "1949-10-07",
+      "label": "東ドイツ憲法制定",
+      "sourceId": "bundestag-history"
+    },
+    "de-unified": {
+      "eventId": "de-reunification",
+      "label": "再統一"
+    },
+    "cn-roc": {
+      "date": "1912-01-01",
+      "label": "臨時大総統就任",
+      "sourceId": "roc-inauguration"
+    },
+    "cn-manchukuo": {
+      "date": "1932-03-01",
+      "label": "建国宣言",
+      "sourceId": "ndl-manchukuo"
+    },
+    "cn-prc": {
+      "eventId": "cn-revolution",
+      "label": "成立宣言"
+    },
+    "cn-taiwan": {
+      "eventId": "cn-twd",
+      "label": "新台湾ドル発行"
+    },
+    "ru-soviet": {
+      "date": "1922-12-30",
+      "label": "連邦結成条約採択",
+      "sourceId": "loc-ussr"
+    },
+    "ru-federation": {
+      "eventId": "ru-un",
+      "label": "国連へ継続通知"
+    },
+    "at-empire": {
+      "date": "1867-06-08",
+      "label": "ハンガリー国王戴冠",
+      "sourceId": "hu-crown"
+    },
+    "at-first": {
+      "date": "1918-11-12",
+      "label": "共和制宣言",
+      "sourceId": "at-proclamation"
+    },
+    "at-dictatorship": {
+      "date": "1934-05-01",
+      "label": "新憲法公布",
+      "sourceId": "at-constitution"
+    },
+    "at-annexed": {
+      "date": "1938-03-13",
+      "label": "併合法制定",
+      "sourceId": "at-annexation"
+    },
+    "at-second": {
+      "date": "1945-04-27",
+      "label": "独立宣言",
+      "sourceId": "at-restoration"
+    },
+    "yu-socialist": {
+      "date": "1945-11-29",
+      "label": "連邦人民共和国宣言",
+      "sourceId": "yu-proclamation"
+    },
+    "yu-federal": {
+      "date": "1992-04-27",
+      "label": "連邦憲法公布",
+      "sourceId": "un-treaties"
+    },
+    "yu-union": {
+      "eventId": "yu-new-name",
+      "label": "憲章採択・改称"
+    },
+    "yu-serbia": {
+      "date": "2006-06-03",
+      "label": "国連へ継続通知",
+      "sourceId": "un-treaties"
+    },
+    "yu-montenegro": {
+      "eventId": "yu-montenegro",
+      "label": "独立宣言"
+    },
+    "yu-croatia": {
+      "date": "1991-06-25",
+      "label": "独立決議",
+      "sourceId": "hr-decision"
+    },
+    "yu-slovenia": {
+      "date": "1991-06-25",
+      "label": "独立法採択",
+      "sourceId": "si-decision"
+    },
+    "yu-bosnia": {
+      "date": "1992-03-06",
+      "label": "独立宣言",
+      "sourceId": "un-treaties"
+    },
+    "yu-macedonia": {
+      "date": "1991-11-17",
+      "label": "独立宣言",
+      "sourceId": "un-treaties"
+    },
+    "hu-republic": {
+      "eventId": "hu-forint",
+      "label": "フォリント導入"
+    },
+    "ua-ssr": {
+      "date": "1922-12-30",
+      "label": "連邦結成に参加",
+      "sourceId": "loc-ussr"
+    },
+    "ua-independent": {
+      "eventId": "ua-independence",
+      "label": "独立宣言"
+    },
+    "atlas-ベラルーシ": {
+      "date": "1991-08-25",
+      "label": "独立",
+      "sourceId": "by-independence",
+      "period": "1991年以降"
+    },
+    "atlas-モルドバ": {
+      "date": "1991-08-27",
+      "label": "独立",
+      "sourceId": "md-independence",
+      "period": "1991年以降"
+    },
+    "atlas-キルギス": {
+      "date": "1991-08-31",
+      "label": "独立宣言",
+      "sourceId": "kg-independence",
+      "period": "1991年以降"
+    },
+    "atlas-ウズベキスタン": {
+      "date": "1991-08-31",
+      "label": "独立",
+      "sourceId": "uz-independence",
+      "period": "1991年以降"
+    },
+    "atlas-タジキスタン": {
+      "date": "1991-09-09",
+      "label": "独立宣言",
+      "sourceId": "tj-independence",
+      "period": "1991年以降"
+    },
+    "atlas-トルクメニスタン": {
+      "date": "1991-10-27",
+      "label": "独立法採択",
+      "sourceId": "tm-independence",
+      "period": "1991年以降"
+    },
+    "atlas-カザフスタン": {
+      "date": "1991-12-16",
+      "label": "独立法採択",
+      "sourceId": "kz-independence",
+      "period": "1991年以降"
     }
   }
 }

@@ -36,6 +36,20 @@ function buildStateTree(data, atlas, predecessors) {
     for (const entry of entries) byEntry.set(entry, node);
     for (const parent of parents) connect(parent, node, { type: "独立" });
   }
+  // Only show exact dates tied to a documented event. A map year is not a founding date.
+  for (const node of nodes.values()) {
+    const milestone = data.treeMilestones?.[node.id];
+    if (!milestone) continue;
+    const event = data.events[milestone.eventId];
+    node.milestone = { date: event?.date || milestone.date, label: milestone.label };
+    if (!node.countryId) node.period = milestone.period;
+  }
+  function start({ child }) {
+    return child.milestone?.date || stateTreePeriod(child).years[0].slice(0, 4);
+  }
+  for (const node of nodes.values()) {
+    node.children.sort((a, b) => start(a).localeCompare(start(b)));
+  }
   function rootOf(node) {
     const seen = new Set();
     while (node.parents.length && !seen.has(node)) {
@@ -59,8 +73,7 @@ function treeLink(entry) {
     国家系譜図を見る</a>`;
 }
 
-function selectTreeNode(node, keepOrder = false) {
-  if (!keepOrder) museum.treeAnchor = node;
+function selectTreeNode(node) {
   const regime = node.countryId ? node : node.parents[0];
   museum.treeId = node.id;
   museum.regimeId = regime.id;
@@ -75,7 +88,7 @@ function stateTreeHasBanknote(node) {
 }
 
 function stateTreePeriod(node) {
-  if (!node.countryId) return { label: "収蔵期", years: node.entries.map(entry => entry.label) };
+  if (!node.period) return { label: "収蔵期", years: node.entries.map(entry => entry.label) };
   const [, period, note] = /^([^（]+)（(.+)）$/.exec(node.period) || [null, node.period];
   // A map snapshot or a currency reform dates the example, not the state's lifetime.
   if (note?.startsWith("地図は")) return { label: "地図年", years: [note.slice(3)], note: period };
@@ -83,78 +96,66 @@ function stateTreePeriod(node) {
   return { years: [period], note };
 }
 
-function stateTreeCard(node, selected) {
+function stateTreeCard(node, selected, relation = "") {
   const active = node === selected;
   const collected = stateTreeHasBanknote(node);
   const { label, years, note } = stateTreePeriod(node);
   const name = node.name.replace(`（${years[0]}）`, "");
   const flag = node.countryId ? museumCountryLabel(name, node)
     : `<span class="museum-country-label"><span class="country-flag">${atlasFlagMarkup(node.entries.at(-1))}</span>${escapeHtml(node.name)}</span>`;
+  function mapButton(entry) {
+    const period = !node.countryId ? "収蔵期 " + entry.label : node.entries.length > 1 ? entry.period : "";
+    return `<button type="button" class="museum-link" data-tree-map="${historicalAtlas.indexOf(entry)}">${entry.mapYear}年の地図${period ? " · " + escapeHtml(period) : ""}</button>`;
+  }
   const actions = active ? [
-    node.countryId ? museumRegimeButton(node, { text: "国家説明を読む" }) : "",
-    ...node.entries.map(entry => `<button type="button" class="museum-link" data-tree-map="${historicalAtlas.indexOf(entry)}">${entry.mapYear}年の地図${node.entries.length > 1 ? " · " + escapeHtml(entry.period) : ""}</button>`)
+    node.countryId ? museumRegimeButton(node, { text: "国家説明" }) : "",
+    ...node.entries.map(mapButton)
   ].join("") : "";
-  return `<div class="tree-card${active ? " is-current" : ""}${collected ? "" : " is-uncollected"}">
-    <button type="button" class="tree-country" data-tree-node="${escapeHtml(node.id)}" aria-pressed="${active}">
-      <span class="tree-years">
-        ${label ? `<small>${escapeHtml(label)}</small>` : ""}
-        ${years.map(year => `<span>${escapeHtml(year)}</span>`).join("")}
-      </span>
-      <span class="tree-identity">
+  const date = node.milestone?.date;
+  const event = date ? `<span class="tree-date"><time datetime="${escapeHtml(date)}">${escapeHtml(date.replaceAll("-", "."))}</time> ${escapeHtml(node.milestone.label)}</span>` : "";
+  const detail = relation && !node.milestone?.label.startsWith(relation) ? `<span class="tree-relation">${escapeHtml(relation)}</span>` : "";
+  const periodId = "tree-years-" + escapeHtml(node.id);
+  return `<div class="tree-row">
+    <div class="tree-years" id="${periodId}">
+      ${label ? `<small>${escapeHtml(label)}</small>` : ""}
+      ${years.map(year => `<span>${escapeHtml(year)}</span>`).join("")}
+    </div>
+    <div class="tree-card${active ? " is-current" : ""}${collected ? "" : " is-uncollected"}">
+      <button type="button" class="tree-country" data-tree-node="${escapeHtml(node.id)}" aria-pressed="${active}" aria-describedby="${periodId}">
+        ${event || detail ? `<span class="tree-meta">${event}${detail}</span>` : ""}
         <strong>${flag}</strong>
-        ${note && !name.includes(note) ? `<small>${escapeHtml(note)}</small>` : ""}
-        ${active ? '<span class="tree-current">選択中</span>' : ""}
+        ${note && !name.includes(note) ? `<span class="sr-only">${escapeHtml(note)}</span>` : ""}
         <span class="sr-only">${collected ? "紙幣収蔵あり" : "紙幣未収蔵"}</span>
-      </span>
-    </button>
-    ${active ? `<div class="tree-actions">${actions}</div>` : ""}
+      </button>
+      ${active ? `<div class="tree-actions">${actions}</div>` : ""}
+    </div>
   </div>`;
 }
 
-function stateTreeDiagram(root, selected, anchor = selected) {
+function stateTreeDiagram(root, selected) {
   const visited = new Set();
-  const linkLabel = edge => `<span class="tree-relation">${escapeHtml(edge.treeLabel || edge.type)}</span>`;
-  function branch(node, stopAt) {
+  const relation = edge => edge.treeLabel || edge.type;
+  function branch(node, incoming = "", stopAt) {
     if (visited.has(node) || node === stopAt) return "";
     visited.add(node);
-    let html = stateTreeCard(node, selected);
+    let html = stateTreeCard(node, selected, incoming);
     const links = node.children;
     if (!links.length) return html;
     if (links.length === 1) {
       const [{ edge, child }] = links;
-      if (child === stopAt) return html + `<div class="join-label">${linkLabel(edge)}</div>`;
-      return html + `<div class="tree-step${edge.kind === "member" ? " is-member" : ""}">${linkLabel(edge)}</div>` + branch(child);
+      if (child === stopAt) return html + `<div class="join-label">${escapeHtml(relation(edge))}</div>`;
+      return html + '<div class="tree-step"></div>' + branch(child, relation(edge));
     }
-
-    // When two branches reunite, draw their common destination only once.
+    // Keep all siblings on the same timeline, even when the selection changes.
     const [left, right] = links.map(link => link.child.children);
     const join = links.length === 2 && left.length === 1 && right.length === 1 &&
       left[0].child === right[0].child ? left[0].child : null;
-    const arms = links.map(({ edge, child }) => {
-      const before = visited.size;
-      const hadAnchor = visited.has(anchor);
-      const markup = `<li class="${edge.kind === "member" ? "is-member" : ""}">${linkLabel(edge)}${branch(child, join)}</li>`;
-      return { markup, size: visited.size - before, active: !hadAnchor && visited.has(anchor) };
-    });
-    if (links.length > 2) {
-      // Keep sibling groups together. Balance the columns by the size of each subtree.
-      const columns = [[], []];
-      const sizes = [0, 0];
-      let activeColumn = 0;
-      for (const arm of arms) {
-        const side = sizes[0] <= sizes[1] ? 0 : 1;
-        if (arm.active) {
-          activeColumn = side;
-          columns[side].unshift(arm.markup);
-        } else columns[side].push(arm.markup);
-        sizes[side] += arm.size;
-      }
-      if (activeColumn) columns.reverse();
-      return html + `<div class="tree-split">${columns.map(column =>
-        `<ol class="tree-arms">${column.join("")}</ol>`).join("")}</div>`;
-    }
-    html += `<ol class="tree-arms is-pair${join ? " is-join" : ""}">${arms.map(arm => arm.markup).join("")}</ol>`;
-    if (join) html += `<div class="tree-step">${linkLabel({ type: "再統一" })}</div>` + branch(join);
+    const shared = links.every(link => relation(link.edge) === relation(links[0].edge)) ? relation(links[0].edge) : "";
+    if (shared) html += `<div class="tree-shared">${escapeHtml(shared)}</div>`;
+    const arms = links.map(({ edge, child }) =>
+      `<li class="${edge.kind === "member" ? "is-member" : ""}">${branch(child, shared ? "" : relation(edge), join)}</li>`);
+    html += `<ol class="tree-arms${join ? " is-join" : ""}">${arms.join("")}</ol>`;
+    if (join) html += '<div class="tree-step"></div>' + branch(join);
     return html;
   }
   const diagram = branch(root);
@@ -181,14 +182,15 @@ function renderStateTree() {
     `<optgroup label="${escapeHtml(family.name)}">${items.map(item =>
       `<option value="${escapeHtml(item.id)}"${item === selected ? " selected" : ""}>${escapeHtml(item.name)}</option>`).join("")}</optgroup>`).join("");
   return `<section class="tree-page" aria-labelledby="lineageTitle">
-    <label class="museum-field">国・体制を選ぶ<select id="treeCountry">${options}</select></label>
-    <h3 id="lineageTitle" tabindex="-1">${escapeHtml(title)}</h3>
-    <p class="tree-guide">国名を選ぶと、説明や地図を開けます。</p>
-    <div class="tree-legend" role="group" aria-label="国名の枠と紙幣の収蔵状況">
-      <span>紙幣収蔵あり</span><span class="is-uncollected">紙幣未収蔵</span>
+    <label class="museum-field"><span class="sr-only">国・体制を選ぶ</span><select id="treeCountry">${options}</select></label>
+    <div class="tree-heading">
+      <h3 id="lineageTitle" tabindex="-1">${escapeHtml(title)}</h3>
+      <div class="tree-legend" role="group" aria-label="国名の枠と紙幣の収蔵状況">
+        <span>紙幣収蔵あり</span><span class="is-uncollected">紙幣未収蔵</span>
+      </div>
     </div>
-    ${stateTreeDiagram(root, selected, museum.treeAnchor)}
-    <p class="museum-muted">収録した国・体制のつながりを示しています。収蔵期は紙幣の年代です。</p>
+    ${stateTreeDiagram(root, selected)}
+    <p class="museum-muted">国名を選ぶと説明や地図を開けます。</p>
   </section>`;
 }
 
@@ -220,7 +222,7 @@ function attachStateTreeEvents() {
     }
     const node = museum.tree.nodes.get(openTree || treeNode);
     if (!node) return;
-    selectTreeNode(node, Boolean(treeNode));
+    selectTreeNode(node);
     if (openTree) switchView("history");
     else {
       renderMuseumHistory();

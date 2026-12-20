@@ -3,7 +3,6 @@ const museum = {
   data: null,
   tree: null,
   treeId: "",
-  treeAnchor: null,
   countryId: "",
   regimeId: "",
   tab: "history",
@@ -85,6 +84,10 @@ function museumEvent([id, event]) {
 }
 
 function museumRegimeDetails(regime, events) {
+  const milestone = museum.data.treeMilestones?.[regime.id];
+  const sources = new Set(regime.sourceIds);
+  if (milestone?.sourceId) sources.add(milestone.sourceId);
+  for (const id of museum.data.events[milestone?.eventId]?.sourceIds || []) sources.add(id);
   const related = museum.data.relations.filter((edge) => edge.toId === regime.id || edge.fromId === regime.id);
   const atlasNotes = museumAtlasEntries(regime.atlasKeys).flatMap(atlasCollectionItems);
   const noteIds = [...regime.noteIds, ...atlasNotes.map(({ id }) => id)];
@@ -106,7 +109,7 @@ function museumRegimeDetails(regime, events) {
       const other = museumRegime(edge.fromId === regime.id ? edge.toId : edge.fromId);
       return `<li>${escapeHtml(direction)} · ${escapeHtml(edge.type)} · ${museumRegimeButton(other)}${museumSources(edge.sourceIds)}</li>`;
     }).join("")}</ul>` : ""}
-    ${museumSources(regime.sourceIds)}
+    ${museumSources([...sources])}
   </article>`;
 }
 

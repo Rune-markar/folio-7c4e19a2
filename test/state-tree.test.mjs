@@ -44,7 +44,7 @@ test("帝国と連邦の分岐で、ハンガリーとクロアチアを他の�
 
 test("ソ連の構成共和国は所属関係を区別し、地図だけの国は通貨期を一つの枝にまとめる", () => {
   const html = renderTree(node("ua-independent"));
-  assert.match(html, /class="is-member".*同時期の構成共和国.*data-tree-node="ua-ssr"/s);
+  assert.match(html, /class="is-member".*data-tree-node="ua-ssr".*同時期の構成共和国/s);
   assert.equal(node("ua-independent").parents[0], node("ua-ssr"));
   assert.equal(tree.rootOf(node("ua-ssr")), node("ru-soviet"));
   const by = atlas.filter(item => item.country === "ベラルーシ");
@@ -55,7 +55,7 @@ test("ソ連の構成共和国は所属関係を区別し、地図だけの国�
 
 test("ドイツの再統一先は一つだけ表示し、併合や他国の占領は系譜の外で示す", () => {
   const html = renderTree(node("de-unified"));
-  assert.match(html, /class="tree-arms is-pair is-join"/);
+  assert.match(html, /class="tree-arms is-join"/);
   assert.equal(cards(html).filter(id => id === "de-unified").length, 1);
   assert.ok(!cards(html).includes("at-annexed"));
   assert.match(html, /tree-context.*data-museum-regime="at-annexed"/s);
@@ -90,18 +90,54 @@ test("直接参照、複数の通貨期、画像なしの重複券に対応し�
   assert.equal(hasBanknote({ entries }), true);
 });
 
-test("国名より先に年代を表示し、地図年・通貨改革・収蔵期と体制の期間を区別する", () => {
-  function selectedCard(item) {
-    const html = renderTree(item);
-    return html.split('aria-pressed="true">')[1].split("</button>")[0];
+test("左の年代と各国の出来事を分け、年月日・出典・対応国を照合する", () => {
+  for (const [id, record] of Object.entries(data.treeMilestones)) {
+    const item = node(id);
+    assert.ok(item, id);
+    const event = data.events[record.eventId];
+    if (record.eventId) {
+      assert.ok(event?.regimeIds.includes(id), id);
+      assert.ok(!record.date, id);
+    }
+    const date = item.milestone.date;
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(date).toISOString().slice(0, 10), date);
+    assert.ok(record.label.trim());
+    for (const sourceId of event?.sourceIds || [record.sourceId]) assert.ok(data.sources[sourceId], id);
+    const html = renderTree(item).split(`id="tree-years-${id}">`)[1].split("</button>")[0];
+    assert.ok(html.includes(`aria-describedby="tree-years-${id}"`), id);
+    assert.match(html, /<span>\d{4}.*?<button.*?<time datetime=".*?<strong>/s, id);
+    assert.ok(html.includes(`<time datetime="${date}">${date.replaceAll("-", ".")}</time> ${record.label}`), id);
   }
-  for (const item of tree.nodes.values()) {
-    assert.match(selectedCard(item), /^\s*<span class="tree-years">.*?<span>\d{4}.*?class="tree-identity"/s, item.id);
+});
+
+test("選択を変えても分岐と時系列は固定し、同じ説明は一度だけ表示する", () => {
+  for (const root of new Set(Array.from(tree.nodes.values(), tree.rootOf))) {
+    const html = renderTree(root);
+    const dates = Array.from(html.matchAll(/<time datetime="([^"]+)"/g), match => match[1]);
+    assert.deepEqual(dates, [...dates].sort(), root.id);
+    for (const id of cards(html)) assert.deepEqual(cards(renderTree(node(id))), cards(html));
   }
-  assert.match(selectedCard(node("ua-ssr")), /<small>地図年<\/small>\s*<span>1965年<\/span>.*ソ連構成共和国時代/s);
-  const hungary = selectedCard(node("hu-republic"));
-  assert.match(hungary, /<small>通貨改革<\/small>\s*<span>1946年<\/span>/);
-  assert.equal(hungary.match(/1946年/g).length, 1);
-  assert.match(selectedCard(node("atlas-ベラルーシ")), /収蔵期<\/small>\s*<span>1992–1999<\/span><span>2000–2016<\/span>/);
-  assert.match(selectedCard(node("de-west")), /<span>1949–1990<\/span>.*再統一まで/s);
+  const html = renderTree(node("yu-croatia"));
+  assert.equal(html.match(/連邦解体・分岐/g).length, 1);
+  assert.match(html, /1991\.06\.25<\/time> 独立決議/);
+});
+
+test("地図年・通貨改革・収蔵期を政治体制の期間と混同しない", () => {
+  const ukraine = renderTree(node("ua-ssr"));
+  assert.match(ukraine, /id="tree-years-ua-ssr">\s*<span>1922–1991<\/span>/);
+  assert.match(ukraine, /1965年の地図/);
+  assert.match(ukraine, /1991\.08\.24<\/time> 独立宣言/);
+  assert.match(renderTree(node("hu-republic")), /<small>通貨改革<\/small>\s*<span>1946年<\/span>/);
+  const belarus = renderTree(node("atlas-ベラルーシ"));
+  assert.match(belarus, /収蔵期 1992–1999/);
+  assert.match(belarus, /収蔵期 2000–2016/);
+  assert.match(renderTree(node("de-west")), /1949–1990.*再統一まで/s);
+});
+
+test("日付の裏付けがなければ詳細日付を省き、地図だけの国には収蔵期を示す", () => {
+  const family = { ...node("atlas-ベラルーシ"), period: undefined, milestone: undefined };
+  const html = diagram(family, family);
+  assert.doesNotMatch(html, /<time/);
+  assert.match(html, /<small>収蔵期<\/small>\s*<span>1992–1999<\/span><span>2000–2016<\/span>/);
 });
