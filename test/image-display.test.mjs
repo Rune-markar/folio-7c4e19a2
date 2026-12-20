@@ -50,3 +50,10 @@ test("一括取り込みは台帳にないID、破損データ、重複IDを拒�
   await assert.rejects(parse(pack([{...entry,id:"unknown"}])));
   await assert.rejects(parse(new Blob(["{"])));
 });
+
+test("専用ファイルからの自動取り込みは形式・長さ・内容を検証する", async () => {
+  const verify = vm.runInNewContext(read("device-images.js") + "\ndeviceImages.verifyTransfer", { ArrayBuffer, crypto });
+  assert.equal(await verify("banknote-images-v1"), false);
+  assert.equal(await verify(new ArrayBuffer(3)), false);
+  assert.equal(await verify(new ArrayBuffer(10_232_508)), false);
+});

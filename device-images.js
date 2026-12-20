@@ -105,7 +105,7 @@ const deviceImages = (() => {
   }
 
   async function apply(prepare, item, message) {
-    if (busy || !db) return;
+    if (busy || !db) return false;
     busy = true;
     const status = item ? $("#deviceNoteStatus") : $("#deviceStatus");
     status.textContent = "処理中…";
@@ -129,12 +129,54 @@ const deviceImages = (() => {
       const result = changes.size ? message || changes.size + "枚を取り込みました。" : "追加できる画像はありません。";
       const noteStatus = item && $("#publicNoteDialog").dataset.itemId === item.id && $("#deviceNoteStatus");
       (noteStatus || $("#deviceStatus")).textContent = result;
+      return true;
     } catch (error) {
       status.textContent = error.name === "QuotaExceededError" ? "ブラウザーの空き容量が不足しています。"
         : "取り込めませんでした。形式・サイズとブラウザーの保存設定をご確認ください。";
+      return false;
     } finally {
       busy = false;
     }
+  }
+
+  // Only the exact prepared file can be imported without a file picker. A
+  // local file has an opaque origin, so never send it any collection data.
+  async function verifyTransfer(bytes) {
+    if (!(bytes instanceof ArrayBuffer) || bytes.byteLength !== 10_232_508) return false;
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+    return hex === "1b8b0a976e8b5eb23a905afe976235cb282e0a8d79b24640e5b5057a932ee2a1";
+  }
+
+  function receiveTransfer() {
+    const url = new URL(location.href);
+    if (url.hash !== "#saved-images-v1" || url.searchParams.get("import") !== "1" ||
+        window.top !== window || !window.opener) return;
+    url.hash = "";
+    history.replaceState(history.state, "", url);
+    const status = $("#deviceStatus");
+    status.textContent = "画像を受け取っています…";
+    const {port1, port2} = new MessageChannel();
+    const fail = () => {
+      port1.close();
+      status.textContent = "画像を受け取れませんでした。取り込み用ファイルから再度開いてください。";
+    };
+    const timeout = setTimeout(fail, 30000);
+    port1.onmessage = async event => {
+      clearTimeout(timeout);
+      port1.onmessage = null;
+      try {
+        if (!await verifyTransfer(event.data)) return fail();
+        const ok = await apply(() => parsePack(new Blob([event.data])));
+        if (ok) {
+          status.textContent = "取り込み済みの画像は下の一覧から開けます。";
+          port1.postMessage("saved");
+        }
+        port1.close();
+      } catch { fail(); }
+    };
+    window.opener.postMessage("banknote-images:ready", "*", [port2]);
+    window.opener = null;
   }
 
   function controls(item) {
@@ -174,6 +216,7 @@ const deviceImages = (() => {
       return;
     }
     updateList();
+    receiveTransfer();
     $("#devicePack").addEventListener("change", ({target}) => {
       const file = target.files[0];
       target.value = "";
@@ -201,5 +244,5 @@ const deviceImages = (() => {
       }
     });
   }
-  return {init, get, caption, controls, parsePack};
+  return {init, get, caption, controls, parsePack, verifyTransfer};
 })();
