@@ -265,7 +265,7 @@ function syncMuseumAtlasLink(entry) {
 
 async function initMuseum() {
   try {
-    const response = await fetch("data/museum.json");
+    const response = await fetch("data/museum.json", { cache: "no-store" });
     if (!response.ok) throw new Error("museum data unavailable");
     museum.data = await response.json();
     $("#museumCountry").innerHTML = Object.entries(museum.data.countries)

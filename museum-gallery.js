@@ -29,6 +29,10 @@ function museumExhibitItems(exhibit) {
 }
 
 function museumVisibleImage(item, side, use = "display") {
+  return museumPublicImage(item, side, use) || (use === "display" ? deviceImages.get(item, side) : "");
+}
+
+function museumPublicImage(item, side, use = "display") {
   const policy = museum.data?.imageRecords?.[item?.id]?.[side];
   if (!item || !museumOwns(item) || !policy?.[use] || policy.file !== item.images?.[side]) return "";
   return policy.file;
@@ -285,7 +289,7 @@ function downloadMuseumJson() {
   const { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items } = appState.database;
   const records = items.map(item => {
     const { collectionQty, duplicateQty, ...record } = item;
-    const sides = ["front", "back"].map(side => [side, museumVisibleImage(item, side)]);
+    const sides = ["front", "back"].map(side => [side, museumPublicImage(item, side)]);
     return { ...record, images: Object.fromEntries(sides.filter(([,url]) => url)) };
   });
   const archive = { schemaVersion, updatedAt, settings, sourceSnapshot, collectionIndex, items: records,
@@ -342,7 +346,7 @@ function attachMuseumGalleryEvents() {
       $("#museumZoomImage").dataset.printImage = Boolean(museumVisibleImage(item, side, "print"));
       $("#museumZoomImage").alt = item.title + (side === "front" ? " 表面" : " 裏面");
       const caption = $("#museumZoomCaption");
-      caption.textContent = museum.data.imageRecords[id][side].caption || "";
+      caption.textContent = deviceImages.get(item, side) ? "このブラウザーに取り込んだ画像" : museum.data.imageRecords[id][side].caption || "";
       caption.hidden = !caption.textContent;
       $("#zoomSides").hidden = false;
       for (const button of $$("[data-zoom-side]")) {

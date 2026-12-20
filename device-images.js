@@ -1,0 +1,193 @@
+// Personal images never enter the catalogue data or its export/print policy.
+const deviceImages = (() => {
+  const sides = ["front", "back"];
+  const urls = new Map();
+  const key = (id, side) => id + ":" + side;
+  const allowed = item => Boolean(item && museumOwns(item) && museum.data?.imageReferences?.[item.id]);
+  const get = (item, side) => allowed(item) ? urls.get(key(item.id, side)) || "" : "";
+  let db;
+  let busy = false;
+
+  function openStore() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open("banknote-images:" + new URL(".", location.href).pathname, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("images");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = request.onblocked = reject;
+    });
+  }
+
+  function transaction(mode, run) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("images", mode);
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+      run(tx.objectStore("images"));
+    });
+  }
+
+  function updateUrl(k, blob) {
+    if (urls.has(k)) URL.revokeObjectURL(urls.get(k));
+    if (blob) urls.set(k, URL.createObjectURL(blob));
+    else urls.delete(k);
+  }
+
+  function updateList() {
+    const items = appState.database.items.filter(item => sides.some(side => get(item, side)));
+    $("#deviceCount").textContent = items.length ? items.length + "券種・" + urls.size + "枚" : "";
+    $("#deviceList").innerHTML = items.map(item =>
+      `<button type="button" class="device-card" data-note-id="${escapeHtml(item.id)}">
+        ${museumImage(item, get(item, "front") ? "front" : "back")}
+        <span>${escapeHtml(item.country + " " + item.title)}</span></button>`).join("");
+    $("#deviceClear").hidden = !urls.size;
+  }
+
+  async function decode(blob) {
+    if (!blob.size || blob.size > 16 * 1024 * 1024) throw Error("size");
+    const bytes = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
+    const header = String.fromCharCode(...bytes);
+    const type = header.startsWith("\xff\xd8\xff") ? "image/jpeg"
+      : header.startsWith("\x89PNG\r\n\x1a\n") ? "image/png"
+      : header.startsWith("RIFF") && header.slice(8) === "WEBP" ? "image/webp" : "";
+    if (!type) throw Error("type");
+    const source = await createImageBitmap(blob.slice(0, blob.size, type));
+    try {
+      const scale = Math.min(1, 1600 / Math.max(source.width, source.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(source.width * scale));
+      canvas.height = Math.max(1, Math.round(source.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+      // Keep only the rendered pixels, without filenames or EXIF data.
+      const image = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.93));
+      if (!image) throw Error("decode");
+      return image;
+    } finally {
+      source.close();
+    }
+  }
+
+  async function parsePack(file) {
+    if (file.size > 40 * 1024 * 1024) throw Error("size");
+    const pack = JSON.parse(await file.text());
+    if (pack?.format !== "banknote-images-v1" || !Array.isArray(pack.items) ||
+        !pack.items.length || pack.items.length > appState.database.items.length) throw Error("format");
+    const changes = new Map();
+    const seen = new Set();
+    for (const {id, front, back} of pack.items) {
+      const item = museumItem(id);
+      if (!item || seen.has(id) || !front || !back) throw Error("id");
+      seen.add(id);
+      // A later release may already have supplied a public pair.
+      if (!allowed(item)) continue;
+      for (const [side, data] of [["front", front], ["back", back]]) {
+        if (get(item, side)) continue;
+        if (typeof data !== "string") throw Error("format");
+        const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+        changes.set(key(id, side), await decode(new Blob([bytes])));
+      }
+    }
+    return changes;
+  }
+
+  async function apply(prepare, item, message) {
+    if (busy || !db) return;
+    busy = true;
+    const status = item ? $("#deviceNoteStatus") : $("#deviceStatus");
+    status.textContent = "処理中…";
+    try {
+      const changes = await prepare();
+      await transaction("readwrite", store => {
+        for (const [k, blob] of changes) {
+          if (blob) store.put(blob, k);
+          else store.delete(k);
+        }
+      });
+      for (const [k, blob] of changes) updateUrl(k, blob);
+      updateList();
+      if (appState.view === "collection") renderCollectionPage();
+      museumViewReady("compare", renderMuseumCompare);
+      museumViewReady("exhibits", renderMuseumExhibits);
+      if (item && $("#publicNoteDialog").open && $("#publicNoteDialog").dataset.itemId === item.id) {
+        renderNoteImages(item);
+        $("#deviceNoteTools").open = true;
+      }
+      const result = changes.size ? message || changes.size + "枚を取り込みました。" : "追加できる画像はありません。";
+      const noteStatus = item && $("#publicNoteDialog").dataset.itemId === item.id && $("#deviceNoteStatus");
+      (noteStatus || $("#deviceStatus")).textContent = result;
+    } catch (error) {
+      status.textContent = error.name === "QuotaExceededError" ? "ブラウザーの空き容量が不足しています。"
+        : "取り込めませんでした。形式・サイズとブラウザーの保存設定をご確認ください。";
+    } finally {
+      busy = false;
+    }
+  }
+
+  function controls(item) {
+    if (!allowed(item) || !db) return "";
+    return `<details class="device-tools" id="deviceNoteTools"><summary>この端末の画像を${sides.some(s => get(item, s)) ? "管理" : "取り込む"}</summary>
+      <p>このブラウザーにのみ保存します。JPEG・PNG・WebP 各16 MBまで。</p>
+      ${sides.map((side, i) => {
+        const label = i ? "裏面" : "表面";
+        const saved = get(item, side);
+        return `<div class="device-row"><label class="button button-secondary">${label}を${saved ? "変更" : "選択"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" data-device-side="${side}"></label>
+          ${saved ? `<button type="button" class="museum-link" data-device-delete="${side}">${label}を削除</button>` : ""}</div>`;
+      }).join("")}<small id="deviceNoteStatus" role="status"></small></details>`;
+  }
+
+  async function init() {
+    try {
+      db = await openStore();
+      const loaded = new Map();
+      await transaction("readonly", store => {
+        const cursor = store.openCursor();
+        cursor.onsuccess = () => {
+          const row = cursor.result;
+          if (!row) return;
+          const [id, side] = String(row.key).split(":");
+          if (allowed(museumItem(id)) && sides.includes(side) && row.value?.type === "image/jpeg") {
+            loaded.set(row.key, row.value);
+          }
+          row.continue();
+        };
+      });
+      for (const [k, blob] of loaded) updateUrl(k, blob);
+    } catch {
+      db = null;
+      $("#devicePack").disabled = true;
+      $("#deviceStatus").textContent = "このブラウザーでは画像を保存できません。";
+      return;
+    }
+    updateList();
+    $("#devicePack").addEventListener("change", ({target}) => {
+      const file = target.files[0];
+      target.value = "";
+      if (file) apply(() => parsePack(file));
+    });
+    $("#deviceClear").addEventListener("click", () => {
+      if (confirm("取り込んだ画像をこのブラウザーからすべて削除しますか？")) {
+        apply(() => new Map([...urls.keys()].map(k => [k, null])), null, "取り込み画像を削除しました。");
+      }
+    });
+    const pane = $("#publicNoteImages");
+    pane.addEventListener("change", ({target}) => {
+      const side = target.dataset.deviceSide;
+      const item = museumItem($("#publicNoteDialog").dataset.itemId);
+      if (!sides.includes(side) || !allowed(item)) return;
+      const file = target.files[0];
+      target.value = "";
+      if (file) apply(async () => new Map([[key(item.id, side), await decode(file)]]), item);
+    });
+    pane.addEventListener("click", ({target}) => {
+      const side = target.dataset.deviceDelete;
+      const item = museumItem($("#publicNoteDialog").dataset.itemId);
+      if (get(item, side) && confirm("この画像をブラウザーから削除しますか？")) {
+        apply(() => new Map([[key(item.id, side), null]]), item, "画像を削除しました。");
+      }
+    });
+  }
+  return {init, get, controls, parsePack};
+})();
