@@ -65,3 +65,6 @@ Downloaded files retain their original SVG content. Simple geometric flags were 
 | `united-states-1912.svg` | [アメリカ合衆国の48星旗（1912–1959年）](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg)。Jacobolusによる作図 | パブリックドメイン |
 
 セルビア・モンテネグロの国家連合期（2003–2006年）には、[連邦共和国期から継承された青・白・赤の旗](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_(1992%E2%80%932006).svg)を `yugoslavia-1992.svg` で表示する。オーストリア連邦国（1934–1938年）には、[1934年憲法第3条](https://historisch-politische-bildung.at/themendossiers-zur-historisch-politischen-bildung/politische-festkultur/fachdidaktischer-teil/quellen/maiverfassung/)に記載された赤・白・赤の旗を `austria.svg` で表示する。
+
+- Ukrainian SSR, 1949–1991: [Wikimedia Commons, Flag of the Ukrainian Soviet Socialist Republic (1949–1991).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1949%E2%80%931991).svg), public domain according to the source's PD-Ukraine notice, original 2:1 SVG.
+- Ukraine, 1992 onward: `ukraine.svg` reproduces the blue and yellow horizontal bands from the existing `flag-ua` symbol in `country-flags.svg`.

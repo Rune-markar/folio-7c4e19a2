@@ -28,6 +28,7 @@ assert.match(app, /event\.target\.setPointerCapture\(event\.pointerId\)/, "国�
 assert.doesNotMatch(app, /svg\.setPointerCapture\(event\.pointerId\)/, "SVG全体でポインターを捕捉して国タップを失わない");
 assert.match(app, /addEventListener\("wheel"/, "ホイールで地図を拡大縮小できる");
 assert.match(app, /mapPointers\.size\s*===\s*2/, "2本指のピンチ操作を処理する");
+assert.match(styles, /\.map-territory\[data-map-feature-name\]\s*\{[^}]*pointer-events:\s*visibleFill/i, "国境線の太さで隣国のタップを奪わない");
 assert.match(styles, /\.world-map\s*\{[^}]*touch-action:\s*none/s, "スマホの地図ジェスチャーをブラウザへ渡さない");
 assert.match(readme, /1本指.*ピンチ.*拡大.*縮小/s, "地図操作をREADMEに記録する");
 

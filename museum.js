@@ -87,8 +87,12 @@ function museumLineage() {
   return `<section aria-labelledby="lineageTitle"><h3 id="lineageTitle">国家系譜図</h3>
     <ol class="museum-lineage">${nodes.map((regime) => {
       const edges = relations.filter((edge) => edge.fromId === regime.id);
+      const incoming = relations.filter(edge => edge.toId === regime.id &&
+        museumRegime(edge.fromId).countryId !== museum.countryId);
       const active = regime.id === museum.regimeId;
       return `<li class="museum-lineage-node${active ? " is-current" : ""}">
+        ${incoming.length ? `<ul class="museum-branches">${incoming.map(edge =>
+          `<li>${museumRegimeButton(museumRegime(edge.fromId))} <span>→ ${escapeHtml(edge.type)}</span></li>`).join("")}</ul>` : ""}
         ${museumRegimeButton(regime, { current: active })}
         <span class="museum-muted">${escapeHtml(regime.period)}</span>
         ${edges.length ? `<ul class="museum-branches">${edges.map((edge) => `<li><span>${escapeHtml(edge.type)} →</span> ${museumRegimeButton(museumRegime(edge.toId))}</li>`).join("")}</ul>` : ""}
@@ -113,7 +117,8 @@ function museumRegimeDetails(regime, events) {
     ${regime.atlasKeys.length ? `<div class="museum-actions">${museumAtlasButtons(regime.atlasKeys)}</div>` : "<p class='museum-muted'>対応する歴史地図は未登録です。</p>"}
     ${regimeEvents.length ? `<h4>関連する出来事</h4><ul>${regimeEvents.map(([id, event]) => `<li><a href="#event-${id}">${escapeHtml(event.title)}</a></li>`).join("")}</ul>` : ""}
     ${related.length ? `<h4>前後・関連の体制</h4><ul>${related.map((edge) => {
-      const direction = edge.fromId === regime.id ? "後続・接続" : "先行・接続";
+      const direction = edge.type === "連邦と構成共和国" ? "同時期" :
+        edge.fromId === regime.id ? "後続・接続" : "先行・接続";
       const other = museumRegime(edge.fromId === regime.id ? edge.toId : edge.fromId);
       return `<li>${escapeHtml(direction)} · ${escapeHtml(edge.type)} · ${museumRegimeButton(other)}${museumSources(edge.sourceIds)}</li>`;
     }).join("")}</ul>` : ""}

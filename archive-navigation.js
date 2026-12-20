@@ -80,7 +80,9 @@ function restoreViewSelection(p, saved, view) {
   appState.search = p.get("q") || "";
   appState.filters = emptyCollectionFilters();
   for (const key of Object.keys(appState.filters)) appState.filters[key] = p.get("f-" + key) || "";
-  appState.collectionAtlasEntry = historicalAtlas.find(entry => atlasScopeKey(entry) === p.get("scope")) || null;
+  const scope = p.get("scope");
+  appState.collectionAtlasEntry = scope && historicalAtlas.find(entry =>
+    atlasScopeKey(entry) === scope || legacyAtlasScopeKey(entry) === scope) || null;
   appState.layout = p.get("layout") === "table" ? "table" : "cards";
   appState.sort = ["year", "country"].includes(p.get("sort")) ? p.get("sort") : "";
   appState.limit = Math.min(Math.max(pageSize, appState.database.items.length), Math.max(pageSize, Number(p.get("limit")) || 0));

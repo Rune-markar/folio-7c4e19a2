@@ -224,6 +224,18 @@
     "ecb-atm-2002": [
       "欧州中央銀行 2002年1月2日の現金切替報告",
       "https://www.ecb.europa.eu/press/pr/date/2002/html/pr020102.de.html"
+    ],
+    "hu-independence": [
+      "米国国務省歴史局「ハンガリーの独立と外交関係」",
+      "https://history.state.gov/countries/hungary/summary/1000"
+    ],
+    "un-ukraine": [
+      "国連「ウクライナの旧国名」",
+      "https://www.un.org/en/node/123081"
+    ],
+    "nbu-reform": [
+      "ウクライナ国立銀行「通貨改革10周年記念号」1996年通貨改革令",
+      "https://visnyk.bank.gov.ua/archive/2006/%D0%A1%D0%BF%D0%B5%D1%86%D1%96%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9%20%D0%B2%D0%B8%D0%BF%D1%83%D1%81%D0%BA.pdf#page=124"
     ]
   },
   "countries": {
@@ -250,6 +262,14 @@
     "yugoslavia": [
       "ユーゴスラビア",
       "社会主義連邦の解体と後継諸国への分岐を、ディナールや独立後の紙幣からたどります。"
+    ],
+    "hungary": [
+      "ハンガリー",
+      "オーストリア＝ハンガリー帝国の解体と、戦後のペンゲーからフォリントへの転換をたどります。"
+    ],
+    "ukraine": [
+      "ウクライナ",
+      "ソ連の構成共和国だった時期と、独立後の通貨改革をたどります。"
     ]
   },
   "regimes": [
@@ -689,7 +709,9 @@
       "sourceIds": [
         "un-yu"
       ],
-      "atlasKeys": [],
+      "atlasKeys": [
+        "croatia-dinar"
+      ],
       "noteIds": [
         "hr-10-1991",
         "hr-200-1991",
@@ -738,6 +760,60 @@
       "atlasKeys": [
         "north-macedonia-denar-1992",
         "north-macedonia-denar-2018"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "hu-republic",
+      "countryId": "hungary",
+      "name": "ハンガリー共和国（1946年）",
+      "period": "1946年の通貨改革",
+      "flag": "flags/hungary-1946.svg",
+      "flagCaption": "1946–1949年の旗",
+      "description": "第一次世界大戦末にオーストリア＝ハンガリー帝国が解体しました。その後、ハンガリーで使われたペンゲーは第二次世界大戦後に急激に価値を失い、1946年8月にフォリントが導入されました。",
+      "sourceIds": [
+        "hu-independence",
+        "hungarian-pengo",
+        "hungarian-forint"
+      ],
+      "atlasKeys": [
+        "hungary-1946"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "ua-ssr",
+      "countryId": "ukraine",
+      "name": "ウクライナ・ソビエト社会主義共和国",
+      "period": "ソ連構成共和国時代（地図は1965年）",
+      "flag": "flags/ukrainian-ssr.svg",
+      "flagCaption": "1949–1991年の旗",
+      "description": "ウクライナSSRはソビエト連邦の構成共和国でした。当時のルーブル券はソ連共通の紙幣として、連邦の資料に収録しています。",
+      "sourceIds": [
+        "un-ukraine",
+        "ussr",
+        "ukraine-reform"
+      ],
+      "atlasKeys": [
+        "ukraine-ssr"
+      ],
+      "noteIds": []
+    },
+    {
+      "id": "ua-independent",
+      "countryId": "ukraine",
+      "name": "独立後のウクライナ",
+      "period": "1991年以降",
+      "flag": "flags/ukraine.svg",
+      "flagCaption": "1992年以降の旗",
+      "description": "1991年8月に独立を宣言しました。収蔵する1・2フリヴニャ券には1992年と記されていますが、通貨改革で流通が始まったのは1996年9月です。",
+      "sourceIds": [
+        "un-ukraine",
+        "ukraine-reform",
+        "nbu-reform"
+      ],
+      "atlasKeys": [
+        "ukraine-hryvnia"
       ],
       "noteIds": []
     }
@@ -960,6 +1036,33 @@
       "sourceIds": [
         "un-yu"
       ]
+    },
+    {
+      "fromId": "at-empire",
+      "toId": "hu-republic",
+      "type": "帝国解体後のハンガリー（1946年の収蔵期）",
+      "sourceIds": [
+        "hu-independence",
+        "hungarian-forint"
+      ]
+    },
+    {
+      "fromId": "ru-soviet",
+      "toId": "ua-ssr",
+      "type": "連邦と構成共和国",
+      "sourceIds": [
+        "ussr",
+        "un-ukraine"
+      ]
+    },
+    {
+      "fromId": "ua-ssr",
+      "toId": "ua-independent",
+      "type": "独立・国名変更",
+      "sourceIds": [
+        "un-ukraine",
+        "ussr"
+      ]
     }
   ],
   "currencies": {
@@ -1055,6 +1158,26 @@
       "atlasKeys": [
         "yugoslavia-federal-dinar"
       ]
+    },
+    "pengo": {
+      "name": "ペンゲー",
+      "atlasKeys": [
+        "hungary-1946"
+      ]
+    },
+    "forint": {
+      "name": "フォリント",
+      "atlasKeys": []
+    },
+    "hryvnia": {
+      "name": "フリヴニャ",
+      "atlasKeys": [
+        "ukraine-hryvnia"
+      ]
+    },
+    "karbovanets": {
+      "name": "ウクライナ・カルボヴァネツィ",
+      "atlasKeys": []
     }
   },
   "events": {
@@ -1611,6 +1734,78 @@
       "referenceIds": [],
       "regimeIds": [
         "de-weimar"
+      ]
+    },
+    "hu-forint": {
+      "countryId": "hungary",
+      "date": "1946-08-01",
+      "category": "通貨改革",
+      "title": "フォリントの導入",
+      "description": "ハンガリーはインフレが進んだペンゲーに代えてフォリントを導入しました。",
+      "sourceIds": [
+        "hungarian-forint",
+        "hungarian-pengo"
+      ],
+      "beforeIds": [
+        "pengo"
+      ],
+      "afterIds": [
+        "forint"
+      ],
+      "exchange": "",
+      "noteIds": [
+        "sheet-hu-1946",
+        "hu-10000b-1946"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "hu-republic"
+      ]
+    },
+    "ua-independence": {
+      "countryId": "ukraine",
+      "date": "1991-08-24",
+      "category": "独立",
+      "title": "ウクライナの独立宣言",
+      "description": "国連ではウクライナ・ソビエト社会主義共和国からウクライナへと名称が変わりました。",
+      "sourceIds": [
+        "un-ukraine",
+        "ussr"
+      ],
+      "beforeIds": [],
+      "afterIds": [],
+      "exchange": "",
+      "noteIds": [],
+      "referenceIds": [],
+      "regimeIds": [
+        "ua-ssr",
+        "ua-independent"
+      ]
+    },
+    "ua-reform": {
+      "countryId": "ukraine",
+      "date": "1996-09-02",
+      "category": "通貨改革",
+      "title": "フリヴニャの流通開始",
+      "description": "通貨改革で新しいフリヴニャ券が流通し始めました。券面に記された年と流通開始年を区別します。",
+      "sourceIds": [
+        "nbu-reform",
+        "ukraine-reform"
+      ],
+      "beforeIds": [
+        "karbovanets"
+      ],
+      "afterIds": [
+        "hryvnia"
+      ],
+      "exchange": "",
+      "noteIds": [
+        "ua-1-1992",
+        "ua-2-1992"
+      ],
+      "referenceIds": [],
+      "regimeIds": [
+        "ua-independent"
       ]
     }
   },

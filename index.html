@@ -98,12 +98,13 @@ layout: none
                   <button class="picker-scroll-button" type="button" data-scroll-target="countrySymbols" data-scroll-direction="1" aria-label="次の国名を表示">›</button>
                 </div>
               </div>
+              <nav class="country-relations" id="atlasRelations" aria-label="国と体制のつながり" hidden></nav>
               <p class="atlas-next-step" id="atlasNextStep" role="status"></p>
 
               <div class="atlas-stage">
                 <div class="map-copy">
                   <p class="map-overline" id="mapOverline">BORDERLESS WORLD</p>
-                  <h4 class="map-country-heading"><span class="map-country-label"><span class="country-flag" id="mapCountryFlag" hidden></span><span id="mapCountryName">国名・通貨を選択してください</span></span><small id="mapCountryNative" hidden></small></h4>
+                  <h4 class="map-country-heading"><span class="map-country-label"><span class="country-flag" id="mapCountryFlag" hidden></span><span id="mapCountryName" tabindex="-1">国名・通貨を選択してください</span></span><small id="mapCountryNative" hidden></small></h4>
                   <div class="map-facts" id="mapFacts" hidden>
                     <p><span>当時の通貨</span><strong id="mapCurrency"></strong></p>
                   </div>
@@ -229,6 +230,7 @@ layout: none
               <strong id="collectionAtlasLabel"></strong>
               <button class="museum-link" type="button" id="clearAtlasScope">全収蔵資料から検索</button>
             </div>
+            <nav class="country-relations" id="collectionRelations" aria-label="関連する国と体制の収蔵資料" hidden></nav>
             <div class="collection-order"><label>並べ替え <select id="sortCollection"><option value="">標準順</option><option value="year">年代順</option><option value="country">国・体制順</option></select></label><span id="collectionRange"></span></div>
             <div class="collection-grid" id="collectionGrid"></div>
             <button class="button button-light" id="moreItems" hidden></button>

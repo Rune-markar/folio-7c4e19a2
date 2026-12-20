@@ -13,6 +13,7 @@ const appState = {
   atlasCountry: "",
   atlasCurrency: "",
   collectionAtlasEntry: null,
+  lineageOrigin: null,
   filters: emptyCollectionFilters()
 };
 
@@ -71,7 +72,7 @@ const historicalAtlas = [
   { era: "1966", label: "1966", period: "フラン／新フラン", mapYear: 1966, featureNames: ["France"], country: "フランス共和国", officialName: "フランス共和国（第五共和政）", nativeName: "République française", currency: "フランス・フラン（収蔵資料に新フラン表記を含む）", pickerCurrency: "フラン／新フラン", currencyFamily: "france", currencyKey: "france-franc-1966", currencyOrder: 4, regimeLabel: "第五共和政", flag: "/flags/france-1946.svg", flagAlt: "1966年当時のフランス国旗", flagPeriod: "1794–現在", short: "フランス", detail: "1958年憲法による第五共和政下で通貨制度の安定が進み、旧額面との区別から「新フラン」の呼称もなお見られた時代。" },
   { era: "1965", label: "1965", period: "新フラン", mapYear: 1965, featureNames: ["France"], country: "フランス共和国", officialName: "フランス共和国（第五共和政）", nativeName: "République française", currency: "新フラン", currencyFamily: "france", currencyKey: "france-new-franc-1965", currencyOrder: 3, regimeLabel: "第五共和政", flag: "/flags/france-1946.svg", flagAlt: "1965年当時のフランス国旗", flagPeriod: "1794–現在", short: "フランス", detail: "1958年憲法による第五共和政下、1960年の通貨改革で100旧フランを1新フランとした後の通貨。" },
   { era: "1947", label: "1947", period: "戦後のザール", mapYear: 1947, mapLegend: "1947年境界資料・ザール位置資料", featureNames: ["Saar Protectorate"], country: "ザール保護領", currency: "ザールマルク", flag: "/flags/saar-1947.svg", flagAlt: "1947年から1956年のザール保護領旗", flagPeriod: "1947–1956", short: "ザール", detail: "フランス管理下でドイツ通貨圏から切り離され、1947年6月に短命なザールマルクが導入された過渡期。位置表示には現在のザールラント境界を参照しています。" },
-  { era: "1946", label: "1946", period: "戦後復興", mapYear: 1946, featureNames: ["Hungary"], country: "ハンガリー", officialName: "ハンガリー共和国", currency: "ペンゲー → フォリント（1946年8月1日）", flag: "/flags/hungary-1946.svg", flagAlt: "1946年から1949年のハンガリー共和国旗", flagPeriod: "1946–1949", short: "ハンガリー", detail: "史上屈指のハイパーインフレーションを経て、フォリントへ転換した年。" },
+  { era: "1946", label: "1946", period: "戦後復興", mapYear: 1946, featureNames: ["Hungary"], country: "ハンガリー", currencyKey: "hungary-1946", officialName: "ハンガリー共和国", currency: "ペンゲー → フォリント（1946年8月1日）", flag: "/flags/hungary-1946.svg", flagAlt: "1946年から1949年のハンガリー共和国旗", flagPeriod: "1946–1949", short: "ハンガリー", detail: "史上屈指のハイパーインフレーションを経て、フォリントへ転換した年。" },
   { era: "1946", label: "1946", period: "戦後フラン", mapYear: 1946, featureNames: ["France"], country: "フランス共和国", officialName: "フランス共和国（臨時政府 → 第四共和政）", nativeName: "République française", currency: "フランス・フラン", currencyFamily: "france", currencyKey: "france-franc-1946", currencyOrder: 2, regimeLabel: "臨時政府 → 第四共和政", flag: "/flags/france-1946.svg", flagAlt: "1946年当時のフランス国旗", flagPeriod: "1946年仕様", short: "フランス", detail: "1946年はフランス共和国臨時政府から、10月27日の憲法施行による第四共和政へ移行した年。復興期の社会をフラン紙幣が支えました。" },
   { era: "1943", label: "1943", period: "占領期フラン", mapYear: 1943, mapOverline: "1943 · OCCUPIED FRANCE", mapLegend: "1943年7月1日・フランス外郭（支配域ではありません）", mapBoundaryLabel: "フランス本土の外郭", mapControl: "全土占領下：大部分はドイツ軍、南東部・コルシカはイタリア軍", mapLabel: "ヴィシー政府所在地", markerCoordinates: [3.4242, 46.126], territoryMode: "outline-only", featureNames: ["France"], country: "フランス共和国", officialName: "フランス国（ヴィシー政権）", nativeName: "État français", currency: "フランス・フラン", currencyFamily: "france", currencyKey: "france-franc-1943", currencyOrder: 1, regimeLabel: "ヴィシー政権", flag: "/flags/france-1946.svg", flagAlt: "1943年当時に用いられたフランス三色旗", flagPeriod: "1794–現在", short: "フランス", detail: "1943年7月1日にはフランス本土全域が枢軸軍の占領下にあり、ヴィシー政府に独立した実効支配域はありませんでした。地図の金色線はフランスの外郭であり、ヴィシー政権の領土を示すものではありません。" },
   { era: "1940", label: "1924–1948", period: "ライヒスマルク", eraPeriod: "戦時ドイツ", mapYear: 1940, mapLegend: "1940年境界資料（通貨期 1924–1948）", featureNames: ["Germany (Prussia)"], country: "ナチス・ドイツ", officialName: "ドイツ国（ナチス政権）", nativeName: "Deutsches Reich", currency: "ライヒスマルク（Reichsmark）", currencyFamily: "germany", currencyKey: "germany-reichsmark", currencyOrder: 4, regimeLabel: "ヴァイマル共和国 → ナチス・ドイツ", flag: "/flags/germany-1935.svg", flagAlt: "1935年から1945年のドイツ国旗", flagPeriod: "1935–1945", short: "ナチス・ドイツ", detail: "1924年に導入されたライヒスマルクは、ヴァイマル共和国からナチス・ドイツを経て1948年まで使われました。政治体制では分割せず、ひとつの通貨期として表示しています。" },
@@ -108,7 +109,7 @@ const historicalAtlas = [
   { era: "1988", label: "1988", period: "人民共和国末期の第3ズウォティ", mapYear: 1987, mapLegend: "1987年境界資料（収蔵紙幣は1988年）", featureNames: ["Poland"], country: "ポーランド", officialName: "ポーランド人民共和国", currency: "第3ズウォティ", flagPeriod: "1980–1990", short: "ポーランド", detail: "社会主義体制末期に流通した旧ズウォティ紙幣の時期。" },
   { era: "1991", label: "1991", period: "旧レウ末期", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1991年）", featureNames: ["Rumania"], country: "ルーマニア", officialName: "ルーマニア", currency: "旧レウ", currencyFamily: "romania", currencyKey: "romania-old-leu", currencyOrder: 1, regimeLabel: "体制転換後のルーマニア", flagPeriod: "1989–現在", short: "ルーマニア", detail: "社会主義政権崩壊後、デノミネーション前の旧レウが流通した時期。" },
   { era: "2005", label: "2005–現在", period: "新レウ", mapYear: 2018, mapLegend: "2018年境界資料（2005年デノミネーション）", featureNames: ["Rumania"], country: "ルーマニア", officialName: "ルーマニア", currency: "新レウ", currencyFamily: "romania", currencyKey: "romania-new-leu", currencyOrder: 2, regimeLabel: "現代ルーマニア", flagPeriod: "1989–現在", short: "ルーマニア", detail: "2005年に1万旧レウを1新レウとしたデノミネーション後の通貨期。" },
-  { era: "1992", label: "1992", period: "独立後のクーポン／フリヴニャ", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1992年）", featureNames: ["Ukraine"], country: "ウクライナ", officialName: "ウクライナ", currency: "フリヴニャ（1992年銘）", flagPeriod: "1992–現在", short: "ウクライナ", detail: "ソ連解体後、独自通貨制度を整えていった独立初期の紙幣。" },
+  { era: "1992", label: "1992", period: "独立後のクーポン／フリヴニャ", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1992年）", featureNames: ["Ukraine"], country: "ウクライナ", currencyKey: "ukraine-hryvnia", officialName: "ウクライナ", currency: "フリヴニャ（1992年銘）", flagPeriod: "1992–現在", short: "ウクライナ", detail: "独立前のウクライナ・ソビエト社会主義共和国はソ連の構成共和国でした。収蔵券は1992年銘で、フリヴニャの流通開始は1996年です。" },
   { era: "1992", label: "1992–1999", period: "旧ベラルーシ・ルーブル", mapYear: 1993, mapLegend: "1993年境界資料（1992年発行）", featureNames: ["Belarus (Byelorussia)"], country: "ベラルーシ", officialName: "ベラルーシ共和国", currency: "旧ベラルーシ・ルーブル", currencyFamily: "belarus", currencyKey: "belarus-first-ruble", currencyOrder: 1, regimeLabel: "独立初期のベラルーシ", flagPeriod: "1991–1995", short: "ベラルーシ", detail: "ソ連解体後に導入された最初のベラルーシ・ルーブル紙幣の時期。" },
   { era: "2000", label: "2000–2016", period: "第2ベラルーシ・ルーブル", mapYear: 2018, mapLegend: "2018年境界資料（2000年デノミネーション）", featureNames: ["Belarus (Byelorussia)"], country: "ベラルーシ", officialName: "ベラルーシ共和国", currency: "第2ベラルーシ・ルーブル", currencyFamily: "belarus", currencyKey: "belarus-second-ruble", currencyOrder: 2, regimeLabel: "ベラルーシ共和国", flagPeriod: "1995–2012", short: "ベラルーシ", detail: "2000年のデノミネーションで導入され、2016年の再デノミネーションまで使われた通貨期。" },
   { era: "1981", label: "1981–1992", period: "社会主義期トゥグルグ", mapYear: 1983, mapLegend: "1983年境界資料（収蔵紙幣は1981年）", featureNames: ["Mongolia"], country: "モンゴル", officialName: "モンゴル人民共和国", currency: "トゥグルグ", currencyFamily: "mongolia", currencyKey: "mongolia-socialist-tugrik", currencyOrder: 1, regimeLabel: "モンゴル人民共和国", flagPeriod: "1945–1992", short: "モンゴル", detail: "社会主義体制下でスフバートルと国家図像を用いたトゥグルグ紙幣の時期。" },
@@ -119,7 +120,18 @@ const historicalAtlas = [
   { era: "2010", label: "1993–現在", period: "モルドバ・レウ", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2010年）", featureNames: ["Moldova"], country: "モルドバ", officialName: "モルドバ共和国", currency: "モルドバ・レウ", flagPeriod: "1990–現在", short: "モルドバ", detail: "独立後に導入されたモルドバ・レウの通貨期。" },
   { era: "2010", label: "1966–現在", period: "ケニア・シリング", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2010年）", featureNames: ["Kenya"], country: "ケニア", officialName: "ケニア共和国", currency: "ケニア・シリング", flag: "/flags/kenya.svg", flagAlt: "ケニア共和国国旗", flagPeriod: "1963–現在", short: "ケニア", detail: "独立後のケニアで、1966年に導入されたケニア・シリングが流通する通貨期。収蔵品は2010年銘です。" },
   { era: "2010", label: "1931–現在", period: "ホンジュラス・レンピラ", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2010年）", featureNames: ["Honduras"], country: "ホンジュラス", officialName: "ホンジュラス共和国", currency: "レンピラ", flagPeriod: "1949–現在", short: "ホンジュラス", detail: "1931年に導入されたレンピラの通貨期。収蔵品は2010年5月6日付の1レンピラ券です。" },
-  { era: "1961", label: "1961–1991", period: "ソビエト・ルーブル", mapYear: 1965, mapLegend: "1965年境界資料（収蔵紙幣は1961年）", featureNames: ["Russia (Soviet Union)"], country: "ソビエト連邦", officialName: "ソビエト社会主義共和国連邦", currency: "ソビエト・ルーブル", currencyFamily: "russia", currencyKey: "russia-soviet-ruble", currencyOrder: 1, regimeLabel: "ソビエト連邦", flag: "/flags/soviet-union.svg", flagAlt: "ソビエト連邦国旗", flagPeriod: "1955–1991", short: "ロシア地域", detail: "1961年通貨改革後のルーブル券。1・3・5ルーブルを同じ通貨期にまとめています。" },
+  { era: "1961", label: "1961–1991", period: "ソビエト・ルーブル", mapYear: 1965, mapLegend: "1965年境界資料（収蔵紙幣は1961年）", featureNames: ["Russia (Soviet Union)"], country: "ソビエト連邦", officialName: "ソビエト社会主義共和国連邦", currency: "ソビエト・ルーブル", currencyFamily: "russia", currencyKey: "russia-soviet-ruble", currencyOrder: 1, regimeLabel: "ソビエト連邦", flag: "/flags/soviet-union.svg", flagAlt: "ソビエト連邦国旗", flagPeriod: "1955–1991", short: "ソビエト連邦", detail: "1961年通貨改革後のルーブル券。1・3・5ルーブルを同じ通貨期にまとめています。" },
+  {
+    era: "1961", label: "1961–1991", period: "ソ連構成共和国時代", mapYear: 1965,
+    country: "ウクライナSSR", officialName: "ウクライナ・ソビエト社会主義共和国",
+    currencyKey: "ukraine-ssr", memberOf: "russia-soviet-ruble", currency: "ソビエト・ルーブル（連邦共通）",
+    flag: "/flags/ukrainian-ssr.svg", flagAlt: "ウクライナ・ソビエト社会主義共和国旗", flagPeriod: "1949–1991",
+    featureNames: ["Russia (Soviet Union)"], territoryMode: "outline-only", markerCoordinates: [30.52, 50.45],
+    mapLabel: "キーウ", mapBoundaryLabel: "ソ連の外郭・キーウの位置",
+    mapLegend: "1965年境界資料（共和国境界なし）",
+    mapDescription: "1965年のソ連の外郭とキーウの位置。ウクライナSSRの境界は表示していません。",
+    detail: "ウクライナ・ソビエト社会主義共和国はソ連の構成共和国でした。1961年の通貨改革後の時期を示しています。共通のルーブル券はソビエト連邦の収蔵資料で見られます。"
+  },
   { era: "1994", label: "1994", period: "沿ドニエストル・ルーブル", mapYear: 1993, mapLegend: "1993年境界資料・ティラスポリ位置表示（収蔵紙幣は1994年）", mapBoundaryLabel: "モルドバ外郭・沿ドニエストル位置", territoryMode: "outline-only", featureNames: ["Moldova"], markerCoordinates: [29.638, 46.84], country: "沿ドニエストル", officialName: "沿ドニエストル・モルドバ共和国（未承認）", currency: "沿ドニエストル・ルーブル", currencyFamily: "transnistria", currencyKey: "transnistria-ruble-1994", currencyOrder: 1, regimeLabel: "未承認地域の初期通貨", flag: "/flags/transnistria.svg", flagAlt: "沿ドニエストルの旗", flagPeriod: "2000–現在", short: "沿ドニエストル", detail: "国際的承認を受けない沿ドニエストル当局が発行する地域通貨。地図はモルドバ外郭とティラスポリの位置を示します。" },
   { era: "1991", label: "1991", period: "ソマリア・シリング", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1991年）", featureNames: ["Somalia"], country: "ソマリア", officialName: "ソマリア民主共和国末期", currency: "ソマリア・シリング", flagPeriod: "1954–現在", short: "ソマリア", detail: "中央政府崩壊と内戦開始の転換期にあたる1991年銘の50シリング券。" },
   { era: "2011", label: "2011", period: "ブルンジ・フラン", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2011年）", featureNames: ["Burundi"], country: "ブルンジ", officialName: "ブルンジ共和国", currency: "ブルンジ・フラン", flagPeriod: "1982–現在", short: "ブルンジ", detail: "ブルンジ共和国銀行が発行した2011年11月1日付の100フラン券。" },
@@ -143,7 +155,7 @@ const historicalAtlas = [
   { era: "2012", label: "2012", period: "マンデラ・シリーズ", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2012年）", featureNames: ["South Africa"], country: "南アフリカ共和国", currency: "ランド", flagPeriod: "1994–現在", short: "南アフリカ", detail: "2012年マンデラ・シリーズの100ランド券。" },
   { era: "2006", label: "2006", period: "縦型テンゲ", mapYear: 2018, mapLegend: "2018年境界資料（収蔵紙幣は2006年）", featureNames: ["Kazakhstan"], country: "カザフスタン", currency: "テンゲ", flagPeriod: "1992–現在", short: "カザフスタン", detail: "2006年シリーズの200テンゲ券。" },
   { era: "1994", label: "1994–1999", period: "独立後スム", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1994・1999年）", featureNames: ["Uzbekistan"], country: "ウズベキスタン", currency: "スム", flagPeriod: "1991–現在", short: "ウズベキスタン", detail: "5・100・500スム券。" },
-  { era: "1991", label: "1991–1993", period: "クロアチア・ディナール", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1991・1993年）", featureNames: ["Croatia"], country: "クロアチア", currency: "クロアチア・ディナール", flagPeriod: "1990–現在", short: "クロアチア", detail: "独立時の暫定通貨4額面。" },
+  { era: "1991", label: "1991–1993", period: "クロアチア・ディナール", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1991・1993年）", featureNames: ["Croatia"], country: "クロアチア", currencyKey: "croatia-dinar", currency: "クロアチア・ディナール", flagPeriod: "1990–現在", short: "クロアチア", detail: "ユーゴスラビア社会主義連邦共和国から独立した後の暫定通貨。1992年成立のユーゴスラビア連邦共和国には属していません。" },
   { era: "1992", label: "1992", period: "独立時デナル", mapYear: 1993, mapLegend: "1993年境界資料（収蔵紙幣は1992年）", featureNames: ["Macedonia (FYROM/North Macedonia)"], country: "北マケドニア", officialName: "マケドニア共和国", currency: "デナル（1992年券）", currencyFamily: "north-macedonia", currencyKey: "north-macedonia-denar-1992", currencyOrder: 1, regimeLabel: "独立初期のマケドニア共和国", flag: "/flags/macedonia-1992.svg", flagAlt: "1992年から1995年のマケドニア共和国旗", flagPeriod: "1992–1995", short: "マケドニア", detail: "独立初期の10デナル券。当時の国号と後の北マケドニアへの連続を分けて記録する。" },
   { era: "2018", label: "2018", period: "ポリマー・デナル", mapYear: 2018, featureNames: ["Macedonia (FYROM/North Macedonia)"], country: "北マケドニア", officialName: "マケドニア共和国（当時）", currency: "デナル（ポリマー券）", currencyFamily: "north-macedonia", currencyKey: "north-macedonia-denar-2018", currencyOrder: 2, regimeLabel: "国名変更前のマケドニア共和国", flagPeriod: "1995–現在", short: "マケドニア", detail: "2018年の10デナル・ポリマー券。2019年の国名変更前の発行である。" },
   { era: "1993", label: "1993", period: "独立時トゥイン", mapYear: 1993, featureNames: ["Kyrgyz Republic"], country: "キルギス", currency: "トゥイン", flagPeriod: "1992–2023", short: "キルギス", detail: "ソム導入時の1・10トゥイン券。" },
@@ -181,7 +193,7 @@ const atlasCollectionScopes = new Map([
   ["france-new-franc-1965", ["sheet-fr-5-1965"]],
   ["france-franc-1946", []],
   ["ザール保護領\u00001947\u0000ザールマルク", ["sheet-saar-5-1947"]],
-  ["ハンガリー\u00001946\u0000ペンゲー → フォリント（1946年8月1日）", ["sheet-hu-1946", "hu-10000b-1946"]],
+  ["hungary-1946", ["sheet-hu-1946", "hu-10000b-1946"]],
   ["france-franc-1943", ["sheet-fr-5-1943"]],
   ["brazil-cruzeiro-1942", ["br-5-1964"]],
   ["germany-reichsmark", []],
@@ -215,7 +227,7 @@ const atlasCollectionScopes = new Map([
   ["yugoslavia-sfr-dinar", ["yu-10-1981", "yu-20-1981", "yu-50-1981"]],
   ["ポーランド\u00001988\u0000第3ズウォティ", ["pl-50-1988", "pl-100-1988"]],
   ["romania-old-leu", ["ro-500-1991"]], ["romania-new-leu", ["ro-1-2005"]],
-  ["ウクライナ\u00001992\u0000フリヴニャ（1992年銘）", ["ua-1-1992", "ua-2-1992"]],
+  ["ukraine-hryvnia", ["ua-1-1992", "ua-2-1992"]],
   ["belarus-first-ruble", ["by-100-1992"]],
   ["belarus-second-ruble", ["by-50-2000", "by-100-2000", "by-500-2000", "by-1000-2000"]],
   ["mongolia-socialist-tugrik", ["mn-10-1981", "mn-20-1981", "mn-50-1981"]],
@@ -226,6 +238,7 @@ const atlasCollectionScopes = new Map([
   ["モルドバ\u00002010\u0000モルドバ・レウ", ["md-1-2010"]],
   ["ケニア\u00002010\u0000ケニア・シリング", ["ke-50-2010"]]
   ,["ホンジュラス\u00002010\u0000レンピラ", ["hn-1-2010"]]
+  ,["ukraine-ssr", []]
   ,["russia-soviet-ruble", ["su-1-1961", "su-3-1961", "su-5-1961"]]
   ,["transnistria-ruble-1994", ["pmr-1-1994", "pmr-5-1994", "pmr-10-1994"]]
   ,["ソマリア\u00001991\u0000ソマリア・シリング", ["so-50-1991"]]
@@ -251,7 +264,7 @@ const atlasCollectionScopes = new Map([
   ,["エリトリア\u00001997\u0000ナクファ", ["er-1-1997", "er-10-1997"]]
   ,["カザフスタン\u00002006\u0000テンゲ", ["kz-200-2006"]]
   ,["ウズベキスタン\u00001994\u0000スム", ["uz-5-1994", "uz-100-1994", "uz-500-1999"]]
-  ,["クロアチア\u00001991\u0000クロアチア・ディナール", ["hr-10-1991", "hr-200-1991", "hr-50000-1993", "hr-100000-1993"]]
+  ,["croatia-dinar", ["hr-10-1991", "hr-200-1991", "hr-50000-1993", "hr-100000-1993"]]
   ,["north-macedonia-denar-1992", ["mk-10-1992"]]
   ,["north-macedonia-denar-2018", ["mk-10-2018"]]
   ,["キルギス\u00001993\u0000トゥイン", ["kg-1tyiyn-1993", "kg-10tyiyn-1993"]]
@@ -288,6 +301,8 @@ const atlasRegionOverrides = new Map([
   ["ベラルーシ", "東ヨーロッパ"],
   ["モルドバ", "東ヨーロッパ"],
   ["ウクライナ", "東ヨーロッパ"],
+  ["ウクライナSSR", "東ヨーロッパ"],
+  ["ソビエト連邦", "ソ連圏"],
   ["モンゴル", "東アジア"],
   ["香港", "東アジア"],
   ["朝鮮民主主義人民共和国", "東アジア"],
@@ -317,6 +332,7 @@ const atlasRegionViews = new Map([
   ["イベリア半島", [-11, 35, 5, 45]],
   ["バルカン半島", [12, 34, 31, 48]],
   ["ロシア構成国", [19, 40, 180, 82]],
+  ["ソ連圏", [19, 35, 180, 82]],
   ["アフリカ", [-20, -36, 55, 38]]
 ]);
 const centralAsiaMapFeatureNames = new Set(["Afghanistan", "Armenia", "Azerbaijan", "Georgia", "Kazakhstan", "Kyrgyz Republic", "Tajikistan", "Turkmenistan", "Uzbekistan"]);
@@ -440,7 +456,11 @@ function atlasPickerKey(entry) {
 }
 
 function atlasScopeKey(entry) {
-  return entry.currencyKey || `${entry.country}\u0000${entry.era}\u0000${entry.currency}`;
+  return entry.currencyKey || legacyAtlasScopeKey(entry);
+}
+
+function legacyAtlasScopeKey(entry) {
+  return `${entry.country}\u0000${entry.era}\u0000${entry.currency}`;
 }
 
 const atlasItemsByScope = new Map();
@@ -542,9 +562,11 @@ function persistAtlasSelection() {
 
 function selectAtlasEntry(entry) {
   if (!entry) return;
+  appState.lineageOrigin = null;
   setAtlasEntry(entry);
   persistAtlasSelection();
   renderDashboard();
+  if (mobileAtlasLayout.matches && !$("#atlasRelations").hidden) $(".world-map-wrap").scrollIntoView({ block: "nearest" });
 }
 
 function selectAtlasRegion(era, region) {
@@ -604,11 +626,83 @@ function placeAtlasMap() {
   const action = $("#viewCountryCollection");
   if (mobileAtlasLayout.matches) {
     $(".atlas-heading").before(map);
-    map.after(action);
+    map.after(action, $("#atlasRelations"));
   } else {
     $(".atlas-stage").append(map);
     $("#mapFacts").after(action);
+    $(".country-picker").after($("#atlasRelations"));
   }
+}
+
+// These paths compare issuing authorities across countries. Currency families stay
+// independent, and a shared predecessor keeps just one collection scope.
+const atlasPredecessors = new Map([
+  ["ハンガリー", ["austria-hungary-krone"]],
+  ["オーストリア共和国", ["austria-hungary-krone"]],
+  ["クロアチア", ["yugoslavia-sfr-dinar"]],
+  ["北マケドニア", ["yugoslavia-sfr-dinar"]],
+  ["ユーゴスラビア連邦共和国", ["yugoslavia-sfr-dinar"]],
+  ["ウクライナ", ["ukraine-ssr"]],
+  ...["ロシア連邦", "ベラルーシ", "モルドバ", "カザフスタン", "キルギス",
+    "タジキスタン", "トルクメニスタン", "ウズベキスタン"].map(country => [country, ["russia-soviet-ruble"]])
+]);
+
+function atlasRelations(entry) {
+  if (!entry) return [];
+  const previous = (atlasPredecessors.get(entry.country) || [])
+    .map(key => historicalAtlas.find(item => item.currencyKey === key)).filter(Boolean);
+  const groups = [];
+  if (previous.length) groups.push(["前身国・旧体制", previous]);
+  // Membership is simultaneous, not a second chronological step.
+  const unionKeys = new Set([entry, ...previous].map(item => item.memberOf).filter(Boolean));
+  const unions = historicalAtlas.filter(item => unionKeys.has(item.currencyKey));
+  if (unions.length) groups.push(["当時の連邦", unions]);
+  const members = historicalAtlas.filter(item => item.memberOf && item.memberOf === entry.currencyKey);
+  if (members.length) groups.push(["当時の構成共和国", members]);
+  const earlierKeys = new Set([entry, ...members].map(item => item.currencyKey).filter(Boolean));
+  const next = historicalAtlas.filter(item =>
+    atlasPredecessors.get(item.country)?.some(key => earlierKeys.has(key)));
+  if (next.length) groups.push(["後継国・独立後", next]);
+  return groups;
+}
+
+function renderAtlasRelations(container, entry, collection = false) {
+  const groups = atlasRelations(entry);
+  container.hidden = !groups.length;
+  container.dataset.origin = historicalAtlas.indexOf(entry);
+  container.innerHTML = groups.map(([title, entries]) => {
+    const origin = appState.lineageOrigin;
+    const ordered = entries.includes(origin) ? [origin, ...entries.filter(item => item !== origin)] : entries;
+    const choices = ordered.map(item => {
+      const count = atlasCollectionCount(item);
+      const action = collection && count ? "collection" : "map";
+      const name = atlasPickerCountryName(item);
+      const caption = action === "collection" ? `${item.label} · ${count}件を見る` :
+        `${item.mapYear}年の地図${collection ? "" : " · " + count + "件収蔵"}`;
+      return `<button type="button" data-related-${action}="${historicalAtlas.indexOf(item)}">
+        <span class="country-flag">${atlasFlagMarkup(item)}</span>
+        <span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(caption)}</small></span>
+      </button>`;
+    });
+    const extra = choices.length > 2
+      ? `<details><summary>ほかの国・時期（${choices.length - 2}）</summary><div>${choices.slice(2).join("")}</div></details>`
+      : "";
+    return `<div class="lineage-group" role="group" aria-label="${title}"><h5>${title}</h5><div>${choices.slice(0, 2).join("")}${extra}</div></div>`;
+  }).join("");
+  if (groups.length && collection) {
+    container.insertAdjacentHTML("beforeend", `<button type="button" class="museum-link" data-related-map="${historicalAtlas.indexOf(entry)}">${escapeHtml(atlasPickerCountryName(entry))}の地図を見る →</button>`);
+  }
+}
+
+function showAtlasCollection(entry) {
+  if (!entry || !atlasCollectionCount(entry)) return;
+  appState.search = "";
+  appState.limit = pageSize;
+  appState.collectionAtlasEntry = entry;
+  appState.filters = emptyCollectionFilters();
+  $("#globalSearch").value = "";
+  $("#collectionFilterPanel").open = false;
+  switchView("collection");
 }
 
 function renderCurrencyChronology(entry) {
@@ -635,10 +729,6 @@ function renderCurrencyChronology(entry) {
   requestAnimationFrame(() => {
     const active = $(".currency-era.is-active", list);
     if (!active) return;
-    if (!mobileAtlasLayout.matches) {
-      active.scrollIntoView({ block: "nearest" });
-      return;
-    }
     // Keep the selected period visible within its list without moving the map offscreen.
     const row = active.getBoundingClientRect();
     const panel = list.getBoundingClientRect();
@@ -689,6 +779,12 @@ function renderDashboard() {
     return `<button type="button" role="option" aria-selected="${active}" aria-label="${escapeHtml(`${displayName} ${entry.label || entry.flagPeriod}`)}" class="country-symbol${wideName ? " has-wide-name" : ""}${active ? " is-active" : ""}" data-atlas-entry-index="${entryIndex}"><span class="country-flag">${atlasFlagMarkup(entry)}</span><span><strong>${escapeHtml(displayName)}</strong><small>${escapeHtml(entry.label || entry.flagPeriod)} · ${count}件収蔵</small></span></button>`;
   }).join("") : `<span class="picker-guidance">先に地域を選択してください</span>`;
   const selectedEntry = selectedAtlasEntry();
+  renderAtlasRelations($("#atlasRelations"), selectedEntry);
+  const activeCountry = $("#countrySymbols .is-active");
+  if (activeCountry) {
+    const strip = $("#countrySymbols");
+    strip.scrollLeft += activeCountry.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+  }
   $("#atlasNextStep").textContent = selectedEntry
     ? ""
     : appState.atlasRegion
@@ -1008,6 +1104,7 @@ async function renderAtlasMap() {
   $("#nearbyPeriods").hidden = !adjacent.length;
   $("#nearbyPeriods").innerHTML = adjacent.length ? `<p>この期の所蔵は0件です。資料のある前後期</p>${adjacent.map(other =>
     `<button class="button button-light" data-atlas-currency="${escapeHtml(other.currencyKey)}">${escapeHtml(other.period)} · ${atlasCollectionCount(other)}件</button>`).join("")}` : "";
+  $(".map-country-heading").classList.toggle("has-long-name", atlasPickerCountryName(entry).length > 8);
   const outlineOnly = entry?.territoryMode === "outline-only";
   syncMuseumAtlasLink(entry);
   const eraEntry = historicalAtlas.find((item) => item.era === appState.atlasEra);
@@ -1066,11 +1163,15 @@ async function renderAtlasMap() {
     const collectionCount = atlasCollectionCount(entry);
     $("#viewCountryCollection").hidden = false;
     $("#viewCountryCollection").disabled = collectionCount === 0;
-    $("#viewCountryCollection").innerHTML = mobileAtlasLayout.matches && collectionCount ? `${escapeHtml(atlasPickerCountryName(entry))} · ${escapeHtml(entry.label)}　収蔵${collectionCount}件を見る →` : collectionCount ? `収蔵資料を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : "収蔵紙幣なし";
+    const action = collectionCount ? `収蔵${collectionCount}件を見る →` : "収蔵紙幣なし";
+    $("#viewCountryCollection").innerHTML = mobileAtlasLayout.matches
+      ? `<span>${escapeHtml(atlasPickerCountryName(entry))} · ${escapeHtml(entry.label)}</span> <span>${action}</span>`
+      : collectionCount ? `収蔵資料を見る（${collectionCount}件） <span aria-hidden="true">→</span>` : action;
     $("#mapEraLegend").textContent = entry.mapLegend || `${entry.mapYear}年境界資料`;
     $("#mapBoundaryLabel").textContent = entry.mapBoundaryLabel || "選択国の国境";
     renderCurrencyChronology(entry);
   }
+  $("#mapTitle").textContent = entry ? `${atlasCountryName(entry)}の歴史地図` : "世界地図";
   $("#mapDataStatus").textContent = `${mapYear}年資料を読込中`;
   try {
     const [data, coastlineData] = await Promise.all([loadHistoricalMap(mapYear), loadHistoricalMap(2018)]);
@@ -1127,7 +1228,13 @@ async function renderAtlasMap() {
       const markerScreenRadius = Math.max(2.5, Math.min(4, displayedMinorSpan * 0.055));
       camera = mapCameraCenteredAt(x, y, scale);
       const markerPoint = entry.markerCoordinates ? equalEarthPoint(entry.markerCoordinates) : [x, y];
-      showMapLabel(entry, scale, markerPoint, markerScreenRadius, bounds.maxX, y);
+      // The mobile layout crops the sides of the SVG. Put long names below the border.
+      const labelWidth = (entry.mapLabel || atlasCountryName(entry)).length * 18;
+      const right = clampMapCamera(camera).x + bounds.maxX * scale + 12 + labelWidth;
+      const [labelX, labelY] = entry.memberOf ? markerPoint : right > (mobileAtlasLayout.matches ? 865 : 985)
+        ? [x - (12 + labelWidth / 2) / scale, bounds.maxY + 26 / scale]
+        : [bounds.maxX, y];
+      showMapLabel(entry, scale, markerPoint, markerScreenRadius, labelX, labelY);
     } else if (entry?.focusCoordinates) {
       const [x, y] = equalEarthPoint(entry.focusCoordinates);
       const scale = 7;
@@ -1244,6 +1351,11 @@ function renderCollection() {
   $("#globalSearch").placeholder = appState.collectionAtlasEntry ? "この通貨期の資料を検索" : "全収蔵資料を検索";
   $("#view-collection").classList.toggle("has-active-search", Boolean(appState.search.trim()));
   const scope = appState.collectionAtlasEntry;
+  const selectedCountry = appState.filters.country;
+  const countryEntry = selectedCountry && historicalAtlas
+    .filter(item => item.country === selectedCountry)
+    .sort((a, b) => Number(b.era) - Number(a.era))[0];
+  renderAtlasRelations($("#collectionRelations"), scope || countryEntry, true);
   $("#collectionAtlasScope").hidden = !scope;
   $("#collectionAtlasLabel").textContent = scope ? `歴史地図 · ${atlasPickerCountryName(scope)} · ${scope.label} · ${scope.currency}` : "";
   const fillFilter = (selector, values, selected) => {
@@ -1452,6 +1564,24 @@ function attachEvents() {
       regionTarget.closest("dialog")?.close();
       selectAtlasRegion(appState.atlasEra, regionTarget.dataset.atlasRegion);
     }
+    const related = event.target.closest("[data-related-map], [data-related-collection]");
+    if (related) {
+      const { relatedMap, relatedCollection } = related.dataset;
+      const entry = historicalAtlas[Number(relatedMap ?? relatedCollection)];
+      if (!entry) return;
+      appState.lineageOrigin = historicalAtlas[Number(related.closest(".country-relations").dataset.origin)];
+      setAtlasEntry(entry);
+      if (relatedCollection !== undefined) {
+        showAtlasCollection(entry);
+      } else {
+        if (appState.view !== "dashboard") switchView("dashboard", { syncUrl: false });
+        else renderDashboard();
+        $("#mapCountryName").focus({ preventScroll: true });
+        $(mobileAtlasLayout.matches ? ".world-map-wrap" : ".world-map").scrollIntoView({ block: "nearest" });
+      }
+      persistAtlasSelection();
+      return;
+    }
     const countryTarget = event.target.closest("[data-atlas-entry-index]");
     if (countryTarget) {
       const entry = historicalAtlas[Number(countryTarget.dataset.atlasEntryIndex)];
@@ -1514,18 +1644,7 @@ function attachEvents() {
       syncHorizontalPickers();
     }, 120);
   });
-  $("#viewCountryCollection").addEventListener("click", () => {
-    const entry = selectedAtlasEntry();
-    if (!entry) return;
-    const items = atlasCollectionItems(entry);
-    if (!items.length) return;
-    appState.search = "";
-    appState.limit = pageSize;
-    appState.collectionAtlasEntry = entry;
-    appState.filters = emptyCollectionFilters();
-    $("#globalSearch").value = "";
-    switchView("collection");
-  });
+  $("#viewCountryCollection").addEventListener("click", () => showAtlasCollection(selectedAtlasEntry()));
   $("#clearAtlasScope").addEventListener("click", () => {
     appState.collectionAtlasEntry = null;
     updateCollection();

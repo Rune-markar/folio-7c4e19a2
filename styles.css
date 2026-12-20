@@ -200,7 +200,7 @@ img, video { height: auto; }
 .world-map.is-interacting .map-camera { transition: none; }
 .historical-map-data { transition: opacity .25s ease; }
 .map-territory { --map-land-fill: rgba(225,220,198,.13); fill: var(--map-land-fill); stroke: transparent; pointer-events: none; }
-.map-territory[data-map-feature-name] { cursor: pointer; pointer-events: visiblePainted; stroke: rgba(215,183,115,.001); stroke-width: 10; vector-effect: non-scaling-stroke; transition: fill .18s, stroke .18s; }
+.map-territory[data-map-feature-name] { cursor: pointer; pointer-events: visibleFill; stroke: transparent; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: fill .18s, stroke .18s; }
 .map-territory[data-map-feature-name]:hover, .map-territory[data-map-feature-name]:focus-visible { fill: rgba(215,183,115,.42); stroke: rgba(255,230,166,.8); stroke-width: 1.5; vector-effect: non-scaling-stroke; outline: none; }
 .world-map.is-outline-only .map-territory[data-map-feature-name]:is(:hover, :focus-visible) { fill: var(--map-land-fill); stroke: transparent; }
 .world-map.is-outline-only .map-territory[data-map-feature-name]:focus-visible { stroke: #a5b6b2; }
@@ -821,3 +821,35 @@ img[src^="media/sheet-tr-100-1983-"], img[src^="media/sheet-tr-500-"] { max-widt
 }
 .app-footer:has(.archive-policy[open]) { flex-wrap:wrap; }
 .archive-policy[open] { flex-basis:100%; }
+
+/* Cross-border links stay separate from the selected year's country picker. */
+.map-copy h4.has-long-name { font-size: clamp(21px,1.8vw,28px); text-wrap: balance; }
+.atlas-hero > #viewCountryCollection { flex-wrap: wrap; row-gap: 2px; }
+.atlas-hero > #viewCountryCollection span:last-child { white-space: nowrap; }
+.country-relations { padding: 12px 0; border-block: 1px solid var(--line); }
+#atlasRelations { padding-inline: 40px; background: #203b31; border: 0; }
+.lineage-group { display: grid; grid-template-columns: 124px minmax(0,1fr); align-items: center; gap: 18px; }
+.lineage-group + .lineage-group { margin-top: 10px; }
+.lineage-group h5 { margin: 0; color: var(--burgundy); font-size: 12px; }
+#atlasRelations h5 { color: var(--gold-light); }
+.lineage-group > div, .lineage-group details > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.lineage-group details { align-self: center; font-size: 12px; }
+.lineage-group summary { cursor: pointer; padding: 6px 0; }
+.lineage-group details[open] { flex-basis: 100%; }
+.lineage-group button { display: flex; gap: 9px; align-items: center; padding: 6px 12px; min-height: 46px; border: 1px solid var(--line); border-radius: 9px; background: var(--card-solid); text-align: left; color: var(--ink); cursor: pointer; }
+#atlasRelations button { background: #ffffff0b; color: white; border-color: #ffffff38; }
+.country-relations .lineage-group button:is(:hover, :focus-visible) { outline: 2px solid var(--gold-light); outline-offset: 1px; }
+.lineage-group .country-flag { width: 36px; }
+.country-flag:has(> img[src="flags/ukrainian-ssr.svg"]) { aspect-ratio: 2 / 1; }
+.lineage-group strong, .lineage-group small { display: block; font-size: 12px; line-height: 1.45; }
+.lineage-group small { font-size: 10px; opacity: .8; }
+#collectionRelations .museum-link { margin-top: 8px; font-size: 13px; }
+@media (max-width: 680px) {
+  #atlasRelations { padding: 10px 14px; }
+  .lineage-group { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .lineage-group button { flex: 1 1 134px; padding: 6px 8px; gap: 6px; }
+  .lineage-group .country-flag { width: 30px; }
+  .lineage-group details { flex-basis: 100%; }
+  .atlas-hero > #viewCountryCollection { height: auto; min-height: 42px; white-space: normal; }
+  .map-legend { color: #d5dcd6; font-size: 10px; }
+}
