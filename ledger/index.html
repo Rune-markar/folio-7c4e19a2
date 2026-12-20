@@ -1,38 +1,98 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0c0f">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f4f2e9">
 <title>Banknote Lifecycle Ledger — 紙幣循環台帳</title>
 <meta name="application-name" content="Banknote Lifecycle Ledger">
 <meta name="apple-mobile-web-app-title" content="Banknote Lifecycle Ledger">
 <meta name="description" content="Banknote Lifecycle Ledgerは、紙幣の取得から本蔵・重複の管理、余剰の整理、売却後の資金回収までを記録する紙幣循環台帳です。">
 <link rel="icon" type="image/svg+xml" href="bll.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=ledger-overview">
+<link rel="stylesheet" href="dashboard.css">
 </head><body><div class="app-shell">
-<aside class="sidebar">
-  <a class="logo" href="#dashboard" data-view-link="dashboard"><img class="logo-symbol" src="bll.svg" alt=""><b lang="en">Banknote Lifecycle Ledger</b></a>
-  <nav class="side-nav" aria-label="主要メニュー">
-    <a href="#dashboard" data-view-link="dashboard"><span>⌂</span><b>ダッシュボード</b></a>
-    <a href="#collection" data-view-link="collection"><span>▱</span><b>コレクション</b><em id="nav-collection-count">0</em></a>
-    <a href="#achievements" data-view-link="achievements"><span>◇</span><b>収集実績</b></a>
-    <a href="#surplus" data-view-link="surplus"><span>↗</span><b>余剰・出品</b><em id="nav-surplus-count">0</em></a>
-    <a href="#records" data-view-link="records"><span>≋</span><b>収支・データ</b></a>
-  </nav>
-  <div class="sidebar-bottom"><div class="privacy-chip"><i></i><span>原価・売却情報は端末内</span></div><a class="catalog-link" href="../">公開アーカイブ ↗</a></div>
-</aside>
-<header class="mobile-header"><a class="logo" href="#dashboard" data-view-link="dashboard"><img class="logo-symbol" src="bll.svg" alt=""><b lang="en">Banknote Lifecycle Ledger</b></a><button class="round-add" data-open-register aria-label="紙幣を登録">＋</button></header>
+<header class="masthead">
+  <div>
+    <a class="brand" href="#dashboard" data-view-link="dashboard">
+      <img src="bll.svg" width="46" height="46" alt="">
+      <span>紙幣循環台帳<small lang="en">Banknote Lifecycle Ledger</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主要メニュー">
+      <a href="#dashboard" data-view-link="dashboard">ダッシュボード</a>
+      <a href="#collection" data-view-link="collection">コレクション</a>
+      <a href="#achievements" data-view-link="achievements">収集実績</a>
+      <a href="#surplus" data-view-link="surplus">余剰・出品</a>
+      <a href="#records" data-view-link="records">収支・データ</a>
+    </nav>
+    <button class="primary-action" data-open-register><span aria-hidden="true">＋</span> 紙幣を登録</button>
+    <a class="mobile-archive" href="../">公開アーカイブ ↗</a>
+  </div>
+</header>
 <main class="main-stage">
 <section class="view active" id="dashboard" data-view="dashboard">
-  <header class="view-header"><div><h1>コレクション概要</h1></div><button class="primary-action" data-open-register><span>＋</span> 新しい紙幣を登録</button></header>
-  <div class="source-panel"><div class="source-brand"><span class="source-mark">W</span><div><h2>World Banknote Archive</h2><a href="../">Paper Money Collection ↗</a></div></div><div class="source-state"><span id="sync-state"><i></i> 同期中</span><small id="sync-updated">更新日時を確認中</small><button id="sync-now" type="button">↻ 再読込</button></div></div>
-  <p><a class="secondary-action" href="#achievements" data-view-link="achievements">収集実績・展示を開く →</a></p>
-  <section class="metric-row"><article><div class="metric-icon mint">▱</div><div><span>所蔵種類</span><strong id="metric-types">0</strong></div></article><article><div class="metric-icon violet">◫</div><div><span>総保有枚数</span><strong id="metric-quantity">0</strong></div></article><article><div class="metric-icon coral">↗</div><div><span>余剰候補</span><strong id="metric-surplus">0</strong></div></article><article><div class="metric-icon blue">¥</div><div><span>今年の純回収</span><strong id="metric-recovery">¥0</strong></div></article></section>
-  <div class="dashboard-grid"><section class="surface recent-panel"><div class="panel-heading"><div><h2>最近のコレクション</h2></div><a href="#collection" data-view-link="collection">すべて見る →</a></div><div class="recent-grid" id="recent-grid"></div></section>
-  <section class="surface flow-panel"><div class="panel-heading"><div><h2>回収フロー</h2></div><span class="year-pill" id="current-year"></span></div><div class="recovery-orb"><span>純回収額</span><strong id="hero-net-total">¥0</strong><small>売価 − 手数料・送料</small></div><div class="mini-flow"><div><span>売上</span><b id="hero-sales-total">¥0</b></div><i>−</i><div><span>経費</span><b id="hero-cost-total">¥0</b></div><i>＝</i><div class="result"><span>純回収</span><b id="hero-recovery-total">¥0</b></div></div></section></div>
+  <div class="overview">
+    <div class="overview-copy">
+      <p class="kicker" lang="en">Collection overview</p>
+      <h1>コレクション<em>概要</em></h1>
+      <dl class="totals">
+        <div><dt>所蔵券種</dt><dd><b id="metric-types">0</b>種類</dd></div>
+        <div><dt>国・地域</dt><dd><b id="metric-countries">0</b></dd></div>
+        <div><dt>総保有枚数</dt><dd><b id="metric-quantity">0</b>枚</dd></div>
+        <div><dt>余剰候補</dt><dd><b id="metric-surplus">0</b>枚</dd></div>
+      </dl>
+      <div class="overview-links">
+        <a href="#collection" data-view-link="collection">所蔵一覧を見る <span>→</span></a>
+        <a href="#achievements" data-view-link="achievements">収集実績・展示 <span>→</span></a>
+      </div>
+    </div>
+    <section class="showcase" aria-label="所蔵紙幣の展示">
+      <div id="plate-art"></div>
+      <div class="plate-nav">
+        <button id="previous-note" aria-label="前の紙幣">←</button>
+        <div id="plate-caption" aria-live="polite"></div>
+        <button id="next-note" aria-label="次の紙幣">→</button>
+      </div>
+    </section>
+  </div>
+  <div class="source-line">
+    <a href="../" lang="en">World Banknote Archive ↗</a>
+    <span id="sync-state" role="status"><i></i> 同期中</span>
+    <small id="sync-updated">更新日時を確認中</small>
+    <button id="sync-now" type="button">↻ 再読込</button>
+  </div>
+  <div class="chart-bar">
+    <h2>所蔵の内訳</h2>
+    <div role="group" aria-label="グラフの集計単位">
+      <button data-unit="types" aria-pressed="true">種類別</button>
+      <button data-unit="pieces" aria-pressed="false">枚数別</button>
+    </div>
+  </div>
+  <div class="charts">
+    <section class="paper">
+      <h3><span>01</span>発行年代別</h3>
+      <div id="period-chart"></div>
+      <p class="chart-note">期間表記は開始年で集計。棒を選ぶと該当する紙幣を表示します。</p>
+    </section>
+    <section class="paper">
+      <h3><span>02</span>地域別の構成</h3>
+      <div id="region-chart"></div>
+    </section>
+  </div>
+  <div class="ledger-details">
+    <section class="paper">
+      <div class="panel-heading"><h3>本蔵と余剰</h3><a href="#surplus" data-view-link="surplus">余剰・出品へ →</a></div>
+      <div id="balance"></div>
+    </section>
+    <section class="paper">
+      <div class="panel-heading"><h3><span id="current-year"></span>年の純回収</h3><a href="#records" data-view-link="records">収支・データへ →</a></div>
+      <div class="cash"><b id="hero-net-total">¥0</b><div>売上 <strong id="hero-sales-total">¥0</strong><br>手数料・送料 <strong id="hero-cost-total">¥0</strong></div></div>
+      <p class="chart-note">原価・売却情報はこの端末のブラウザ内にのみ保存されます。</p>
+    </section>
+  </div>
 </section>
 <section class="view" id="collection" data-view="collection">
-  <header class="view-header compact"><h1>コレクション</h1><button class="primary-action" data-open-register>＋ 紙幣を登録</button></header>
+  <header class="view-header compact"><h1>コレクション</h1></header>
   <div class="collection-toolbar"><label class="search-field"><span>⌕</span><input id="search" type="search" placeholder="国・通貨・年代を検索" aria-label="台帳を検索"></label><select id="status-filter" aria-label="ステータス"><option value="">すべての状態</option><option value="Collection">本蔵のみ</option><option value="Sale Candidate">重複あり</option><option value="Local Draft">ローカル登録</option></select></div>
+  <button class="secondary-action" id="chart-filter" hidden></button>
   <div class="collection-grid" id="collection-grid"></div><p class="empty-state" id="empty-state" hidden>条件に一致する紙幣はありません。</p>
 </section>
 <section class="view" id="achievements" data-view="achievements">
@@ -64,7 +124,7 @@
 <nav class="bottom-nav" aria-label="モバイルメニュー">
   <a href="#dashboard" data-view-link="dashboard"><span>⌂</span><b>ホーム</b></a>
   <a href="#collection" data-view-link="collection"><span>▱</span><b>所蔵</b></a>
-  <a href="#achievements" data-view-link="achievements"><span aria-hidden="true">🏆</span><b>収集実績</b></a>
+  <a href="#achievements" data-view-link="achievements"><span aria-hidden="true">◇</span><b>収集実績</b></a>
   <button class="bottom-add" data-open-register aria-label="紙幣を登録">＋</button>
   <a href="#surplus" data-view-link="surplus"><span>↗</span><b>余剰</b></a>
   <a href="#records" data-view-link="records"><span>≋</span><b>収支</b></a>
@@ -111,5 +171,5 @@
     <button type="button" id="achievement-notice-close" class="secondary-action">閉じる</button>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="pricing.js?banknote-lifecycle-ledger"></script><script src="app.js?unified-20261220" type="module"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="pricing.js?banknote-lifecycle-ledger"></script><script src="app.js?overview-20261220" type="module"></script>
 </body></html>

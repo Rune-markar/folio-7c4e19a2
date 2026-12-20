@@ -1,3 +1,4 @@
+import { distribution, regionOf, periodOf } from "./dashboard.mjs";
 import { japanBanknotes } from "../japan-banknotes.mjs";
 import { saveSharedChange, publicItem, publicDescription, publicDescriptionFields } from "./shared-collection.mjs";
 import { collectionForLedger, publication } from "./public-collection.mjs";
@@ -11,7 +12,7 @@ const PRIVATE_KEY="banknote-circulation-ledger-v1";
 const PRIVATE_MARKET_KEY="banknote-circulation-market-v1";
 const PUBLIC_CACHE_KEY="folio-public-collection-cache-v2";
 let publicDatabase = collectionForLedger({schemaVersion:null, updatedAt:"", items:[]});
-let publicImageRecords = {};
+let publicImageRecords = null;
 let privateNotes=loadPrivateNotes();
 let privateMarket=marketData(readStorage(PRIVATE_MARKET_KEY));
 let packageCandidates=[];
@@ -74,21 +75,24 @@ function countryFlag(country) {
 }
 function colors(note){return palette[Math.abs([...note.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%palette.length]}
 function imageUrl(path){if(!path)return "";try{return new URL(path,PUBLIC_SITE).href}catch{return ""}}
-function visual(note){
-  if (Number(note.quantity) <= 0) return "";
-  const [a,b] = colors(note);
+function imageFor(note){
   let path = note.imageFront;
   let side = "front";
   let screenOnly = false;
   if (note.source === "world-banknote-archive") {
-    const records = publicImageRecords[note.id];
+    const records = publicImageRecords?.[note.id];
     if (!records?.front?.display || records.front.file !== path) {
       side = "back";
       path = records?.back?.display && records.back.file === note.imageBack ? note.imageBack : "";
     }
     screenOnly = !records?.[side]?.print;
   }
-  const url = imageUrl(path);
+  return {url: imageUrl(path), side, screenOnly};
+}
+function visual(note){
+  if (Number(note.quantity) <= 0) return "";
+  const [a,b] = colors(note);
+  const {url,side,screenOnly} = imageFor(note);
   const image = url ? `<img src="${esc(url)}" alt="${esc(noteName(note))}の${side === "front" ? "表面" : "裏面"}" loading="lazy"${screenOnly ? ' data-screen-only' : ""}>` : "";
   return `<div class="note-visual${url ? " has-image" : ""}" style="--note-a:${a};--note-b:${b}">${image}<small>画像なし</small><b>${esc(note.denomination)}</b></div>`;
 }
@@ -97,6 +101,10 @@ document.addEventListener("error", event => {
   const image = event.target;
   if (!(image instanceof HTMLImageElement) || !image.matches(".note-visual > img")) return;
   const visual = image.parentElement;
+  if (visual.parentElement === $("plate-art") && visual === $("plate-art").firstElementChild) {
+    $("plate-art").textContent = "券面を読み込めませんでした";
+    return;
+  }
   visual.classList.remove("has-image");
   visual.querySelector("small").textContent = "画像を読み込めません";
   image.remove();
@@ -164,8 +172,9 @@ async function syncPublicCollection(){
     const pending = Date.parse(sharedDatabase.updatedAt) > Date.parse(data.updatedAt);
     state.innerHTML = pending ? "<i></i> 公開待ち" : "<i></i> 同期済み";
     setText(pending ? "収集実績と展示は公開データ更新後に反映されます。"
-      : `schema v${data.schemaVersion} · 更新 ${data.updatedAt||"不明"}`, "sync-updated");
+      : `更新 ${String(data.updatedAt || "日付不明").slice(0,10)}`, "sync-updated");
   }catch(error){
+    publicImageRecords ??= {};
     snapshotFromCache = Boolean(publishedSnapshot);
     achievementLoadFailed = !publishedSnapshot;
     state.className="error";state.innerHTML="<i></i> 同期エラー";
@@ -202,11 +211,128 @@ function requestViewRender(view, render) {
   else pendingViews.set(view, render);
 }
 
+let plateNotes = [], plateIndex = 0;
+function refreshPlates(items) {
+  const current = plateNotes[plateIndex]?.id;
+  const illustrated = items.filter(note => note.quantity > 0 && imageFor(note).url);
+  const featured = ["jp-100-1953", "jp-500-1969", "sheet-fr-5-1965"];
+  plateNotes = [...featured.map(id => illustrated.find(note => note.id === id)).filter(Boolean),
+    ...illustrated.filter(note => !featured.includes(note.id))];
+  plateIndex = Math.max(0, plateNotes.findIndex(note => note.id === current));
+  showPlate(0);
+}
+function showPlate(step) {
+  const size = plateNotes.length;
+  $("previous-note").disabled = $("next-note").disabled = size < 2;
+  if (!size) {
+    $("plate-art").textContent = publicImageRecords === null ? "券面を読み込み中" : "表示できる券面がありません";
+    $("plate-caption").textContent = "";
+    return;
+  }
+  plateIndex = (plateIndex + step + size) % size;
+  const note = plateNotes[plateIndex];
+  $("plate-art").innerHTML = Array.from({length: Math.min(3, size)}, (_, offset) =>
+    visual(plateNotes[(plateIndex + offset) % size])).join("");
+  for (const layer of $("plate-art").querySelectorAll(".note-visual:not(:first-child)")) {
+    layer.setAttribute("aria-hidden", "true");
+  }
+  $("plate-caption").innerHTML = `<a href="${PUBLIC_SITE}?note=${encodeURIComponent(note.id)}">${esc(noteName(note))} <span>${esc(note.year || "年不明")} ↗</span></a>`;
+}
+$("previous-note").onclick = () => showPlate(-1);
+$("next-note").onclick = () => showPlate(1);
+
+let chartUnit = "types", chartFilter = null;
+function renderCharts() {
+  const {total, series, regions} = distribution(publicDatabase.items, chartUnit);
+  const unit = chartUnit === "types" ? "種類" : "枚";
+  const empty = '<p class="chart-note">集計できる所蔵データがありません。</p>';
+  if (!total) {
+    $("period-chart").innerHTML = $("region-chart").innerHTML = empty;
+    return;
+  }
+  const max = Math.max(...series.map(([, count]) => count));
+  const step = Math.ceil(max / 4);
+  const ticks = [4, 3, 2, 1, 0].map(i => `<span>${i * step}</span>`);
+  const bars = series.map(([year, count], index) => {
+    const label = year === null ? "年不明" : year + "年代";
+    const axis = year === null ? "不明" : year;
+    return `<button data-period="${year ?? ""}" aria-label="${label} ${count}${unit}の一覧" ${count ? "" : "disabled"}
+      class="${count === max ? "peak" : ""}">
+      <i style="height:${100 * count / (step * 4)}%"><b>${count || ""}</b></i>
+      <span class="${index % 2 ? "alternate" : ""}">${axis}</span></button>`;
+  });
+  $("period-chart").innerHTML = `<div class="period-axis" aria-hidden="true">${ticks.join("")}</div>
+    <div class="columns"><div style="min-width:${series.length * 16}px">${bars.join("")}</div></div>`;
+
+  renderRegions(total, regions, unit);
+}
+
+function ringPoint(percent) {
+  const angle = percent * Math.PI / 50;
+  return `${60 + 49 * Math.cos(angle)} ${60 + 49 * Math.sin(angle)}`;
+}
+
+function renderRegions(total, regions, unit) {
+  const colors = ["#395f50", "#af6249", "#c29a51", "#668794", "#887589", "#989d78"];
+  let start = 0;
+  const segments = [], legend = [];
+  regions.forEach(([name, count], i) => {
+    const share = 100 * count / total;
+    const color = colors[i];
+    // Use separate arcs so each visible segment has its own tap target.
+    const attrs = `stroke="${color}" data-region="${name}"`;
+    const title = `<title>${name} ${count}${unit}</title>`;
+    if (count === total) {
+      segments.push(`<circle cx="60" cy="60" r="49" ${attrs}>${title}</circle>`);
+    } else {
+      const arc = `M${ringPoint(start)} A49 49 0 ${share > 50 ? 1 : 0} 1 ${ringPoint(start + share)}`;
+      segments.push(`<path d="${arc}" ${attrs}>${title}</path>`);
+    }
+    start += share;
+    legend.push(`<button data-region="${name}" aria-label="${name} ${count}${unit}の一覧">
+      <i style="background:${color}"></i>${name}<b>${count}</b><small>${share.toFixed(1)}%</small></button>`);
+  });
+  $("region-chart").innerHTML = `<div class="ring"><svg viewBox="0 0 120 120" fill="none" stroke-width="17" aria-hidden="true">
+    ${segments.join("")}</svg><div><b>${total}</b>${unit}</div></div><div class="legend">${legend.join("")}</div>`;
+}
+
+for (const button of document.querySelectorAll("[data-unit]")) {
+  button.onclick = () => {
+    chartUnit = button.dataset.unit;
+    document.querySelectorAll("[data-unit]").forEach(option => option.setAttribute("aria-pressed", option === button));
+    renderCharts();
+  };
+}
+$("dashboard").addEventListener("click", event => {
+  const button = event.target.closest("[data-period], [data-region]");
+  if (!button) return;
+  const {period, region} = button.dataset;
+  chartFilter = region ? note => regionOf(note) === region : note => periodOf(note) === (period ? Number(period) : null);
+  $("chart-filter").dataset.label = region || (period ? period + "年代" : "年不明");
+  $("chart-filter").hidden = false;
+  $("search").value = $("status-filter").value = "";
+  requestViewRender("collection", renderCollection);
+  showView("collection");
+  $("chart-filter").focus({preventScroll:true});
+});
+function clearChartFilter() {
+  chartFilter = null;
+  $("chart-filter").hidden = true;
+  requestViewRender("collection", renderCollection);
+}
+$("chart-filter").onclick = clearChartFilter;
+
 function renderPublicCollection(){
   const { items, totalPieces, duplicatePieces, duplicateItems } = publicDatabase;
-  setText(items.length,"metric-types","nav-collection-count");
+  setText(items.length,"metric-types");
+  setText(new Set(items.map(item => String(item.country).trim()).filter(Boolean)).size, "metric-countries");
+  refreshPlates(items);
+  renderCharts();
+  $("balance").innerHTML = !totalPieces ? '<p class="chart-note">集計できる所蔵データがありません。</p>' : `<div class="split-bar"><i style="width:${100 * duplicatePieces / totalPieces}%"></i></div>
+    <div class="split-labels"><span>本蔵 <b>${totalPieces - duplicatePieces}</b> 枚</span>
+    <span>余剰 <b>${duplicatePieces}</b> 枚（${duplicateItems.length}種類）</span></div>`;
   setText(totalPieces,"metric-quantity");
-  setText(duplicatePieces,"metric-surplus","nav-surplus-count","pipeline-candidate");
+  setText(duplicatePieces,"metric-surplus","pipeline-candidate");
   setText(duplicateItems.length,"surplus-count");
   requestViewRender("surplus", renderSurplus);
   renderPrivateLedger();
@@ -230,13 +356,11 @@ function renderPrivateLedger(){
     }
   }
   setText(year,"current-year","records-year");
-  setText(yen.format(sales-cost),"metric-recovery","hero-net-total","hero-recovery-total","net-total");
+  setText(yen.format(sales-cost),"hero-net-total","net-total");
   setText(yen.format(sales),"hero-sales-total","sales-total");
   setText(yen.format(cost),"hero-cost-total","cost-total");
   setText(listed,"pipeline-listed");
   setText(sold,"pipeline-sold");
-  const recent=publicDatabase.items.length?publicDatabase.items:privateNotes;
-  $("recent-grid").innerHTML=recent.slice(0,3).map(note=>`<article class="recent-card">${visual(note)}<div class="recent-info"><b>${esc(noteName(note))}</b><span>${esc(note.year || "年不明")}</span></div></article>`).join("");
   // Public records, image permissions and local drafts can all change a card.
   collectionRows = null;
   $("collection-grid").replaceChildren();
@@ -261,11 +385,17 @@ function renderCollection(){
   collectionRows ??= buildCollectionRows();
   const shown = [];
   for (const row of collectionRows) {
-    if ((status && row.note.status !== status) || !row.search.includes(query)) {
+    if ((chartFilter && (row.note.source !== "world-banknote-archive" || !chartFilter(row.note))) ||
+        (status && row.note.status !== status) || !row.search.includes(query)) {
       row.card?.remove();
       continue;
     }
     shown.push(row);
+  }
+  if (chartFilter) {
+    const pieces = shown.reduce((sum, row) => sum + row.note.quantity, 0);
+    const filter = $("chart-filter");
+    filter.textContent = `${filter.dataset.label}　${shown.length}種類・${pieces}枚　解除 ×`;
   }
   const missing = shown.filter(row => !row.card);
   if (missing.length) {
@@ -311,11 +441,12 @@ function showView(view){
   const safe=["dashboard","collection","surplus","records","achievements"].includes(view)?view:"dashboard";
   document.querySelectorAll("[data-view]").forEach(element=>element.classList.toggle("active",element.dataset.view===safe));
   document.querySelectorAll("[data-view-link]").forEach(element=>element.classList.toggle("active",element.dataset.viewLink===safe));
+  if (safe !== "collection" && chartFilter) clearChartFilter();
   const render = pendingViews.get(safe);
   pendingViews.delete(safe);
   render?.();
   if(location.hash!==`#${safe}`)history.replaceState(null,"",`#${safe}`);
-  scrollTo({top:0,behavior:"smooth"});
+  scrollTo({top:0,behavior:"instant"});
 }
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2000)}
 
@@ -378,6 +509,7 @@ registerForm.addEventListener("submit",event=>{
     return;
   }
   privateNotes = editingDraft ? privateNotes.map(note => note.id === draft.id ? draft : note) : [draft, ...privateNotes];
+  if (chartFilter) clearChartFilter();
   savePrivate();
   $("register-dialog").close();
   showView("collection");
