@@ -20,10 +20,6 @@ function museumViewReady(view, render) {
   if (appState.view === view) render();
 }
 
-function museumItem(id) {
-  return appState.database.items.find((item) => item.id === id);
-}
-
 function museumExhibitItems(exhibit) {
   return exhibit.noteIds.map(museumItem).filter(Boolean);
 }

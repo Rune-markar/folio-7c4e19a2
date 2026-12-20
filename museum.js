@@ -25,8 +25,7 @@ function museumAtlasEntries(keys) {
 }
 
 function museumNoteButtons(ids) {
-  const uniqueIds = new Set(ids);
-  const items = appState.database.items.filter((item) => uniqueIds.has(item.id));
+  const items = itemsInCollectionOrder(ids);
   return items.length
     ? `<ul class="museum-note-links">${items.map((item) => `<li><button class="museum-link" type="button" data-museum-note="${escapeHtml(item.id)}">${escapeHtml(item.title)} <small>· ${escapeHtml(item.year || "年代未確認")}</small></button></li>`).join("")}</ul>`
     : '<p class="museum-muted">関連する収蔵資料はありません。</p>';
@@ -179,7 +178,7 @@ function renderMuseumHistory() {
   const country = museum.data.countries[museum.countryId];
   const events = museumResearchEvents(museum.countryId);
   const regime = museumRegime(museum.regimeId);
-  const returnNote = appState.database.items.find(item => item.id === museum.returnNoteId);
+  const returnNote = museumItem(museum.returnNoteId);
   const entry = selectedAtlasEntry();
   $("#historyReturn").textContent = returnNote ? `← ${returnNote.title}に戻る`
     : museum.returnView === "dashboard" && entry ? `← ${entry.era}年・${atlasPickerCountryName(entry)}の地図に戻る`
@@ -287,7 +286,7 @@ function attachMuseumEvents() {
   attachStateTreeEvents();
   $("#historyReturn").addEventListener("click", () => {
     if (history.state?.historyOrigin) { history.go(-history.state.historySteps); return; }
-    const note = appState.database.items.find(item => item.id === museum.returnNoteId);
+    const note = museumItem(museum.returnNoteId);
     switchView(museum.returnView);
     if (note) openPublicNote(note);
     else if (museum.returnView === "dashboard" && !$("#mapHistory").hidden) {
@@ -330,7 +329,7 @@ function attachMuseumEvents() {
       target.closest("dialog")?.close();
       showMuseumRegime(regimeId);
     } else if (noteId) {
-      openPublicNote(appState.database.items.find((item) => item.id === noteId));
+      openPublicNote(museumItem(noteId));
     } else if (mapKey || mapYear) {
       const entry = mapKey ? museumAtlasEntries([mapKey])[0] :
         historicalAtlas.find(item => item.era === mapYear && String(item.mapYear) === mapYear);

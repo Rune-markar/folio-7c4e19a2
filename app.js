@@ -383,7 +383,6 @@ async function refresh() {
   }
   database.items = database.items.filter(museumOwns);
   appState.database = database;
-  atlasItemsByScope.clear();
   renderArchiveSource();
 
 }
@@ -463,14 +462,42 @@ function legacyAtlasScopeKey(entry) {
   return `${entry.country}\u0000${entry.era}\u0000${entry.currency}`;
 }
 
-const atlasItemsByScope = new Map();
+// Only index the visible collection. Replacing the snapshot invalidates all lookups together.
+let collectionIndex;
+function collectionLookup() {
+  const database = appState.database;
+  const { items } = database;
+  if (collectionIndex?.database === database && collectionIndex.items === items &&
+      collectionIndex.size === items.length) return collectionIndex;
+  const byId = new Map();
+  const regions = new Map();
+  const indexedRegions = new Map();
+  items.forEach((item, position) => {
+    byId.set(item.id, { item, position });
+    if (!regions.has(item.country)) regions.set(item.country, item.region);
+  });
+  for (const { country, region } of database.collectionIndex || []) {
+    if (!indexedRegions.has(country)) indexedRegions.set(country, region);
+  }
+  collectionIndex = { database, items, size: items.length, byId, regions, indexedRegions, scopes: new Map() };
+  return collectionIndex;
+}
+
+function museumItem(id) {
+  return collectionLookup().byId.get(id)?.item;
+}
+
+function itemsInCollectionOrder(ids) {
+  const { byId } = collectionLookup();
+  return Array.from(new Set(ids), id => byId.get(id)).filter(Boolean)
+    .sort((a, b) => a.position - b.position).map(row => row.item);
+}
+
 function atlasCollectionItems(entry) {
   const key = atlasScopeKey(entry);
-  if (!atlasItemsByScope.has(key)) {
-    const ids = new Set(atlasCollectionScopes.get(key));
-    atlasItemsByScope.set(key, appState.database.items.filter(item => ids.has(item.id)));
-  }
-  return atlasItemsByScope.get(key);
+  const { scopes } = collectionLookup();
+  if (!scopes.has(key)) scopes.set(key, itemsInCollectionOrder(atlasCollectionScopes.get(key)));
+  return scopes.get(key);
 }
 
 function atlasCollectionCount(entry) {
@@ -616,9 +643,8 @@ function atlasFlagMarkup(entry) {
 
 function atlasRegion(entry) {
   if (!entry) return "";
-  const indexedRegion = appState.database.collectionIndex?.find((item) => item.country === entry.country)?.region;
-  const collectedRegion = appState.database.items.find((item) => item.country === entry.country)?.region;
-  return atlasRegionOverrides.get(entry.country) || indexedRegion || collectedRegion || "その他";
+  const { indexedRegions, regions } = collectionLookup();
+  return atlasRegionOverrides.get(entry.country) || indexedRegions.get(entry.country) || regions.get(entry.country) || "その他";
 }
 
 function placeAtlasMap() {
@@ -1618,7 +1644,7 @@ function attachEvents() {
       if (target) target.scrollBy({ left: Number(scrollTarget.dataset.scrollDirection) * target.clientWidth * .8, behavior: "smooth" });
     }
     const noteTarget = event.target.closest("[data-note-id]");
-    if (noteTarget) openPublicNote(appState.database.items.find((item) => item.id === noteTarget.dataset.noteId));
+    if (noteTarget) openPublicNote(museumItem(noteTarget.dataset.noteId));
     const close = event.target.closest("[data-close-dialog]");
     if (close?.dataset.closeDialog === "publicNoteDialog") closePublicNote();
     else if (close) $(`#${close.dataset.closeDialog}`).close();
@@ -1631,7 +1657,7 @@ function attachEvents() {
   });
   document.addEventListener("keydown", (event) => {
     const noteTarget = event.target.closest?.("[data-note-id]");
-    if (noteTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); openPublicNote(appState.database.items.find((item) => item.id === noteTarget.dataset.noteId)); }
+    if (noteTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); openPublicNote(museumItem(noteTarget.dataset.noteId)); }
     const mapTarget = event.target.closest?.("[data-map-feature-name]");
     if (mapTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); selectAtlasEntry(latestAtlasEntryForFeatureName(mapTarget.dataset.mapFeatureName)); }
     if (event.target.matches?.(".world-map")) {

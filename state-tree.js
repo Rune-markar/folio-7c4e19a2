@@ -76,9 +76,9 @@ function selectTreeNode(node) {
 }
 
 function stateTreeHasBanknote(node) {
-  const isBanknote = item => item.type === "banknote" && museumOwns(item);
+  const isBanknote = item => item?.type === "banknote" && museumOwns(item);
   return node.entries.some(entry => atlasCollectionItems(entry).some(isBanknote)) ||
-    appState.database.items.some(item => node.noteIds?.includes(item.id) && isBanknote(item));
+    (node.noteIds || []).some(id => isBanknote(museumItem(id)));
 }
 
 function stateTreePeriod(node) {

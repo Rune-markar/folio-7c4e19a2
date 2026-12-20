@@ -7,7 +7,7 @@ import vm from "node:vm";
 const script = await readFile(new URL("../app.js", import.meta.url), "utf8");
 function collection(items) {
   const api = vm.runInNewContext(script.replace(/\ninit\(\);\s*$/, `
-    ({ appState, filteredItems, atlasCollectionScopes })
+    ({ appState, filteredItems, atlasCollectionScopes, atlasCollectionItems, atlasRegion, museumItem, itemsInCollectionOrder })
   `), { pageSize: 24, window: { matchMedia: () => ({}) } });
   api.appState.database = { items };
   return api;
@@ -62,4 +62,24 @@ test("並べ替え後も地図から開く収蔵資料は元の順に戻せる",
   assert.deepEqual(Array.from(filteredItems(), item => item.id), ["old", "new"]);
   appState.sort = "";
   assert.deepEqual(Array.from(filteredItems(), item => item.id), ["new", "old"]);
+});
+
+test("地図と関連資料は重複・欠番を除き、台帳の順序を保って更新する", () => {
+  const first = { id: "a", country: "A", region: "East" };
+  const second = { id: "b", country: "A", region: "West" };
+  const { appState, atlasCollectionScopes, atlasCollectionItems, atlasRegion, museumItem, itemsInCollectionOrder } =
+    collection([first, second]);
+  const scope = { currencyKey: "test", country: "A" };
+  const ids = ["b", "missing", "a", "b"];
+  atlasCollectionScopes.set("test", ids);
+  assert.deepEqual([...itemsInCollectionOrder(ids)], [first, second]);
+  assert.deepEqual([...atlasCollectionItems(scope)], [first, second]);
+  assert.equal(atlasRegion(scope), "East");
+  assert.equal(museumItem("a"), first);
+  appState.database = { items: [second], collectionIndex: [{country: "A", region: "North"}] };
+  assert.deepEqual([...atlasCollectionItems(scope)], [second]);
+  assert.equal(atlasRegion(scope), "North");
+  assert.equal(museumItem("a"), undefined);
+  appState.database.items = [first];
+  assert.deepEqual([...atlasCollectionItems(scope)], [first]);
 });
