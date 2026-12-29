@@ -46,3 +46,22 @@ test("台帳と同じ抽選で全候補を表示でき、手動の再抽選で�
   assert.equal(anotherPlateIndex(1, 0, assert.fail), 0);
   assert.equal(anotherPlateIndex(0, 0, assert.fail), 0);
 });
+
+test("全展示候補が資料IDから正しい地図期を選び、同じURLで復元できる", () => {
+  const {items} = JSON.parse(read("data/collection.json"));
+  const context = archive(JSON.parse(read("data/museum.json")).imageRecords);
+  const {appState, atlasEntryByNote} = vm.runInContext("({appState, atlasEntryByNote})", context);
+  appState.database = {items};
+  for (const note of context.archivePlates(items)) {
+    const entry = atlasEntryByNote.get(note.id);
+    assert.ok(entry, note.id);
+    context.setAtlasEntry(entry);
+    assert.equal(context.selectedAtlasEntry(), entry);
+    assert.ok(context.atlasCollectionItems(entry).includes(note));
+    assert.ok(appState.atlasRegion);
+  }
+  assert.equal(atlasEntryByNote.get("sheet-fr-5-1943").currencyKey, "france-franc-1943");
+  assert.equal(atlasEntryByNote.get("ve-2-2018").currencyKey, "venezuela-sovereign-bolivar");
+  assert.equal(atlasEntryByNote.get("ve-20-2014").currencyKey, "venezuela-strong-bolivar");
+  assert.equal(atlasEntryByNote.get("unknown"), undefined);
+});
