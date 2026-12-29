@@ -348,7 +348,7 @@ const historicalBoundaryFeatures = new Map([
 ]);
 let historicalMapRequest = 0;
 let historicalMapExitPromise = null;
-const historicalMapExitDuration = 560;
+const historicalMapExitDuration = 160;
 const mapViewport = { width: 1000, height: 480, minScale: 1, maxScale: 18 };
 let mapBaseCamera = { x: 0, y: 0, scale: 1 };
 let mapCamera = { ...mapBaseCamera };
@@ -587,13 +587,18 @@ function persistAtlasSelection() {
   writeArchiveRoute();
 }
 
-function selectAtlasEntry(entry) {
+function selectAtlasEntry(entry, { revealMap = false } = {}) {
   if (!entry) return;
   appState.lineageOrigin = null;
   setAtlasEntry(entry);
   persistAtlasSelection();
   renderDashboard();
-  if (mobileAtlasLayout.matches && !$("#atlasRelations").hidden) $(".world-map-wrap").scrollIntoView({ block: "nearest" });
+  if (revealMap) {
+    $(".world-map").focus({ preventScroll: true });
+    $(".world-map-wrap").scrollIntoView({ block: "center", behavior: "instant" });
+  } else if (mobileAtlasLayout.matches && !$("#atlasRelations").hidden) {
+    $(".world-map-wrap").scrollIntoView({ block: "nearest" });
+  }
 }
 
 function selectAtlasRegion(era, region) {
@@ -768,6 +773,12 @@ function renderCurrencyChronology(entry) {
   });
 }
 
+// Each scoped accession belongs to a single historical currency period.
+const atlasEntryByNote = new Map();
+for (const entry of historicalAtlas) {
+  for (const id of atlasCollectionScopes.get(atlasScopeKey(entry)) || []) atlasEntryByNote.set(id, entry);
+}
+
 function archivePlates(items) {
   return items.filter(item => item.type === "banknote" &&
     (museumPublicImage(item, "front") || museumPublicImage(item, "back")));
@@ -786,14 +797,16 @@ function initArchivePlates({ selectPlateIndex, anotherPlateIndex }) {
     if (panel.hidden) return;
     index = (next + notes.length) % notes.length;
     const note = notes[index];
-    button.dataset.museumNote = note.id;
+    $("#plateDetails").dataset.museumNote = note.id;
+    const entry = atlasEntryByNote.get(note.id);
+    button.onclick = () => entry ? selectAtlasEntry(entry, { revealMap: true }) : openPublicNote(note);
     $("#plateCaption").innerHTML = `<span>${publicNoteCountryMarkup(note)} · ${escapeHtml(note.year || "年代不明")}</span>
-      <strong>${escapeHtml(note.title)} <span aria-hidden="true">↗</span></strong>`;
+      <strong>${escapeHtml(note.title)}</strong> <span id="plateDestination">${entry ? "地図へ" : "詳細へ"}</span>`;
     art.innerHTML = Array.from({ length: Math.min(3, notes.length) }, (_, offset) => {
       const item = notes[(index + offset) % notes.length];
       return museumImage(item, museumPublicImage(item, "front") ? "front" : "back");
     }).join("");
-    for (const control of panel.querySelectorAll("button:not(#plateNote)")) control.hidden = notes.length < 2;
+    for (const control of panel.querySelectorAll(".plate-arrow, #plateShuffle")) control.hidden = notes.length < 2;
   }
 
   art.addEventListener("error", event => {
@@ -810,14 +823,28 @@ function initArchivePlates({ selectPlateIndex, anotherPlateIndex }) {
   display(index);
 }
 
+const pickerEras = Array.from(new Map(historicalAtlas
+  .filter(entry => atlasTimelineEras.has(entry.era))
+  .map(entry => [entry.era, entry])).values()).sort((a, b) => Number(a.era) - Number(b.era));
+
 function renderDashboard() {
   $("#heroSpecimenCount").textContent = String(appState.database.items.length).padStart(2, "0");
-  const eras = Array.from(new Map(historicalAtlas
-    .filter((entry) => atlasTimelineEras.has(entry.era))
-    .map((entry) => [entry.era, entry])).values()).sort((a, b) => Number(a.era) - Number(b.era));
+  const eras = pickerEras;
   const selectedEraIndex = eras.findIndex((entry) => entry.era === appState.atlasEra);
   const eraList = $("#eraList");
-  eraList.innerHTML = `<div class="era-timeline" style="--era-count:${eras.length}"><div class="era-track" aria-hidden="true"><span style="width:${eras.length > 1 ? selectedEraIndex / (eras.length - 1) * 100 : 0}%"></span></div>${eras.map((entry, index) => `<button type="button" role="option" aria-selected="${entry.era === appState.atlasEra}" class="era-button${entry.era === appState.atlasEra ? " is-active" : ""}" data-atlas-era="${entry.era}" style="--era-index:${index}"><i aria-hidden="true"></i><strong>${entry.era}</strong><span>${entry.eraPeriod || entry.period}</span></button>`).join("")}</div>`;
+  if (!eraList.childElementCount) {
+    eraList.innerHTML = `<div class="era-timeline" style="--era-count:${eras.length}"><div class="era-track" aria-hidden="true"><span style="width:${eras.length > 1 ? selectedEraIndex / (eras.length - 1) * 100 : 0}%"></span></div>${eras.map((entry, index) => `<button type="button" role="option" aria-selected="${entry.era === appState.atlasEra}" class="era-button${entry.era === appState.atlasEra ? " is-active" : ""}" data-atlas-era="${entry.era}" style="--era-index:${index}"><i aria-hidden="true"></i><strong>${entry.era}</strong><span>${entry.eraPeriod || entry.period}</span></button>`).join("")}</div>`;
+  } else {
+    const active = $(".era-button.is-active", eraList);
+    const next = $$(".era-button", eraList)[selectedEraIndex];
+    if (active !== next) {
+      active?.classList.remove("is-active");
+      active?.setAttribute("aria-selected", "false");
+      next?.classList.add("is-active");
+      next?.setAttribute("aria-selected", "true");
+      $(".era-track span", eraList).style.width = (selectedEraIndex / (eras.length - 1) * 100) + "%";
+    }
+  }
   requestAnimationFrame(() => requestAnimationFrame(() => {
     centerActiveEra();
     syncHorizontalPickers();
@@ -924,6 +951,10 @@ function regionGeometry(bounds) {
 // A region selection tests the same map features on every visit.
 const projectedViews = new WeakMap();
 function projectedPolygonView(features) {
+  if (features.length && features[0].view) {
+    // A multi-territory selection uses the largest exterior polygon, first on ties.
+    return features.reduce((largest, feature) => feature.view.area > largest.area ? feature.view : largest, features[0].view);
+  }
   if (features.length !== 1) return computePolygonView(features);
   const feature = features[0];
   if (!projectedViews.has(feature)) projectedViews.set(feature, computePolygonView(features));
@@ -980,6 +1011,11 @@ async function loadHistoricalMap(year) {
     const load = async () => {
       if ("DecompressionStream" in window) {
         try {
+          const { loadDrawing } = await import("./map-drawing.mjs");
+          const drawing = await loadDrawing(year);
+          if (drawing) return drawing;
+        } catch { /* Keep the full coordinate data as a fallback for unavailable drawings. */ }
+        try {
           const packed = await fetch(`maps/display/world_${year}.json.gz`);
           if (packed.ok) {
             const [{ decodeMap }, bytes] = await Promise.all([
@@ -1023,7 +1059,7 @@ function retireHistoricalHighlight() {
 // needs its own DOM nodes and accessibility attributes.
 const featurePaths = new WeakMap();
 function featurePath(feature) {
-  if (!featurePaths.has(feature)) featurePaths.set(feature, geometryPath(feature.geometry));
+  if (!featurePaths.has(feature)) featurePaths.set(feature, feature.draw ? feature.draw() : geometryPath(feature.geometry));
   return featurePaths.get(feature);
 }
 
@@ -1259,7 +1295,9 @@ async function renderAtlasMap() {
   $("#mapTitle").textContent = entry ? `${atlasCountryName(entry)}の歴史地図` : "世界地図";
   $("#mapDataStatus").textContent = `${mapYear}年資料を読込中`;
   try {
-    const [data, coastlineData] = await Promise.all([loadHistoricalMap(mapYear), loadHistoricalMap(2018)]);
+    const [data, coastlineData] = await Promise.all([
+      loadHistoricalMap(mapYear), loadHistoricalMap(2018), retireHistoricalHighlight()
+    ]);
     if (requestId !== historicalMapRequest) return;
     const boundaryFeature = entry?.boundaryKey ? historicalBoundaryFeatures.get(entry.boundaryKey) : null;
     const selected = boundaryFeature ? [boundaryFeature] : entry ? data.features.filter((feature) => entry.featureNames.includes(feature.properties?.NAME)) : [];
@@ -1275,8 +1313,6 @@ async function renderAtlasMap() {
           && focus.x >= regionProjectedBounds.minX && focus.x <= regionProjectedBounds.maxX
           && focus.y >= regionProjectedBounds.minY && focus.y <= regionProjectedBounds.maxY;
       }) : [];
-    await retireHistoricalHighlight();
-    if (requestId !== historicalMapRequest) return;
     const group = $("#historicalMapData");
     if (!group.childElementCount) {
       group.replaceChildren(...coastlineData.features.map((feature) => mapHighlightPath(feature, "map-territory", 0, true)));
@@ -1331,7 +1367,8 @@ async function renderAtlasMap() {
     $("#mapDescription").textContent = entry ? (entry.mapDescription || (entry.focusCoordinates && !selected.length ? `${mapYear}年の世界境界。基礎資料に個別境界がないため、${atlasCountryName(entry)}の位置を示しています。` : outlineOnly ? `${mapYear}年の境界資料。${entry.mapBoundaryLabel || `${atlasCountryName(entry)}の外郭`}を線で表示しています。` : `${mapYear}年の世界境界。${atlasCountryName(entry)}を強調表示しています。`)) : regionFeature ? appState.atlasRegion === "中央アジア" ? `${mapYear}年資料の世界地図。中央アジアに分類した9か国を網掛けで強調表示しています。` : `${mapYear}年資料の世界地図。${appState.atlasRegion}の概略範囲を網掛けで強調表示しています。` : `${mapYear}年資料の正確な海岸線。国境は非表示です。`;
   } catch (error) {
     if (requestId !== historicalMapRequest) return;
-    $("#mapDataStatus").textContent = "地図の読込に失敗";
+    $("#historicalBorderData").classList.remove("is-burning-out");
+    $("#historicalRegionData").classList.remove("is-burning-out");
     $("#mapDataStatus").textContent = error.message;
   }
 }
@@ -1488,7 +1525,7 @@ function renderCollectionPage(start = 0) {
 
 function publicNoteCountryMarkup(item) {
   const country = escapeHtml(item.country);
-  const atlasEntry = historicalAtlas.find((entry) => atlasCollectionScopes.get(atlasScopeKey(entry))?.includes(item.id));
+  const atlasEntry = atlasEntryByNote.get(item.id);
   // The atlas uses a regional flag for these occupation notes, whose issuer was the Japanese military.
   if (!atlasEntry || atlasEntry.currencyKey === "philippines-japanese-occupation-peso") return country;
   // The 1914 imperial note is grouped with the Papiermark in the atlas by currency.

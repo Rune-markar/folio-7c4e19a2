@@ -48,7 +48,16 @@ as a solid line and the Manchukuo approximation as a separate dashed line.
 Neither outline is filled. The Manchukuo entry highlights the approximation
 when it is itself selected.
 
-The atlas normally reads the matching file under `display/`. It stores the same
+The atlas first loads `display/coast.json.gz` for the 2018 base map and, on
+demand, `display/history.json.gz` for the other years. These are drawing caches
+derived from the original GeoJSON. They store the same projected SVG paths
+(including all islands and holes), feature properties and full-precision
+camera calculations used by the browser. Identical rings are shared across
+years, with signed references preserving the original direction. Rebuild both
+together with `node scripts/build-map-drawings.mjs` after changing map data
+or projection code. Run it with `--check` to verify the committed files.
+
+The per-year fallback file under `display/` stores the same
 coordinates as integer deltas in encoded-polyline format (six decimal places),
 compressed with gzip. All feature properties, rings and polygon parts survive
 the round trip. Regenerate these files with `node scripts/pack-atlas.mjs`; the
