@@ -1,4 +1,5 @@
 import { distribution, regionOf, periodOf, selectPlateIndex } from "./dashboard.mjs?v=random-start";
+import { initPurchases } from "./purchase.mjs";
 import { japanBanknotes } from "../japan-banknotes.mjs";
 import { saveSharedChange, publicItem, publicDescription, publicDescriptionFields } from "./shared-collection.mjs";
 import { collectionForLedger, publication } from "./public-collection.mjs";
@@ -154,6 +155,7 @@ async function syncPublicCollection(){
   const refreshButton = $("sync-now");
   if (refreshButton.disabled) return;
   refreshButton.disabled = true;
+  purchases.render();
   const previousSnapshot = publishedSnapshot;
   const rules = import(ACHIEVEMENT_RULES_URL).catch(() => null);
   const state=$("sync-state");state.className="";state.innerHTML="<i></i> 同期中";setText("公開サイトを確認しています","sync-updated");
@@ -200,6 +202,7 @@ async function syncPublicCollection(){
     achievementLoadFailed = true;
   } finally {
     refreshButton.disabled = false;
+    purchases.render();
     requestViewRender("achievements", renderAchievements);
   }
 }
@@ -435,13 +438,14 @@ function collectionCard(note) {
 }
 
 function showView(view){
-  const safe=["dashboard","collection","surplus","records","achievements"].includes(view)?view:"dashboard";
+  const safe=["dashboard","collection","surplus","records","achievements","purchases"].includes(view)?view:"dashboard";
   document.querySelectorAll("[data-view]").forEach(element=>element.classList.toggle("active",element.dataset.view===safe));
   document.querySelectorAll("[data-view-link]").forEach(element=>element.classList.toggle("active",element.dataset.viewLink===safe));
   if (safe !== "collection" && chartFilter) clearChartFilter();
   const render = pendingViews.get(safe);
   pendingViews.delete(safe);
   render?.();
+  if (safe === "purchases") purchases.render();
   if(location.hash!==`#${safe}`)history.replaceState(null,"",`#${safe}`);
   scrollTo({top:0,behavior:"instant"});
 }
@@ -545,13 +549,13 @@ $("import-data").addEventListener("change",async event=>{
 });
 $("reset-demo").textContent="ローカル下書きを消去";
 $("reset-demo").addEventListener("click",()=>{
-  if(!confirm("ローカル下書き、私有台帳、市場証拠を消去しますか？"))return;
+  if(!confirm("ローカル下書き、私有台帳、市場証拠を消去しますか？ 購入候補は残ります。"))return;
   privateNotes=[];
   privateMarket=marketData();
   localStorage.removeItem(PRIVATE_MARKET_KEY);
   requestViewRender("surplus", renderSurplus);
   savePrivate();
-  toast("ローカルデータを消去しました");
+  toast("下書き・私有台帳・市場証拠を消去しました");
 });
 const issueSelect = $("register-form").elements.issue;
 for (const issue of japanBanknotes) issueSelect.add(new Option(issue.title + " · " + issue.year, issue.id));
@@ -733,6 +737,7 @@ publishForm.addEventListener("submit", async event => {
   try {
     const database = await saveSharedChange(token, {kind: "register", draft: pendingDraft});
     acceptCollection(database);
+    purchases.render();
     renderPublicCollection();
     $("sync-updated").textContent = "共有台帳を保存しました。収集実績と展示は公開データ更新後に反映されます。";
     $("sync-state").textContent = "保存済み";
@@ -757,6 +762,11 @@ try {
     if (previousCache) acceptCollection(previousCache);
   }
 } catch {}
+const purchases = initPurchases({
+  getCollection: () => snapshotFromCache || !publishedSnapshot ? null : sharedDatabase,
+  syncing: () => $("sync-now").disabled,
+  refresh: syncPublicCollection, esc, toast
+});
 addEventListener("hashchange",()=>showView(location.hash.slice(1)));
 requestViewRender("achievements", renderAchievements);
 showView(location.hash.slice(1));

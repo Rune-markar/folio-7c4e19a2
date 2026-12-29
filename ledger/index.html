@@ -9,6 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="bll.svg">
 <link rel="stylesheet" href="styles.css?v=ledger-dark">
 <link rel="stylesheet" href="dashboard.css?v=ledger-dark">
+<link rel="stylesheet" href="purchase.css?v=lots-1">
 </head><body><div class="app-shell">
 <header class="masthead">
   <div>
@@ -20,6 +21,7 @@
       <a href="#dashboard" data-view-link="dashboard">ダッシュボード</a>
       <a href="#collection" data-view-link="collection">コレクション</a>
       <a href="#achievements" data-view-link="achievements">収集実績</a>
+      <a href="#purchases" data-view-link="purchases">購入候補</a>
       <a href="#surplus" data-view-link="surplus">余剰・出品</a>
       <a href="#records" data-view-link="records">収支・データ</a>
     </nav>
@@ -109,6 +111,27 @@
   <div id="theme-pages"><button type="button" id="theme-prev" class="secondary-action">前へ</button>
     <span id="theme-count" role="status"></span><button type="button" id="theme-next" class="secondary-action">次へ</button></div>
 </section>
+<section class="view" id="purchases" data-view="purchases">
+  <header class="view-header">
+    <div><h1>購入候補</h1><p>送料・手数料込みで、新たに集められる1種類あたりの金額を比べます。</p></div>
+    <button type="button" class="primary-action" id="lot-add">＋ セットを追加</button>
+  </header>
+  <div class="lot-tools">
+    <span role="status" id="lot-source"></span>
+    <button id="lot-refresh" type="button">所蔵を再読込</button>
+  </div>
+  <div id="lot-results"></div>
+  <details class="lot-help">
+    <summary>比較の基準とデータの保存先</summary>
+    <p>販売中の固定セットを確認してから24時間以内で、公開台帳にない候補が2種類以上あるものを比較します。日本は券種、外国は発行体と額面で数えます。外国の同額面を所蔵し、通貨や年が一致しない場合は判別不能に含めます。</p>
+    <p>状態や希少性は採点しません。未登録の手持ちや下書きは購入前に確認してください。「購入済み」にしても所蔵数や収支は変わりません。</p>
+    <p>購入候補はこのブラウザ内に保存します。台帳のバックアップとは別に下のJSONで移せます。定期調査の通知は自動で取り込まれません。</p>
+  </details>
+  <div class="lot-transfer">
+    <button class="secondary-action" id="lot-import" type="button">候補を取り込む</button>
+    <button class="secondary-action" id="lot-export" type="button">候補のJSONを書き出す</button>
+  </div>
+</section>
 <section class="view" id="surplus" data-view="surplus">
   <header class="view-header compact"><h1>余剰・出品</h1><span class="big-count">重複 <b id="surplus-count">0</b> 種類</span></header>
   <div class="pipeline-summary"><article><span>売却候補</span><strong id="pipeline-candidate">0</strong></article><i>→</i><article><span>出品中</span><strong id="pipeline-listed">0</strong></article><i>→</i><article><span>売却済み</span><strong id="pipeline-sold">0</strong></article></div>
@@ -126,10 +149,45 @@
   <a href="#collection" data-view-link="collection"><span>▱</span><b>所蔵</b></a>
   <a href="#achievements" data-view-link="achievements"><span aria-hidden="true">◇</span><b>収集実績</b></a>
   <button class="bottom-add" data-open-register aria-label="紙幣を登録">＋</button>
+  <a href="#purchases" data-view-link="purchases" aria-label="購入候補"><span aria-hidden="true">◎</span><b>候補</b></a>
   <a href="#surplus" data-view-link="surplus"><span>↗</span><b>余剰</b></a>
   <a href="#records" data-view-link="records"><span>≋</span><b>収支</b></a>
 </nav>
 </div>
+<dialog id="lot-editor" aria-labelledby="lot-heading">
+  <form id="lot-form" method="dialog" autocomplete="off">
+    <div class="dialog-heading"><h2 id="lot-heading">セットを追加</h2><button type="button" class="dialog-close" aria-label="閉じる" data-lot-close>×</button></div>
+    <p class="form-note">固定価格で内容が確定したセットを入力してください。URLからの自動取得は行いません。</p>
+    <div class="lot-fields">
+      <label class="lot-wide">商品名（任意）<input name="title" maxlength="140" placeholder="例　アジアの紙幣セット"></label>
+      <label class="lot-wide">商品URL<input required name="url" type="url" placeholder="https://" inputmode="url"></label>
+      <label>税込価格（円）<input type="number" name="price" min="1" required inputmode="numeric"></label>
+      <label>総枚数<input type="number" name="pieces" min="2" required inputmode="numeric"></label>
+      <label>送料（円）<input type="number" name="shipping" min="0" required inputmode="numeric" placeholder="送料込みは0"></label>
+      <label>必須手数料（円）<input type="number" name="fee" min="0" required inputmode="numeric" placeholder="なしは0"></label>
+      <label class="lot-wide">検討状況<select name="status"><option value="available">販売中・固定価格</option><option value="watch">値下げ待ち</option><option value="purchased">購入済み</option><option value="pass">見送り</option><option value="sold">販売終了</option></select></label>
+      <label class="lot-wide">出品を確認した日時（端末の時刻）<input name="checkedAt" type="datetime-local" required></label>
+    </div>
+    <button type="button" id="lot-now" class="secondary-action">今の時刻に更新</button>
+    <h3>判別できた紙幣</h3>
+    <p class="form-note">総枚数との差は判別不能として集計します。外国紙幣は基本通貨単位に換算してください（例　1角は0.1元）。</p>
+    <div id="lot-notes"></div>
+    <div class="lot-transfer"><button type="button" class="secondary-action" id="lot-foreign">＋ 外国紙幣</button><button type="button" class="secondary-action" id="lot-japan">＋ 日本紙幣</button></div>
+    <datalist id="lot-countries"></datalist><datalist id="lot-currencies"></datalist>
+    <div class="lot-save"><span id="lot-count"></span><button class="primary-action" type="submit">保存して比較</button></div>
+    <p role="alert" class="lot-error"></p>
+  </form>
+</dialog>
+<dialog id="lot-transfer-dialog" aria-labelledby="lot-transfer-heading">
+  <form method="dialog" id="lot-import-form">
+    <div class="dialog-heading"><h2 id="lot-transfer-heading">候補を取り込む</h2><button type="button" class="dialog-close" aria-label="閉じる" data-lot-close>×</button></div>
+    <p class="form-note">購入候補のJSONファイルを選ぶか、比較用の出品データを貼り付けてください。既存の候補は残ります。</p>
+    <input id="lot-file" aria-label="候補ファイル" type="file" accept=".json,application/json">
+    <textarea required id="lot-json" aria-label="候補のJSON" rows="7" placeholder="出品の配列 [ … ]"></textarea>
+    <p role="alert" class="lot-error"></p>
+    <div class="dialog-actions"><button class="primary-action" type="submit">取り込む</button></div>
+  </form>
+</dialog>
 <dialog id="register-dialog"><form method="dialog" id="register-form"><div class="dialog-heading"><div><h2>紙幣を登録</h2></div><button class="dialog-close" type="button" data-close-register aria-label="閉じる">×</button></div><p class="form-note">入力は下書きに保存します。次の画面で公開項目を確認して共有台帳に登録できます。</p><div class="form-grid">
 <label>国・地域<input name="country" required placeholder="例：フランス"></label><label>通貨<input name="currency" required placeholder="例：フラン"></label><label>額面<input name="denomination" required placeholder="例：50"></label><label>発行年<input name="year" inputmode="numeric" placeholder="例：1992"></label><label>枚数<input name="quantity" type="number" min="1" value="1" required></label><label>うち重複枚数<input name="duplicateQty" type="number" min="0" value="0" required></label><label>照合した券種<select name="issue"><option value="">未指定</option></select></label><label>取得原価（円）<input name="acquisitionCost" type="number" min="0" value="0"></label><label>取得目的<select name="acquisitionPurpose"><option>自己コレクション</option><option>セット購入に伴う余剰</option><option>交換</option><option>贈与等</option><option>販売を予定した取得</option></select></label>
 </div>
@@ -171,5 +229,5 @@
     <button type="button" id="achievement-notice-close" class="secondary-action">閉じる</button>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="pricing.js?banknote-lifecycle-ledger"></script><script src="app.js?random-start" type="module"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="pricing.js?banknote-lifecycle-ledger"></script><script src="app.js?lots-1" type="module"></script>
 </body></html>
