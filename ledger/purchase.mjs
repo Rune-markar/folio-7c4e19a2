@@ -1,60 +1,13 @@
-import { listingId, rankLots } from "./lot-comparison.mjs";
+import { rankLots } from "./lot-comparison.mjs";
+import { statuses, validateLots } from "./purchase-data.mjs";
+import { connectSurvey } from "./survey.mjs";
 import { japanBanknotes } from "../japan-banknotes.mjs";
+export { validateLots };
 
 const key = "banknote-circulation-purchases-v1";
-const statuses = new Map([["available","比較中"], ["watch","値下げ待ち"], ["purchased","購入済み"], ["pass","見送り"], ["sold","販売終了"]]);
-const issues = new Set(japanBanknotes.map(issue => issue.id));
 const $ = id => document.getElementById(id);
 const yen = n => "¥" + Math.round(n).toLocaleString("ja-JP");
 const dateTime = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0,16);
-const positive = n => Number.isSafeInteger(n) && n > 0;
-
-function normalizeLot(lot, now) {
-  const url = listingId(lot?.url);
-  if (!url) throw Error("https から始まる商品ページのURLを指定してください。");
-  if (!statuses.has(lot.status)) throw Error("検討状況を確認してください。");
-  const time = Date.parse(lot.checkedAt);
-  if (typeof lot.checkedAt !== "string" || !Number.isFinite(time) || time > now) throw Error("出品の確認日時は現在以前にしてください。");
-  const {price, shipping, fee, pieces} = lot;
-  if (!positive(price) || ![shipping, fee].every(n => Number.isSafeInteger(n) && n >= 0) ||
-      !positive(price + shipping + fee)) throw Error("価格・送料・手数料を円単位で入力してください。");
-  if (!positive(pieces) || pieces < 2 || !Array.isArray(lot.notes)) throw Error("総枚数と紙幣の内訳を確認してください。");
-  let remaining = pieces;
-  const notes = lot.notes.map(note => {
-    const qty = note?.qty === undefined ? 1 : note.qty;
-    if (!positive(qty)) throw Error("紙幣ごとの枚数は1以上の整数にしてください。");
-    remaining -= qty;
-    if (note?.japanIssueId) {
-      if (!issues.has(note.japanIssueId)) throw Error("日本紙幣の券種を選択してください。");
-      return {japanIssueId: note.japanIssueId, qty};
-    }
-    if (typeof note?.country !== "string" || typeof note.currency !== "string" ||
-        !["number","string"].includes(typeof note.denomination)) throw Error("外国紙幣の内訳を確認してください。");
-    const country = note.country.trim(), currency = note.currency.trim();
-    const denomination = String(note?.denomination ?? "").trim(), year = String(note?.year ?? "").trim();
-    if (!country || !currency || !denomination) throw Error("外国紙幣の国・通貨・額面を入力してください。");
-    return {country, currency, denomination, year, qty};
-  });
-  if (remaining < 0) throw Error("紙幣の内訳が総枚数を超えています。");
-  return { title: String(lot.title ?? "").trim().slice(0,140), url, status: lot.status,
-    checkedAt: new Date(time).toISOString(), price, shipping, fee, pieces, notes };
-}
-
-// Validate the entire batch before replacing any browser data.
-export function validateLots(input, now = Date.now()) {
-  if (!Array.isArray(input)) throw Error("購入候補のJSON配列を指定してください。");
-  const urls = new Set();
-  return input.map((lot, index) => {
-    try {
-      const row = normalizeLot(lot, now);
-      if (urls.has(row.url)) throw Error("同じ商品URLが登録済みです。既存の候補を編集してください。");
-      urls.add(row.url);
-      return row;
-    } catch (error) {
-      throw Error(`${index + 1}件目　${error.message}`);
-    }
-  });
-}
 
 export function initPurchases({getCollection, syncing, refresh, esc, toast}) {
   const form = $("lot-form"), editor = $("lot-editor"), list = $("lot-notes"), results = $("lot-results");
@@ -62,11 +15,11 @@ export function initPurchases({getCollection, syncing, refresh, esc, toast}) {
   let lots = [], editIndex = -1, timer, storageProblem = false, saved;
   try {
     saved = localStorage.getItem(key);
-    lots = validateLots(JSON.parse(saved ?? "[]"));
+    lots = validateLots(JSON.parse(saved ?? "[]"), Date.now(), true);
   } catch { storageProblem = true; }
 
   function commit(rows) {
-    const next = validateLots(rows);
+    const next = validateLots(rows, Date.now(), true);
     if (localStorage.getItem(key) !== saved) throw Error("別のタブで候補が更新されました。再読み込みしてください。");
     const json = JSON.stringify(next);
     try { localStorage.setItem(key, json); }
@@ -82,7 +35,7 @@ export function initPurchases({getCollection, syncing, refresh, esc, toast}) {
     const combined = rank > 1 ? `<p class="lot-extra">1位と両方で ${yen(first.total + result.total)} · 計${first.types + result.additionalTypesAfterFirst}種類<br>${
       result.additionalTypesAfterFirst ? `さらに${result.additionalTypesAfterFirst}種類（1種類 ${yen(result.perAdditionalType)}）` : "1位と重なるため追加は0種類"}</p>` : "";
     return `<article class="surface lot-card${rank === 1 ? " lot-best" : ""}">
-      <div class="lot-line"><b>${label}</b>
+      <div class="lot-line"><b>${label}${lot.source === "survey" ? " · 定期調査" : ""}</b>
       <small>確認 ${dateTime(Date.parse(lot.checkedAt)).replace("T"," ")}</small></div>
       <h2><a href="${esc(lot.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${esc(title)} ↗</a></h2>
       ${result ? `<div class="lot-score"><div>追加1種類あたり<strong>${yen(result.perType)}</strong></div>
@@ -251,5 +204,13 @@ export function initPurchases({getCollection, syncing, refresh, esc, toast}) {
     }
   };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
-  return {render};
+  const checkSurvey = connectSurvey({
+    read: () => {
+      if (storageProblem || saved !== localStorage.getItem(key)) throw Error("候補を読み直すためページを再読み込みしてください。");
+      return lots;
+    },
+    commit,
+    editing: () => editor.open || transfer.open
+  });
+  return {render, checkSurvey};
 }

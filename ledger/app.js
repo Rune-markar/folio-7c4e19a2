@@ -1,5 +1,5 @@
 import { distribution, regionOf, periodOf, selectPlateIndex } from "./dashboard.mjs?v=random-start";
-import { initPurchases } from "./purchase.mjs";
+import { initPurchases } from "./purchase.mjs?v=survey-1";
 import { japanBanknotes } from "../japan-banknotes.mjs";
 import { saveSharedChange, publicItem, publicDescription, publicDescriptionFields } from "./shared-collection.mjs";
 import { collectionForLedger, publication } from "./public-collection.mjs";
@@ -445,7 +445,7 @@ function showView(view){
   const render = pendingViews.get(safe);
   pendingViews.delete(safe);
   render?.();
-  if (safe === "purchases") purchases.render();
+  if (safe === "purchases") { purchases.render(); purchases.checkSurvey(); }
   if(location.hash!==`#${safe}`)history.replaceState(null,"",`#${safe}`);
   scrollTo({top:0,behavior:"instant"});
 }

@@ -52,3 +52,11 @@
   .lot-transfer button,.lot-save button { padding-inline:10px }
   .lot-save { gap:6px }
 }
+.survey-bar { border-top:0; padding-block:10px; overflow-wrap:anywhere }
+#survey-settings { margin:8px 0 18px; overflow-wrap:anywhere }
+#survey-settings a { color:var(--acid) }
+#survey-settings ol { padding-left:1.5em }
+#survey-settings li { margin-block:6px }
+#survey-token { display:block; width:min(100%,30rem); min-height:44px; font-size:16px; margin-top:6px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:5px }
+#survey-settings button { min-height:44px }
+#purchases [hidden] { display:none }

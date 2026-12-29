@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="bll.svg">
 <link rel="stylesheet" href="styles.css?v=ledger-dark">
 <link rel="stylesheet" href="dashboard.css?v=ledger-dark">
-<link rel="stylesheet" href="purchase.css?v=lots-1">
+<link rel="stylesheet" href="purchase.css?v=survey-1">
 </head><body><div class="app-shell">
 <header class="masthead">
   <div>
@@ -120,12 +120,31 @@
     <span role="status" id="lot-source"></span>
     <button id="lot-refresh" type="button">所蔵を再読込</button>
   </div>
+  <div class="lot-tools survey-bar">
+    <span>定期調査　<span id="survey-state" role="status">未接続</span></span>
+    <button type="button" id="survey-check" hidden>今すぐ確認</button>
+  </div>
+  <details id="survey-settings" class="lot-help">
+    <summary>定期調査の自動取込設定</summary>
+    <p>本人の端末でのみ設定してください。台帳を開くと調査結果を取り込みます。手入力や編集済みの候補は上書きしません。</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=Banknote%20survey&amp;contents=read" target="_blank" rel="noopener noreferrer">GitHubで専用トークンを作成 ↗</a></li>
+      <li>Only select repositories で <b>banknote-survey-inbox</b> だけを選択。Contents は Read-only とし、他の権限は追加しないでください。</li>
+      <li>発行したトークンを下に貼り付けます。公開台帳の登録用トークンは使わないでください。</li>
+    </ol>
+    <form id="survey-form" autocomplete="off">
+      <label>調査専用の読み取りトークン<input type="password" id="survey-token" autocomplete="off" required spellcheck="false" autocapitalize="none"></label>
+      <p>自動取込のため、このブラウザに保存します。同じドメインの他のページからも読み取れるため、専用トークンだけを使用してください。期限切れ時は再設定が必要です。</p>
+      <button type="submit" class="secondary-action">接続して取り込む</button>
+      <button type="button" class="text-action" id="survey-disconnect" hidden>この端末の接続を解除</button>
+    </form>
+  </details>
   <div id="lot-results"></div>
   <details class="lot-help">
     <summary>比較の基準とデータの保存先</summary>
     <p>販売中の固定セットを確認してから24時間以内で、公開台帳にない候補が2種類以上あるものを比較します。日本は券種、外国は発行体と額面で数えます。外国の同額面を所蔵し、通貨や年が一致しない場合は判別不能に含めます。</p>
     <p>状態や希少性は採点しません。未登録の手持ちや下書きは購入前に確認してください。「購入済み」にしても所蔵数や収支は変わりません。</p>
-    <p>購入候補はこのブラウザ内に保存します。台帳のバックアップとは別に下のJSONで移せます。定期調査の通知は自動で取り込まれません。</p>
+    <p>購入候補はこのブラウザ内に保存します。台帳のバックアップとは別に下のJSONで移せます。定期調査の結果は接続した端末に取り込みます。編集した候補は以後、自動更新の対象外です。</p>
   </details>
   <div class="lot-transfer">
     <button class="secondary-action" id="lot-import" type="button">候補を取り込む</button>
@@ -229,5 +248,5 @@
     <button type="button" id="achievement-notice-close" class="secondary-action">閉じる</button>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="pricing.js?banknote-lifecycle-ledger"></script><script src="app.js?lots-1" type="module"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="pricing.js?banknote-lifecycle-ledger"></script><script src="app.js?survey-1" type="module"></script>
 </body></html>
