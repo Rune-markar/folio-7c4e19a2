@@ -347,16 +347,12 @@ const historicalBoundaryFeatures = new Map([
   }]
 ]);
 let historicalMapRequest = 0;
-let historicalMapExitPromise = null;
-const historicalMapExitDuration = 160;
 const mapViewport = { width: 1000, height: 480, minScale: 1, maxScale: 18 };
 let mapBaseCamera = { x: 0, y: 0, scale: 1 };
 let mapCamera = { ...mapBaseCamera };
 const mapPointers = new Map();
 let mapGestureDistance = 0;
 let mapGestureMoved = false;
-let suppressNextMapClick = false;
-let mapClickSuppressionTimer = 0;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -597,8 +593,15 @@ function selectAtlasEntry(entry, { revealMap = false } = {}) {
     $(".world-map").focus({ preventScroll: true });
     $(".world-map-wrap").scrollIntoView({ block: "center", behavior: "instant" });
   } else if (mobileAtlasLayout.matches && !$("#atlasRelations").hidden) {
-    $(".world-map-wrap").scrollIntoView({ block: "nearest" });
+    $(".world-map-wrap").scrollIntoView({ block: "nearest", behavior: "instant" });
   }
+}
+
+function selectMapCountry(featureName) {
+  const entry = latestAtlasEntryForFeatureName(featureName);
+  if (!entry) return;
+  setArchivePlatesOpen(false);
+  selectAtlasEntry(entry);
 }
 
 function selectAtlasRegion(era, region) {
@@ -784,17 +787,33 @@ function archivePlates(items) {
     (museumPublicImage(item, "front") || museumPublicImage(item, "back")));
 }
 
+function setArchivePlatesOpen(open) {
+  const toggle = $("#plateToggle");
+  if (toggle.hidden) return;
+  const panel = $("#archivePlates");
+  if (panel.hidden === !open) return;
+  panel.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+  $("span", toggle).textContent = open ? "ランダム展示を閉じる" : "ランダム展示を開く";
+}
+
 // Initialise once so map changes, resizing and returning from a detail keep the same plate.
 function initArchivePlates({ selectPlateIndex, anotherPlateIndex }) {
   const notes = archivePlates(appState.database.items);
   const panel = $("#archivePlates");
+  const toggle = $("#plateToggle");
+  toggle.hidden = !notes.length;
+  toggle.onclick = () => setArchivePlatesOpen(panel.hidden);
+  setArchivePlatesOpen(true);
   const button = $("#plateNote");
   const art = $("#plateArt");
   let index = selectPlateIndex(notes);
 
   function display(next) {
-    panel.hidden = !notes.length;
-    if (panel.hidden) return;
+    if (!notes.length) {
+      toggle.hidden = panel.hidden = true;
+      return;
+    }
     index = (next + notes.length) % notes.length;
     const note = notes[index];
     $("#plateDetails").dataset.museumNote = note.id;
@@ -845,10 +864,6 @@ function renderDashboard() {
       $(".era-track span", eraList).style.width = (selectedEraIndex / (eras.length - 1) * 100) + "%";
     }
   }
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    centerActiveEra();
-    syncHorizontalPickers();
-  }));
   const eraEntries = historicalAtlas.filter((entry) => entry.era === appState.atlasEra);
   $("#eraPickerValue").textContent = appState.atlasEra || "選択";
   $("#eraPickerSummary").textContent = `${eras.length}年代から選択`;
@@ -880,17 +895,22 @@ function renderDashboard() {
   }).join("") : `<span class="picker-guidance">先に地域を選択してください</span>`;
   const selectedEntry = selectedAtlasEntry();
   renderAtlasRelations($("#atlasRelations"), selectedEntry);
-  const activeCountry = $("#countrySymbols .is-active");
-  if (activeCountry) {
-    const strip = $("#countrySymbols");
-    strip.scrollLeft += activeCountry.getBoundingClientRect().left - strip.getBoundingClientRect().left;
-  }
   $("#atlasNextStep").textContent = selectedEntry
     ? ""
     : appState.atlasRegion
       ? `次は「03 国名」から選択してください。地図上の国から直接選ぶこともできます。`
       : `次は「02 地域」を選択してください。`;
   renderAtlasMap();
+  // Measure once the selection and any cached boundaries are ready to paint.
+  requestAnimationFrame(() => {
+    const strip = $("#countrySymbols");
+    const activeCountry = $(".is-active", strip);
+    if (activeCountry) {
+      strip.scrollLeft += activeCountry.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    }
+    centerActiveEra();
+    syncHorizontalPickers();
+  });
 }
 
 function equalEarthPoint(coordinate) {
@@ -1038,23 +1058,6 @@ async function loadHistoricalMap(year) {
   return historicalMapCache.get(year);
 }
 
-function retireHistoricalHighlight() {
-  const groups = [$("#historicalBorderData"), $("#historicalRegionData")];
-  if (!groups.some((group) => group.childElementCount) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return Promise.resolve();
-  }
-  if (historicalMapExitPromise) return historicalMapExitPromise;
-  groups.forEach((group) => group.classList.add("is-burning-out"));
-  $("#historicalLabel").classList.remove("is-visible");
-  $("#mapDataStatus").textContent = "境界を切替中";
-  historicalMapExitPromise = new Promise((resolve) => {
-    window.setTimeout(resolve, historicalMapExitDuration);
-  }).finally(() => {
-    historicalMapExitPromise = null;
-  });
-  return historicalMapExitPromise;
-}
-
 // Coastlines, selection and coverage share immutable features, but each layer
 // needs its own DOM nodes and accessibility attributes.
 const featurePaths = new WeakMap();
@@ -1197,11 +1200,6 @@ function attachMapInteractions() {
   });
   const finishPointer = (event) => {
     if (!mapPointers.has(event.pointerId)) return;
-    if (mapGestureMoved) {
-      suppressNextMapClick = true;
-      window.clearTimeout(mapClickSuppressionTimer);
-      mapClickSuppressionTimer = window.setTimeout(() => { suppressNextMapClick = false; }, 400);
-    }
     mapPointers.delete(event.pointerId);
     if (!mapPointers.size) svg.classList.remove("is-interacting");
   };
@@ -1294,9 +1292,14 @@ async function renderAtlasMap() {
   }
   $("#mapTitle").textContent = entry ? `${atlasCountryName(entry)}の歴史地図` : "世界地図";
   $("#mapDataStatus").textContent = `${mapYear}年資料を読込中`;
+  // Fade the previous selection only while waiting for an uncached map.
+  const regionGroup = $("#historicalRegionData");
+  const borderGroup = $("#historicalBorderData");
+  regionGroup.classList.add("is-burning-out");
+  borderGroup.classList.add("is-burning-out");
   try {
     const [data, coastlineData] = await Promise.all([
-      loadHistoricalMap(mapYear), loadHistoricalMap(2018), retireHistoricalHighlight()
+      loadHistoricalMap(mapYear), loadHistoricalMap(2018)
     ]);
     if (requestId !== historicalMapRequest) return;
     const boundaryFeature = entry?.boundaryKey ? historicalBoundaryFeatures.get(entry.boundaryKey) : null;
@@ -1317,10 +1320,8 @@ async function renderAtlasMap() {
     if (!group.childElementCount) {
       group.replaceChildren(...coastlineData.features.map((feature) => mapHighlightPath(feature, "map-territory", 0, true)));
     }
-    const regionGroup = $("#historicalRegionData");
     regionGroup.classList.remove("is-burning-out");
     regionGroup.replaceChildren(...regionalFeatures.map((feature, index) => mapHighlightPath(feature, "map-region-hatch map-highlight-entering", index)));
-    const borderGroup = $("#historicalBorderData");
     borderGroup.classList.remove("is-burning-out");
     borderGroup.replaceChildren(...selected.map((feature, index) => {
       const precision = Number(feature.properties?.BORDERPRECISION || 3);
@@ -1367,8 +1368,8 @@ async function renderAtlasMap() {
     $("#mapDescription").textContent = entry ? (entry.mapDescription || (entry.focusCoordinates && !selected.length ? `${mapYear}年の世界境界。基礎資料に個別境界がないため、${atlasCountryName(entry)}の位置を示しています。` : outlineOnly ? `${mapYear}年の境界資料。${entry.mapBoundaryLabel || `${atlasCountryName(entry)}の外郭`}を線で表示しています。` : `${mapYear}年の世界境界。${atlasCountryName(entry)}を強調表示しています。`)) : regionFeature ? appState.atlasRegion === "中央アジア" ? `${mapYear}年資料の世界地図。中央アジアに分類した9か国を網掛けで強調表示しています。` : `${mapYear}年資料の世界地図。${appState.atlasRegion}の概略範囲を網掛けで強調表示しています。` : `${mapYear}年資料の正確な海岸線。国境は非表示です。`;
   } catch (error) {
     if (requestId !== historicalMapRequest) return;
-    $("#historicalBorderData").classList.remove("is-burning-out");
-    $("#historicalRegionData").classList.remove("is-burning-out");
+    borderGroup.replaceChildren();
+    regionGroup.replaceChildren();
     $("#mapDataStatus").textContent = error.message;
   }
 }
@@ -1721,13 +1722,10 @@ function attachEvents() {
       selectAtlasEntry(entry);
     }
     const mapTarget = event.target.closest("[data-map-feature-name]");
-    if (event.target.closest(".world-map") && suppressNextMapClick) {
-      suppressNextMapClick = false;
-      window.clearTimeout(mapClickSuppressionTimer);
-      return;
-    }
-    if (mapTarget) {
-      selectAtlasEntry(latestAtlasEntryForFeatureName(mapTarget.dataset.mapFeatureName));
+    // Ignore the click produced by a drag. A new pointerdown starts a fresh
+    // gesture even when the previous touch ended without a click.
+    if (mapTarget && (!mapGestureMoved || event.detail === 0)) {
+      selectMapCountry(mapTarget.dataset.mapFeatureName);
     }
     const scrollTarget = event.target.closest("[data-scroll-target]");
     if (scrollTarget) {
@@ -1750,7 +1748,7 @@ function attachEvents() {
     const noteTarget = event.target.closest?.("[data-note-id]");
     if (noteTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); openPublicNote(museumItem(noteTarget.dataset.noteId)); }
     const mapTarget = event.target.closest?.("[data-map-feature-name]");
-    if (mapTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); selectAtlasEntry(latestAtlasEntryForFeatureName(mapTarget.dataset.mapFeatureName)); }
+    if (mapTarget && ["Enter", " "].includes(event.key)) { event.preventDefault(); selectMapCountry(mapTarget.dataset.mapFeatureName); }
     if (event.target.matches?.(".world-map")) {
       const panBy = 45;
       const actions = {
@@ -1779,6 +1777,7 @@ function attachEvents() {
   $("#clearAtlasSelection").addEventListener("click", () => {
     const entry = selectedAtlasEntry();
     if (!entry) return;
+    setArchivePlatesOpen(true);
     selectAtlasRegion(appState.atlasEra, atlasRegion(entry));
   });
   $("#moreItems").addEventListener("click", () => {
