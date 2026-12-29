@@ -65,3 +65,45 @@ test("全展示候補が資料IDから正しい地図期を選び、同じURLで
   assert.equal(atlasEntryByNote.get("ve-20-2014").currencyKey, "venezuela-strong-bolivar");
   assert.equal(atlasEntryByNote.get("unknown"), undefined);
 });
+
+test("展示は初期表示で開き、地図上の国選択で閉じ、再表示しても同じ券面を維持する", () => {
+  const context = archive(JSON.parse(read("data/museum.json")).imageRecords);
+  vm.runInContext("appState", context).database = JSON.parse(read("data/collection.json"));
+  const label = {};
+  const toggle = {
+    hidden: true,
+    querySelector: () => label,
+    setAttribute(name, value) { this[name] = value; }
+  };
+  const panel = {hidden: true, querySelectorAll: () => []};
+  const elements = {
+    "#plateToggle": toggle, "#archivePlates": panel, "#plateNote": {}, "#plateCaption": {},
+    "#plateArt": {addEventListener() {}}, "#plateDetails": {dataset: {}},
+    "#platePrevious": {}, "#plateNext": {}, "#plateShuffle": {}
+  };
+  context.document = {querySelector: key => elements[key]};
+  context.persistAtlasSelection = () => {};
+  context.renderDashboard = () => {};
+  context.initArchivePlates({selectPlateIndex, anotherPlateIndex});
+  const displayed = () => elements["#plateDetails"].dataset.museumNote;
+  const initial = displayed();
+  assert.ok(initial);
+  assert.equal(panel.hidden, false);
+  assert.equal(toggle["aria-expanded"], "true");
+  context.selectMapCountry("unknown");
+  assert.equal(panel.hidden, false);
+  context.selectMapCountry("Ukraine");
+  assert.equal(context.selectedAtlasEntry().era, "1992");
+  assert.equal(panel.hidden, true);
+  assert.equal(toggle["aria-expanded"], "false");
+  context.selectMapCountry("Japan");
+  assert.equal(context.selectedAtlasEntry().era, "2024");
+  assert.equal(panel.hidden, true);
+  toggle.onclick();
+  assert.equal(panel.hidden, false);
+  assert.equal(displayed(), initial);
+  elements["#plateShuffle"].onclick();
+  assert.notEqual(displayed(), initial);
+  toggle.onclick();
+  assert.equal(panel.hidden, true);
+});
