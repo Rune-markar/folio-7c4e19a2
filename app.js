@@ -768,6 +768,48 @@ function renderCurrencyChronology(entry) {
   });
 }
 
+function archivePlates(items) {
+  return items.filter(item => item.type === "banknote" &&
+    (museumPublicImage(item, "front") || museumPublicImage(item, "back")));
+}
+
+// Initialise once so map changes, resizing and returning from a detail keep the same plate.
+function initArchivePlates({ selectPlateIndex, anotherPlateIndex }) {
+  const notes = archivePlates(appState.database.items);
+  const panel = $("#archivePlates");
+  const button = $("#plateNote");
+  const art = $("#plateArt");
+  let index = selectPlateIndex(notes);
+
+  function display(next) {
+    panel.hidden = !notes.length;
+    if (panel.hidden) return;
+    index = (next + notes.length) % notes.length;
+    const note = notes[index];
+    button.dataset.museumNote = note.id;
+    $("#plateCaption").innerHTML = `<span>${publicNoteCountryMarkup(note)} · ${escapeHtml(note.year || "年代不明")}</span>
+      <strong>${escapeHtml(note.title)} <span aria-hidden="true">↗</span></strong>`;
+    art.innerHTML = Array.from({ length: Math.min(3, notes.length) }, (_, offset) => {
+      const item = notes[(index + offset) % notes.length];
+      return museumImage(item, museumPublicImage(item, "front") ? "front" : "back");
+    }).join("");
+    for (const control of panel.querySelectorAll("button:not(#plateNote)")) control.hidden = notes.length < 2;
+  }
+
+  art.addEventListener("error", event => {
+    if (event.target !== art.firstElementChild) {
+      event.target.remove();
+      return;
+    }
+    notes.splice(index, 1);
+    display(index);
+  }, true);
+  $("#platePrevious").onclick = () => display(index - 1);
+  $("#plateNext").onclick = () => display(index + 1);
+  $("#plateShuffle").onclick = () => display(anotherPlateIndex(notes.length, index));
+  display(index);
+}
+
 function renderDashboard() {
   $("#heroSpecimenCount").textContent = String(appState.database.items.length).padStart(2, "0");
   const eras = Array.from(new Map(historicalAtlas
@@ -1749,7 +1791,10 @@ async function init() {
   attachMuseumEvents();
   attachMuseumGalleryEvents();
   try {
-    await Promise.all([refresh(), initMuseum()]);
+    const [plates] = await Promise.all([
+      import("./banknote-plates.mjs").catch(() => null), refresh(), initMuseum()
+    ]);
+    if (plates) initArchivePlates(plates);
     await deviceImages.init();
     restoreArchiveRoute();
     $("#loadingState").hidden = true;
