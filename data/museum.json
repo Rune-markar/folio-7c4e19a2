@@ -328,6 +328,14 @@
     "kz-independence": [
       "カザフスタン政府「独立記念日」",
       "https://www.gov.kz/org/edu/press/news/details/477382"
+    ],
+    "smithsonian-chiao": [
+      "スミソニアン・1941年五角券の肖像",
+      "https://www.si.edu/object/5-chiao-central-bank-manchukuo-manchukuo-china-1941%3Anmah_1912683"
+    ],
+    "ve-50-catalogue": [
+      "Numista・旧50ボリバルの年銘",
+      "https://en.numista.com/205351"
     ]
   },
   "countries": {
@@ -2182,7 +2190,7 @@
     },
     "monarchy": {
       "title": "王侯貴族と君主制",
-      "description": "券面に用いられた君主の肖像を比較します。満洲国券の乾隆帝は発行当時の君主ではなく、過去の君主の表象です。",
+      "description": "満洲の五角券を入口に、同時代の君主を載せた二枚を読む。肖像の人物と銀行の発行権を分けると、王冠の意味も変わる。",
       "noteIds": [
         "manchukuo-50fen-1941",
         "gb-boe-1-1981",
@@ -2435,12 +2443,13 @@
         },
         {
           "heading": "現地のどの社会を想定した券か",
-          "text": "中国大陸向けの5円軍票は菅原道真と北野天満宮、満洲国の50分券は清の乾隆帝を採用しています。前者は日本の軍用券、後者は満洲国の発券制度の資料です。同じ戦時期の収蔵品でも、発券主体は券面ごとに読む必要があります。"
+          "text": "中国向けの五円軍票は道真の図案に軍用手票の文字を重ねた。満洲中央銀行の五角券は財神の趙公明を双龍とともに描く。発券銀行の通貨と軍が支払いに用いた手票では、その先の受取先も異なっていた。"
         }
       ],
       "sourceIds": [
         "philippine-money",
-        "manchukuo"
+        "manchukuo",
+        "smithsonian-chiao"
       ],
       "notes": {
         "jp-1-1943": "国内で使われた円券です。フィリピン向け券との比較では、額面の後に書かれた単位を確認します。",
@@ -2547,8 +2556,8 @@
     "monarchy": {
       "sections": [
         {
-          "heading": "肖像の人物と発券当時の君主を見分ける",
-          "text": "満洲国の50分券が描く乾隆帝は18世紀の清の皇帝です。1941年の券面に登場するまでにおよそ二世紀が隔たります。肖像から分かるのは発券者が選んだ歴史上の人物です。"
+          "heading": "冠をかぶった人物の名を探す",
+          "text": "満洲中央銀行の五角券は無年号。スミソニアンは1941年の同型券を記載し、右の人物を財神の趙公明としている。ひげや衣装は同時代の君主である証拠にはならない。"
         },
         {
           "heading": "同時代の肖像と並べる",
@@ -2556,7 +2565,8 @@
         }
       ],
       "sourceIds": [
-        "manchukuo"
+        "manchukuo",
+        "smithsonian-chiao"
       ]
     },
     "revolution": {
@@ -2738,8 +2748,8 @@
     "achievement-world-country-30d9-30cd-30ba-30a8-30e9": {
       "sections": [
         {
-          "heading": "2018年銘に二つのボリバルが並ぶ",
-          "text": "50旧ボリバルと2・5ボリバル・ソベラノは収蔵資料上で同じ2018年に属します。同年8月に旧100,000ボリバル・フエルテを1ボリバル・ソベラノとする換算が実施されました。額面を比較するには系列名をそろえる必要があります。"
+          "heading": "2018年の換算と旧券の年銘",
+          "text": "新五は旧五十万で、旧五十の一万倍。台帳では両方に2018年とあるが、旧五十の目録は2007〜2015年、掲載図版は2011年銘。旧券が残っていた年と刷られた年を同じとしない。"
         },
         {
           "heading": "桁が変わる前の券も読む",
@@ -2747,7 +2757,8 @@
         }
       ],
       "sourceIds": [
-        "venezuela-conversion"
+        "venezuela-conversion",
+        "ve-50-catalogue"
       ]
     },
     "achievement-world-country-30d9-30e9-30eb-30fc-30b7": {
@@ -4665,14 +4676,14 @@
         "display": true,
         "print": false,
         "source": "https://en.numista.com/224638",
-        "credit": "民国27年（1938年）、中国聯合準備銀行1角、P#J48a、維新政府章・頤和園と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
+        "credit": "民国27年（1938年）、中国聯合準備銀行1角、P#J48a、印章・頤和園と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
       },
       "back": {
         "file": "media/cn-frbc-10fen-1938-back.jpg",
         "display": true,
         "print": false,
         "source": "https://en.numista.com/224638",
-        "credit": "民国27年（1938年）、中国聯合準備銀行1角、P#J48a、維新政府章・頤和園と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
+        "credit": "民国27年（1938年）、中国聯合準備銀行1角、P#J48a、印章・頤和園と額面彩紋の表裏を照合。ページ上の画像表示はCC BY-NC-SA。非営利・継承条件を維持する。"
       }
     },
     "manchukuo-50fen-1941": {
@@ -4681,14 +4692,14 @@
         "display": true,
         "print": false,
         "source": "https://en.numista.com/245455",
-        "credit": "1941年無年号、満洲中央銀行50分、P#J141。緑色の乾隆帝像・双龍と青色の建築景観を照合し、褐色主体のP#J129とは区別した。Numista画像はCC BY-NC-SA。非営利・継承条件を維持する。"
+        "credit": "1941年無年号、満洲中央銀行50分、P#J141。緑色の趙公明像・双龍と青色の建築景観を照合し、褐色主体のP#J129とは区別した。Numista画像はCC BY-NC-SA。非営利・継承条件を維持する。"
       },
       "back": {
         "file": "media/manchukuo-50fen-1941-back.jpg",
         "display": true,
         "print": false,
         "source": "https://en.numista.com/245455",
-        "credit": "1941年無年号、満洲中央銀行50分、P#J141。緑色の乾隆帝像・双龍と青色の建築景観を照合し、褐色主体のP#J129とは区別した。Numista画像はCC BY-NC-SA。非営利・継承条件を維持する。"
+        "credit": "1941年無年号、満洲中央銀行50分、P#J141。緑色の趙公明像・双龍と青色の建築景観を照合し、褐色主体のP#J129とは区別した。Numista画像はCC BY-NC-SA。非営利・継承条件を維持する。"
       }
     },
     "jp-10000-2024": {

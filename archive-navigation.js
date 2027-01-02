@@ -33,6 +33,11 @@ function archiveUrl() {
   if (view === "catalogue") put("from", gallery.catalogueSource);
   if (view === "exhibits" || (view === "catalogue" && gallery.catalogueSource === "exhibit")) {
     put("exhibit", gallery.exhibitId);
+    if(gallery.exhibitId && gallery.web) {
+      put("mode","web");
+      if(gallery.spot!=null)put("spot",String(gallery.spot));
+      if(gallery.reverse)put("face","back");
+    }
     put("kind", gallery.kind);
   }
   if (view === "compare") {
@@ -87,8 +92,11 @@ function restoreViewSelection(p, saved, view) {
   appState.sort = ["year", "country"].includes(p.get("sort")) ? p.get("sort") : "";
   appState.limit = Math.min(Math.max(pageSize, appState.database.items.length), Math.max(pageSize, Number(p.get("limit")) || 0));
   $("#globalSearch").value = appState.search;
-  gallery.kind = ["permanent","achievement"].includes(p.get("kind")) ? p.get("kind") : "";
+  gallery.kind = ["permanent","achievement","topic"].includes(p.get("kind")) ? p.get("kind") : "";
   gallery.exhibitId = p.get("exhibit") || "";
+  gallery.web = p.get("mode")==="web";
+  gallery.spot=gallery.web&&/^\d+$/.test(p.get("spot"))?Number(p.get("spot")):null;
+  gallery.reverse=gallery.web&&p.get("face")==="back";
   gallery.catalogueSource = p.get("from") === "exhibit" ? "exhibit" : "collection";
   gallery.directory = ["people","places","techniques"].includes(p.get("category")) ? p.get("category") : "people";
   gallery.article = p.get("article") || "";
@@ -140,6 +148,7 @@ function restoreArchiveRoute() {
   if (view === "collection" && p.get("import") === "1") {
     $("#devicePanel").open = true;
   }
+  if (p.has("atlasNote") && atlasEntryByNote.has(p.get("atlasNote"))) selectAtlasEntry(atlasEntryByNote.get(p.get("atlasNote")), {revealMap:true});
   const item = museumItem(p.get("note"));
   if (item) {
     openPublicNote(item, { syncUrl: false });
@@ -152,6 +161,7 @@ function restoreArchiveRoute() {
     if (saved.focusSelector) $(saved.focusSelector)?.focus({ preventScroll: true });
     if (saved.y != null) window.scrollTo({ top: saved.y, behavior: "instant" });
     else if (view === "directory" && gallery.article) document.getElementById("directory-" + gallery.article)?.focus();
+    if (view === "exhibits" && gallery.web && p.has("spot") && !saved.y) document.getElementById("web-note-"+gallery.webIndex)?.closest(".web-case")?.scrollIntoView({block:"start"});
     if (item) $(".public-note-body").scrollTop = saved.noteY || 0;
   });
 }
